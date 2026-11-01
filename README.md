@@ -12,10 +12,14 @@ There is **no robot**, no industrial partner, and no deployment validation in th
 |---|---|
 | [`docs/data_audit.md`](docs/data_audit.md) | What was actually inspected in RCT sources. |
 | [`docs/feasibility_report.md`](docs/feasibility_report.md) | **Demo-only** experiment: contact-position classification on one public material. |
-| [`docs/category_feasibility_report.md`](docs/category_feasibility_report.md) | **BLOCKED** real material-category experiment (archive download incomplete). |
+| [`docs/category_feasibility_report.md`](docs/category_feasibility_report.md) | Real material-category run (duplicate-connected splits; A/B/C measured). |
+| [`docs/proposal_outline_en.md`](docs/proposal_outline_en.md) | English proposal draft (not an official template; no advisor consent claimed). |
+| [`docs/claims_evidence_matrix.md`](docs/claims_evidence_matrix.md) | What may and may not be claimed. |
+| [`docs/demo_plan.md`](docs/demo_plan.md) | 2–3 minute walkthrough from saved outputs; no GUI. |
+| [`docs/submission_checklist.md`](docs/submission_checklist.md) | Organizer guidance and pending form fields. |
 | [`reports/tables.md`](reports/tables.md) | Demo A/B/C metrics on the held-out sequences. |
 | [`reports/sensor_holdout/tables.md`](reports/sensor_holdout/tables.md) | Demo sensor-held-out table (corruptions not run on that protocol). |
-| [`reports/category/archive_verify.json`](reports/category/archive_verify.json) | Category-stage archive status (`BLOCKED`). |
+| [`reports/category/archive_verify.json`](reports/category/archive_verify.json) | Category-stage checksum (matched). |
 
 Demo-stage files live under `reports/` (not `reports/category/`). Category-stage files live only under `reports/category/` and `docs/category_feasibility_report.md`. Do not treat demo numbers as category results.
 
@@ -136,7 +140,7 @@ Do not invent an alternate download URL. Non-browser clients have been WAF-block
 src/touchguard/     CLI and library
 tests/              synthetic unit tests
 configs/default.yaml
-docs/               audit + demo report + blocked category report
+docs/               audit, demo report, category report, proposal drafts
 reports/            demo-stage summaries (tables, split audits, eval JSON, plots)
-reports/category/   blocked archive status only
+reports/category/   category-stage evidence (checksum, audit, eval); raw data not included
 ```
