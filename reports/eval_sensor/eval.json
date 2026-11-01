@@ -1,0 +1,114 @@
+{
+  "unit": "contact_sequence",
+  "classes": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "gate": {
+    "confidence_threshold": 0.633532365784049,
+    "target_clean_coverage": 0.9,
+    "achieved_val_coverage": 1.0,
+    "fitted_on_split": "val",
+    "quality": {
+      "min_pixel_std": 1.0,
+      "min_pixel_mean": 5.0,
+      "min_laplacian_var": 0.5
+    },
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "risk_coverage_curve": [
+      {
+        "threshold": 0.9977183602750301,
+        "coverage": 0.16666666666666666,
+        "selective_risk": 1.0,
+        "n_accepted": 1
+      },
+      {
+        "threshold": 0.9860598780214787,
+        "coverage": 0.3333333333333333,
+        "selective_risk": 0.5,
+        "n_accepted": 2
+      },
+      {
+        "threshold": 0.9651026912033558,
+        "coverage": 0.5,
+        "selective_risk": 0.6666666666666667,
+        "n_accepted": 3
+      },
+      {
+        "threshold": 0.8559056669473648,
+        "coverage": 0.6666666666666666,
+        "selective_risk": 0.75,
+        "n_accepted": 4
+      },
+      {
+        "threshold": 0.6774811521172523,
+        "coverage": 0.8333333333333334,
+        "selective_risk": 0.8,
+        "n_accepted": 5
+      },
+      {
+        "threshold": 0.633532365784049,
+        "coverage": 1.0,
+        "selective_risk": 0.8333333333333334,
+        "n_accepted": 6
+      }
+    ]
+  },
+  "clean_test": {
+    "n_sequences": 6,
+    "A": {
+      "name": "ungated_classifier",
+      "n_eligible": 6,
+      "n_accepted": 6,
+      "n_rejected": 0,
+      "coverage": 1.0,
+      "n_correct_accepted": 1,
+      "selective_risk": 0.8333333333333334,
+      "clean_rejection_rate": 0.0,
+      "ungated_accuracy": 0.16666666666666666,
+      "ungated_macro_f1": 0.047619047619047616,
+      "note": ""
+    },
+    "B": {
+      "name": "confidence_abstention",
+      "n_eligible": 6,
+      "n_accepted": 6,
+      "n_rejected": 0,
+      "coverage": 1.0,
+      "n_correct_accepted": 1,
+      "selective_risk": 0.8333333333333334,
+      "clean_rejection_rate": 0.0,
+      "ungated_accuracy": 0.16666666666666666,
+      "ungated_macro_f1": 0.047619047619047616,
+      "note": ""
+    },
+    "C": {
+      "name": "quality_plus_confidence",
+      "n_eligible": 6,
+      "n_accepted": 6,
+      "n_rejected": 0,
+      "coverage": 1.0,
+      "n_correct_accepted": 1,
+      "selective_risk": 0.8333333333333334,
+      "clean_rejection_rate": 0.0,
+      "ungated_accuracy": 0.16666666666666666,
+      "ungated_macro_f1": 0.047619047619047616,
+      "note": ""
+    }
+  },
+  "corruptions": {},
+  "sensor_holdout": "RUN: test=sensor 3; train/val=sensors 1-2 only; gates calibrated on val (no test sensor).",
+  "quality_vs_confidence": "The quality+confidence gate (C) did not improve selective risk over confidence-only abstention (B) on clean test sequences at the frozen validation operating point.",
+  "disclaimer": "Corruptions are software stress tests, not verified real-world sensor failure models. Sequence-level metrics are primary. This experiment does not claim unseen-material generalization from a sequence-only split."
+}

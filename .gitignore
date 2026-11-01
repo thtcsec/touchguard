@@ -1,0 +1,65 @@
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Python / test / tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+.tox/
+dist/
+build/
+
+# IDE / OS
+.idea/
+.vscode/
+.cursor/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Raw / extracted datasets and browser downloads (keep locally; do not commit)
+data/raw/
+data/demo/
+data/rct/
+data/rct_github/
+*.zip
+*.crdownload
+Unconfirmed*
+
+# Model binaries, arrays, checkpoints
+*.joblib
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.h5
+*.onnx
+
+# Verbose logs and machine scratch
+*.log
+*.tmp
+*.temp
+
+# Generated evaluation payloads that are large or redundant.
+# Small JSON/MD/PNG summaries under reports/ are committed via an allowlist.
+reports/**/corruption_files/
+reports/**/test_frames_*.csv
+reports/**/test_sequences_corrupted.csv
+reports/**/test_sequences_clean.csv
+reports/**/val_sequences.csv
+reports/**/all.csv

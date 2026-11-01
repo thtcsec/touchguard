@@ -1,0 +1,31 @@
+seed: 42
+image_size: 24
+target_clean_coverage: 0.90
+min_frames_per_sequence: 4
+exclude_rest_frames: true
+
+# Conservative quality gates. These are extreme-failure checks, not
+# "unusual tactile appearance" detectors. Smooth DIGIT gel is valid.
+quality:
+  min_pixel_std: 1.0
+  min_pixel_mean: 5.0
+  min_laplacian_var: 0.5
+
+corruptions:
+  blur:
+    mild: 1.5
+    medium: 4.0
+    severe: 10.0
+  darken:
+    mild: 0.55
+    medium: 0.28
+    severe: 0.10
+
+splits:
+  train_fraction: 0.60
+  val_fraction: 0.20
+  test_fraction: 0.20
+
+model:
+  C: 1.0
+  max_iter: 2000

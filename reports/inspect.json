@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "root": "D:\\tu_projects\\touchguard\\data\\demo",
+    "layout": "website_demo",
+    "n_frames": 288,
+    "n_sequences": 18,
+    "n_materials": 1,
+    "n_sensors": 3,
+    "n_positions": 6,
+    "categories_present": [],
+    "n_frames_with_category": 0,
+    "n_frames_with_force": 288,
+    "n_frames_with_depth": 288,
+    "categories_json": null,
+    "rejected_ambiguous_paths": [],
+    "exclude_rest_frames": true
+  },
+  "task": {
+    "name": "contact_position",
+    "label_field": "position_id",
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "reason": "Category classification is not possible: material_categories.json is missing or only one category is present in the accessible subset. Falling back to contact-position classification using verified directory identifiers. This is not unseen-material generalization."
+  },
+  "access_date": "2026-11-01"
+}

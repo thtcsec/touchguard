@@ -1,0 +1,17 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "utc_time": "2026-11-01T09:26:51+00:00",
+  "figshare_item": "https://figshare.com/s/a5ed417ba6602ccad0f6",
+  "figshare_file_id": "65037834",
+  "published_md5": "96ea9966d9e203fd8f1acbbf029985f6",
+  "published_size_gb": 9.23
+}

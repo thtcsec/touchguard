@@ -1,0 +1,142 @@
+# TouchGuard
+
+Offline software feasibility prototype for tactile **predict / abstain / reacquire**.
+
+Given a contact-sequence of vision-based tactile frames, the pipeline either returns a class prediction or abstains and recommends reacquisition when a conservative image-quality check fails or classifier confidence is below a validation-frozen threshold.
+
+There is **no robot**, no industrial partner, and no deployment validation in this repository.
+
+## Read these first
+
+| Document | What it is |
+|---|---|
+| [`docs/data_audit.md`](docs/data_audit.md) | What was actually inspected in RCT sources. |
+| [`docs/feasibility_report.md`](docs/feasibility_report.md) | **Demo-only** experiment: contact-position classification on one public material. |
+| [`docs/category_feasibility_report.md`](docs/category_feasibility_report.md) | **BLOCKED** real material-category experiment (archive download incomplete). |
+| [`reports/tables.md`](reports/tables.md) | Demo A/B/C metrics on the held-out sequences. |
+| [`reports/sensor_holdout/tables.md`](reports/sensor_holdout/tables.md) | Demo sensor-held-out table (corruptions not run on that protocol). |
+| [`reports/category/archive_verify.json`](reports/category/archive_verify.json) | Category-stage archive status (`BLOCKED`). |
+
+Demo-stage files live under `reports/` (not `reports/category/`). Category-stage files live only under `reports/category/` and `docs/category_feasibility_report.md`. Do not treat demo numbers as category results.
+
+## What this is not
+
+- Not a claim that material-category recognition works.
+- Not evidence that the abstention gate is an effective reliability method.
+- Demo performance was chance-level or worse on a 6-way **contact-position** task with one material. That does **not** establish category recognition or industrial reliability.
+- Passing tests check implementation behavior (splits, metrics, quality checks, CLI wiring). They are **not** scientific effectiveness results.
+- RCT ([He, Färber, Calandra 2026](https://arxiv.org/abs/2606.31694)) already studied contact-sequence leakage and sensor/material generalization. TouchGuard does **not** claim those findings as its own. The candidate question here is only whether an auditable predict/abstain/reacquire workflow is feasible on public RCT files.
+- Quality checks in gate C are ordinary input validation (unreadable / near-black / extremely blurred frames), not a novel tactile reliability method.
+- Raw RCT frames and the 9.23 GB archive are **not** included.
+
+## Data provenance
+
+Public sources (use these; this repo does not ship the dataset):
+
+- Project page: https://faerber-lab.github.io/RCT/
+- Code: https://github.com/faerber-lab/RCT (Apache-2.0)
+- Paper: https://arxiv.org/abs/2606.31694
+- Dataset item listed by the authors: Figshare file `rct_dataset.zip` (id `65037834`), reported size **9.23 GB**, published MD5 `96ea9966d9e203fd8f1acbbf029985f6`, dataset license **CC BY 4.0**
+
+RCT is prior work. Materials come from the Musterkiste sample set (Modulor GmbH), as stated by the RCT authors. TouchGuard does not redistribute that catalog or RCT frames.
+
+This repository does not attach a software license. RCT's dataset license (CC BY 4.0) and RCT's code license (Apache-2.0) apply to **their** artifacts, not automatically to this prototype.
+
+The public GitHub demo (`material_0701420`) is one material and has no `material_categories.json`. It supports parser tests and the demo contact-position task only.
+
+## Implemented behavior
+
+- Features: 24×24 grayscale pixels + 16-bin histogram. Paths, material IDs, and filename strings are not features.
+- Model: `StandardScaler` + class-balanced `LogisticRegression`, fit on **train** only. No model search.
+- Splits: whole contact sequences `(material, position, sensor)` stay in one split. The same material may appear in train/val/test; that is **not** unseen-material generalization.
+- Primary metrics: **sequence-level** accuracy and macro-F1, plus coverage and selective risk.
+- Gates, frozen on validation:
+  - **A** — always predict (no gate).
+  - **B** — confidence abstention. The ~90% clean-coverage target is a labelled coverage-based comparator, **not** a reliability guarantee.
+  - **C** — conservative quality checks plus B.
+- If validation is near chance or the model is confidently wrong, deployment readiness is marked **FAILED**. Hitting the coverage target does not convert that into a successful gate.
+- If nothing is accepted, selective risk is **undefined**, not 0.
+- Software corruptions (black / blur / darken) copy held-out test frames only. They are stress tests, not sensor-failure models.
+- Category labels are taken only from official `material_categories.json`. Filenames are not class names.
+
+## Demo result (already run)
+
+Task: 6-way **contact-position** classification on public material `0701420` (18 sequences, 288 WebP frames). Category classification was blocked on that subset.
+
+Held-out test (6 sequences): ungated accuracy 0, macro-F1 0, coverage 1.0 for A/B/C. Gate C did not beat B on clean data. Quality checks rejected black and strongly darkened copies; they did not reject the blur settings used.
+
+See `docs/feasibility_report.md`.
+
+## Category experiment (BLOCKED)
+
+The official `rct_dataset.zip` download did not complete (non-browser GET returned HTTP 403 from AWS WAF; the browser copy stalled incomplete). Zip entries were not listed. No official category mapping was opened. **No material-category metrics exist.**
+
+See `docs/category_feasibility_report.md`.
+
+## Setup (Windows PowerShell)
+
+```powershell
+cd <this-repo>
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -U pip
+.\.venv\Scripts\python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+```
+
+Python 3.11 was used for the recorded runs.
+
+## Tests
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python -m pytest -q
+```
+
+Tests use tiny **synthetic** fixtures labelled as synthetic. They do not use RCT frames.
+
+## CLI
+
+Public demo (small GitHub subset, not the 9.23 GB zip):
+
+```powershell
+.\.venv\Scripts\python -m touchguard download-demo --out data/demo
+.\.venv\Scripts\python -m touchguard inspect --root data/demo --out reports/inspect.json
+.\.venv\Scripts\python -m touchguard run-all --root data/demo --work reports
+.\.venv\Scripts\python -m touchguard versions
+```
+
+The recorded demo outputs already in `reports/` were produced this way. Regenerating them overwrites the demo-stage files; keep category outputs in `reports/category/`.
+
+Print Figshare file metadata (does not download the zip):
+
+```powershell
+.\.venv\Scripts\python -m touchguard figshare-command --out data/raw/rct_dataset.zip
+```
+
+## How to run the category experiment after you have the archive
+
+Raw data is not in this repository. Obtain `rct_dataset.zip` from the RCT Figshare item linked on https://faerber-lab.github.io/RCT/ (file id `65037834`). Place the complete file at `data/raw/rct_dataset.zip`.
+
+1. Confirm the size is on the order of 9.23 GB.
+2. Verify the published MD5 `96ea9966d9e203fd8f1acbbf029985f6`. If it does not match, stay BLOCKED.
+3. Then:
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python -m touchguard verify-archive --zip data/raw/rct_dataset.zip --out reports/category/archive_verify.json
+.\.venv\Scripts\python -m touchguard inspect-zip --zip data/raw/rct_dataset.zip --out reports/category/zip_listing.json
+.\.venv\Scripts\python -m touchguard run-category --zip data/raw/rct_dataset.zip --extract-dir data/rct --work reports/category --report docs/category_feasibility_report.md
+```
+
+Do not invent an alternate download URL. Non-browser clients have been WAF-blocked; a browser download from the official item page is the path that actually started in this workspace.
+
+## Layout
+
+```
+src/touchguard/     CLI and library
+tests/              synthetic unit tests
+configs/default.yaml
+docs/               audit + demo report + blocked category report
+reports/            demo-stage summaries (tables, split audits, eval JSON, plots)
+reports/category/   blocked archive status only
+```

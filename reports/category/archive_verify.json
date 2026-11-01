@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "reason": "Official 9.23 GB archive did not complete. CLI downloads are WAF-blocked (HTTP 403). A browser download reached about 1.9 GiB and 1.57 GiB in two incomplete files, then stalled. Integrity check and zip inspection were not possible.",
+  "published_md5": "96ea9966d9e203fd8f1acbbf029985f6",
+  "published_md5_matched": null,
+  "figshare_item": "https://figshare.com/s/a5ed417ba6602ccad0f6",
+  "figshare_file_id": "65037834",
+  "partials_committed": false
+}
