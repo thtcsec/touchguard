@@ -15,7 +15,8 @@ There is **no robot**, no industrial partner, and no deployment validation in th
 | [`docs/category_feasibility_report.md`](docs/category_feasibility_report.md) | Real material-category run (duplicate-connected splits; A/B/C measured). |
 | [`docs/proposal_outline_en.md`](docs/proposal_outline_en.md) | English proposal draft (not an official template; no advisor consent claimed). |
 | [`docs/claims_evidence_matrix.md`](docs/claims_evidence_matrix.md) | What may and may not be claimed. |
-| [`docs/demo_plan.md`](docs/demo_plan.md) | 2–3 minute walkthrough from saved outputs; no GUI. |
+| [`docs/demo_plan.md`](docs/demo_plan.md) | 2–3 minute walkthrough of the local sequence demonstrator. |
+| [`docs/demo_manifest.json`](docs/demo_manifest.json) | Hashes of the frozen category model, gate and eval artifacts. |
 | [`docs/submission_checklist.md`](docs/submission_checklist.md) | Organizer guidance and pending form fields. |
 | [`reports/tables.md`](reports/tables.md) | Demo A/B/C metrics on the held-out sequences. |
 | [`reports/sensor_holdout/tables.md`](reports/sensor_holdout/tables.md) | Demo sensor-held-out table (corruptions not run on that protocol). |
@@ -111,6 +112,38 @@ Public demo (small GitHub subset, not the 9.23 GB zip):
 
 The recorded demo outputs already in `reports/` were produced this way. Regenerating them overwrites the demo-stage files; keep category outputs in `reports/category/`.
 
+## Local sequence demonstrator
+
+Uses the frozen category model under `reports/category/model/` (gitignored `model.joblib`) and the validation-frozen gate. Do not retrain. Do not rerun the corruption suite.
+
+Single-sequence inference (PowerShell):
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m touchguard infer-sequence --input data\rct\rct_dataset --sequence-id 0700050__p2__s2 --model reports\category\model --gates reports\category\gates --out reports\demo\0700050_p2_s2 --eval reports\category\eval\eval.json --categories data\rct\rct_dataset\material_categories.json
+```
+
+Three selected illustrations (not representative accuracy):
+
+```powershell
+$env:PYTHONPATH = "src"
+# Clean accepted prediction
+.\.venv\Scripts\python.exe -m touchguard infer-sequence --input data\rct\rct_dataset --sequence-id 0700050__p2__s2 --model reports\category\model --gates reports\category\gates --out reports\demo\0700050_p2_s2 --eval reports\category\eval\eval.json --categories data\rct\rct_dataset\material_categories.json
+# Low-confidence reacquire
+.\.venv\Scripts\python.exe -m touchguard infer-sequence --input data\rct\rct_dataset --sequence-id 0700010__p1__s2 --model reports\category\model --gates reports\category\gates --out reports\demo\0700010_p1_s2 --eval reports\category\eval\eval.json --categories data\rct\rct_dataset\material_categories.json
+# Saved synthetic black copy (not a real sensor failure)
+.\.venv\Scripts\python.exe -m touchguard infer-sequence --input reports\category\eval\corruption_files\black\severe --sequence-id 0700000__p2__s1 --model reports\category\model --gates reports\category\gates --out reports\demo\0700000_p2_s1_black --eval reports\category\eval\eval.json
+```
+
+Launch the local UI (binds to 127.0.0.1; stdlib HTTP, no cloud API):
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m touchguard serve-demo
+```
+
+Open http://127.0.0.1:8501/ . Arbitrary folders stay CLI-only (`--input`). The UI only lists curated illustrations and other eligible held-out sequences under the configured local data root.
+
 Print Figshare file metadata (does not download the zip):
 
 ```powershell
@@ -140,7 +173,8 @@ Do not invent an alternate download URL. Non-browser clients have been WAF-block
 src/touchguard/     CLI and library
 tests/              synthetic unit tests
 configs/default.yaml
-docs/               audit, demo report, category report, proposal drafts
+docs/               audit, demo report, category report, proposal drafts, demo manifest
 reports/            demo-stage summaries (tables, split audits, eval JSON, plots)
 reports/category/   category-stage evidence (checksum, audit, eval); raw data not included
+reports/demo/       small sequence-inference JSON/HTML (no RCT frames)
 ```

@@ -30,6 +30,8 @@ from touchguard.download import (
     verify_archive,
     write_extract_provenance,
 )
+from touchguard.demo_catalog import freeze_demo_manifest, paths_from_env
+from touchguard.infer import infer_sequence
 from touchguard.model import (
     aggregate_sequences,
     apply_gates,
@@ -753,6 +755,61 @@ def cmd_run_category(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_infer_sequence(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config) if args.config else None)
+    eval_path = Path(args.eval) if args.eval else None
+    cats = Path(args.categories) if args.categories else None
+    if cats is None:
+        guessed = _find_categories(Path(args.input))
+        cats = guessed
+    try:
+        payload = infer_sequence(
+            Path(args.input),
+            Path(args.model),
+            Path(args.gates),
+            out_dir=Path(args.out),
+            sequence_id=args.sequence_id,
+            eval_path=eval_path,
+            categories_path=cats,
+            min_frames=cfg.min_frames_per_sequence,
+            embed_previews=bool(args.embed_previews),
+        )
+    except FileNotFoundError as exc:
+        print("BLOCKED:", exc, file=sys.stderr)
+        return 2
+    print(
+        json.dumps(
+            {
+                "decision": payload.get("decision"),
+                "prediction": payload.get("prediction"),
+                "confidence": payload.get("confidence"),
+                "frozen_threshold": payload.get("frozen_threshold"),
+                "reason_codes": payload.get("reason_codes"),
+                "sequence_id": payload.get("sequence_id"),
+                "out": args.out,
+            },
+            indent=2,
+        )
+    )
+    return 0 if payload.get("decision") != "INPUT_ERROR" else 2
+
+
+def cmd_serve_demo(args: argparse.Namespace) -> int:
+    from touchguard.demo_server import serve
+
+    serve(address=args.address, port=int(args.port))
+    return 0
+
+
+def cmd_freeze_demo(args: argparse.Namespace) -> int:
+    payload = freeze_demo_manifest(paths_from_env())
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(json.dumps({"out": str(out), "blocker": payload.get("blocker"), "model_present": payload["artifacts"]["model.joblib"]["present"]}, indent=2))
+    return 0 if not payload.get("blocker") else 2
+
+
 def _find_categories(root: Path) -> Path | None:
     for cand in (
         root / "material_categories.json",
@@ -865,6 +922,27 @@ def build_parser() -> argparse.ArgumentParser:
     rc.add_argument("--skip-corruptions", action="store_true")
     rc.add_argument("--no-rerun", action="store_true")
     rc.set_defaults(func=cmd_run_category)
+
+    inf = sub.add_parser("infer-sequence", help="Run frozen category model/gate on one contact sequence")
+    inf.add_argument("--input", required=True, help="Single sequence folder, or RCT extract root with --sequence-id")
+    inf.add_argument("--model", default="reports/category/model")
+    inf.add_argument("--gates", default="reports/category/gates")
+    inf.add_argument("--out", required=True)
+    inf.add_argument("--sequence-id")
+    inf.add_argument("--eval", default="reports/category/eval/eval.json")
+    inf.add_argument("--categories")
+    inf.add_argument("--config", default="configs/default.yaml")
+    inf.add_argument("--embed-previews", action="store_true")
+    inf.set_defaults(func=cmd_infer_sequence)
+
+    sd = sub.add_parser("serve-demo", help="Launch the local 127.0.0.1 Streamlit inspector")
+    sd.add_argument("--address", default="127.0.0.1")
+    sd.add_argument("--port", type=int, default=8501)
+    sd.set_defaults(func=cmd_serve_demo)
+
+    fd = sub.add_parser("freeze-demo", help="Write docs/demo_manifest.json from local category artifacts")
+    fd.add_argument("--out", default="docs/demo_manifest.json")
+    fd.set_defaults(func=cmd_freeze_demo)
     return p
 
 

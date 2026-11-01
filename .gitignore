@@ -69,3 +69,10 @@ reports/category/manifest.csv
 reports/category/splits/train.csv
 reports/category/splits/val.csv
 reports/category/splits/test.csv
+
+# Demo runtime image copies / thumbnails (RCT pixels stay local)
+reports/demo/**/*.png
+reports/demo/**/*.jpg
+reports/demo/**/*.jpeg
+reports/demo/**/*.webp
+reports/demo/**/frames/
