@@ -1,10 +1,4 @@
-Verified RCT project page https://faerber-lab.github.io/RCT/ and Figshare item https://figshare.com/s/a5ed417ba6602ccad0f6 (file id 65037834, reported 9.23 GB, published MD5 96ea9966d9e203fd8f1acbbf029985f6)
-Checked local disk: sufficient free space for a 9.23 GB archive
-curl.exe -4 -I to Figshare ndownloader (file id 65037834) -> HTTP/1.1 403 Forbidden (AWS WAF); Range GET also 403
-Browser download of rct_dataset.zip started 2026-11-01 16:07 local
-Partial browser files remained incomplete (~1.90 GiB and ~1.57 GiB); last growth 16:26:34; kept locally, not committed
-Local MD5 of partials not computed (files locked / incomplete); no publisher verification claimed
-zipfile inspect not possible: incomplete zip (central directory at end)
-python -m pytest -q  # 21 passed
-python -m touchguard versions
-Category experiment NOT RUN: archive incomplete
+verify-archive --zip D:\tu_projects\touchguard\data\raw\rct_dataset.zip
+inspect --root D:\tu_projects\touchguard\data\rct\rct_dataset --categories D:\tu_projects\touchguard\data\rct\rct_dataset\material_categories.json
+manifest --root D:\tu_projects\touchguard\data\rct\rct_dataset --out D:\tu_projects\touchguard\reports\category\manifest.csv
+split --manifest D:\tu_projects\touchguard\reports\category\manifest.csv --out-dir D:\tu_projects\touchguard\reports\category\splits

@@ -518,9 +518,10 @@ def cmd_run_category(args: argparse.Namespace) -> int:
         commands.append(cmd)
         (work / "commands.txt").write_text("\n".join(commands) + "\n", encoding="utf-8")
 
-    def block(reason: str) -> int:
+    def block(reason: str, *, unverify: bool = False) -> int:
         bundle["blocked"] = reason
-        bundle["official"] = False
+        if unverify or bundle.get("official") is not True:
+            bundle["official"] = False
         write_category_feasibility_report(bundle, Path(args.report))
         print("BLOCKED:", reason, file=sys.stderr)
         return 2
@@ -535,11 +536,11 @@ def cmd_run_category(args: argparse.Namespace) -> int:
         bundle["official"] = False
         _json_dump(work / "archive_verify.json", verify)
         if verify.get("status") != "OK":
-            return block(verify.get("reason") or "Supplied archive failed verification.")
+            return block(verify.get("reason") or "Supplied archive failed verification.", unverify=True)
 
     reuse = validate_extract_reuse(extract_dir, verify=verify)
-    bundle["extract_provenance"] = reuse
-    _json_dump(work / "extract_provenance.json", reuse)
+    bundle["extract_provenance"] = {k: v for k, v in reuse.items() if k != "files"}
+    _json_dump(work / "extract_provenance.json", bundle["extract_provenance"])
     if reuse.get("status") == "OK":
         archive_meta = dict(verify or reuse.get("archive") or {})
         archive_meta.update(
@@ -553,6 +554,12 @@ def cmd_run_category(args: argparse.Namespace) -> int:
         bundle["archive"] = archive_meta
         bundle["official"] = True
         _json_dump(work / "archive_verify.json", archive_meta)
+        listing_path = work / "zip_listing.json"
+        if listing_path.is_file():
+            bundle["zip_listing"] = json.loads(listing_path.read_text(encoding="utf-8"))
+        elif zip_path is not None:
+            bundle["zip_listing"] = inspect_zip(zip_path)
+            _json_dump(listing_path, bundle["zip_listing"])
     elif zip_path is not None and verify is not None and verify.get("status") == "OK":
         record(f"inspect-zip --zip {zip_path}")
         listing = inspect_zip(zip_path)
@@ -562,13 +569,14 @@ def cmd_run_category(args: argparse.Namespace) -> int:
             return block(listing.get("reason") or "Zip inspection failed.")
         record(f"extract-archive --zip {zip_path} --dest {extract_dir}")
         extracted = extract_experiment_subset(zip_path, extract_dir, listing)
-        bundle["extract"] = extracted
-        _json_dump(work / "extract.json", extracted)
+        extract_summary = {k: v for k, v in extracted.items() if k != "extracted_members"}
+        bundle["extract"] = extract_summary
+        _json_dump(work / "extract.json", extract_summary)
         if extracted.get("status") != "OK":
-            return block(extracted.get("reason") or "Archive extract failed.")
+            return block(extracted.get("reason") or "Archive extract failed.", unverify=True)
         provenance = write_extract_provenance(extract_dir, verify, extracted)
-        bundle["extract_provenance"] = provenance
-        _json_dump(work / "extract_provenance.json", provenance)
+        bundle["extract_provenance"] = {k: v for k, v in provenance.items() if k != "files"}
+        _json_dump(work / "extract_provenance.json", bundle["extract_provenance"])
         if provenance.get("status") != "OK":
             return block(provenance.get("reason") or "Could not record verified-archive provenance.")
         bundle["official"] = True
@@ -576,7 +584,8 @@ def cmd_run_category(args: argparse.Namespace) -> int:
     else:
         return block(
             reuse.get("reason")
-            or "Complete rct_dataset.zip was not available, and extracted data has no verified provenance."
+            or "Complete rct_dataset.zip was not available, and extracted data has no verified provenance.",
+            unverify=True,
         )
 
     try:
@@ -630,12 +639,25 @@ def cmd_run_category(args: argparse.Namespace) -> int:
 
     record(f"split --manifest {work / 'manifest.csv'} --out-dir {work / 'splits'}")
     rc = cmd_split(ns)
+    audit_path = work / "splits" / "audit.json"
+    if audit_path.is_file():
+        bundle["split_audit"] = json.loads(audit_path.read_text(encoding="utf-8"))
     if rc != 0:
-        bundle["blocked"] = "Split audit blocked (overlap or duplicate leakage)."
-        write_category_feasibility_report(bundle, Path(args.report))
-        return rc
-    audit = json.loads((work / "splits" / "audit.json").read_text(encoding="utf-8"))
-    bundle["split_audit"] = audit
+        audit = bundle.get("split_audit") or {}
+        n_dups = len(audit.get("cross_split_md5_duplicates") or [])
+        n_seq = len(
+            {
+                seq
+                for group in (audit.get("cross_split_md5_duplicates") or [])
+                for seq in group.get("sequences") or []
+            }
+        )
+        return block(
+            "Split audit blocked: "
+            f"{n_dups} exact-image MD5 groups cross splits ({n_seq} sequences). "
+            "Evaluation refused; this is not a clean held-out test."
+        )
+    audit = bundle["split_audit"]
 
     record(f"train --root {root} --splits {work / 'splits'} --out {work / 'model'}")
     rc = cmd_train(argparse.Namespace(**{**vars(ns), "out": str(work / "model")}))

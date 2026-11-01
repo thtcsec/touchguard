@@ -1,116 +1,179 @@
 # TouchGuard category feasibility report
 
 Date: 2026-11-01. This report is the real-archive category experiment.
+The previous `docs/feasibility_report.md` and `reports/` outputs remain the demo-only stage.
 
-The previous `docs/feasibility_report.md` and `reports/` outputs remain the **demo-only** stage and were not overwritten.
-
-Working title context: TouchGuard — predict or abstain/reacquire on tactile contact sequences. This is a software study on public RCT data. No robot, partner, UI, or competition document.
+Working title context: TouchGuard — predict or abstain/reacquire on tactile contact sequences.
+This is a software study on public RCT data. No robot, partner, UI, or competition document.
 
 ## Final verdict
 
-- **Pipeline feasibility:** **YES.** The sequence-disjoint baseline, A/B/C gates, synthetic corruptions, majority/balanced-random references, matched-coverage B vs C comparison, and FAILED deployment-readiness check are implemented and covered by tests (`21 passed`).
-- **Category-model usefulness:** **NOT EVALUATED.** The official RCT archive did not finish downloading, so no `material_categories.json` or multi-material contact frames were opened.
-- **Incremental benefit of C over B:** **NOT EVALUATED** on real category labels. The demo-only stage previously showed no benefit; that result is not reused as a category-task result.
-- **Enough evidence to justify a competition proposal:** **NO.** A negative/blocked archive outcome is not a substitute for a valid category experiment.
+- **Pipeline feasibility:** NO / BLOCKED.
+- **Category-model usefulness:** NO / unusable.
+- **Incremental benefit of C over B:** NO.
+- **Enough evidence to justify a competition proposal:** **NO**. Experiment blocked: Split audit blocked: 33 exact-image MD5 groups cross splits (6 sequences). Evaluation refused; this is not a clean held-out test.
+- **Method-effectiveness decision:** **NO-GO** (a verified download or passing tests alone do not establish method effectiveness).
 
-Quality checks in gate C remain ordinary input validation (unreadable / near-black / extremely blurred frames). They are not a novel tactile reliability method.
+Quality checks in gate C are ordinary input validation (unreadable / near-black / extremely blurred frames). They are not a novel tactile reliability method.
 
-## Archive access — BLOCKED
+## Archive access
 
-Official source, verified on 2026-11-01 before download:
+- Official URL: `https://figshare.com/ndownloader/files/65037834`
+- Local path: `D:\tu_projects\touchguard\data\raw\rct_dataset.zip`
+- Size: 9905561734 bytes (9.2253 GiB)
+- Published MD5: `96ea9966d9e203fd8f1acbbf029985f6`
+- Local MD5: `96ea9966d9e203fd8f1acbbf029985f6`
+- Publisher checksum match: True
+- Status: REUSED_EXTRACT — Reused extracted files match provenance from a successfully verified archive.
+- Extract provenance: OK — Reused extracted files match provenance from a successfully verified archive.
+- Official verified extract: True
 
-| Item | Value |
-|---|---|
-| Project page | https://faerber-lab.github.io/RCT/ |
-| Figshare item (as listed by RCT) | https://figshare.com/s/a5ed417ba6602ccad0f6 |
-| File | `rct_dataset.zip`, Figshare id `65037834` |
-| Reported size | 9.23 GB |
-| Published MD5 | `96ea9966d9e203fd8f1acbbf029985f6` |
-| License | CC BY 4.0 |
+## Zip inspection (before extraction)
 
-Disk before download: **D: 109 GB free**, **C: ~47–52 GB free**. Space was sufficient.
+- Entries: 77004
+- Catalog members: ['rct_dataset/material_categories.json']
+- Contact image members: 29279
+- Force txt members: 3654
+- CSV members: 82 (41 AppleDouble `__MACOSX` entries)
+- Material directories named in the zip: 122
+- Sensor IDs in paths: ['1', '2', '3']
+- Position IDs in paths: ['1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '2', '3', '4', '5', '6', '7', '8', '9']
+- Suffix counts: `{".csv": 82, ".ds_store": 4, ".jpg": 244, ".json": 3692, ".jsonl": 4, ".md": 2, ".png": 59540, ".txt": 3654, "<none>": 4893}`
 
-What actually happened:
-
-1. `curl.exe -4` HEAD/GET to the official ndownloader URL returns **HTTP 403** from AWS WAF (`awselb/2.0`, 520-byte HTML). Resume (`Range`) is also 403. Non-browser clients cannot fetch the zip.
-2. A browser download was used after CLI WAF failure. Two incomplete files remained in the local Downloads folder (~1.90 GiB and ~1.57 GiB). Last growth observed 2026-11-01 16:26:34 local; no further size change through 16:32:20. Those partials are kept locally and are not in this repository.
-3. **Publisher checksum:** not run. The partial files are locked and incomplete. A local MD5 of a truncated zip would not be claimed as Figshare verification.
-4. **Zip inspection:** not possible. The ZIP central directory is at the end of the file; incomplete objects cannot be listed or selectively extracted.
-5. Therefore **no official category mapping, material counts, sensor IDs, or sequence IDs were read from the archive.** Category labels were not inferred from filenames.
-
-Status: **BLOCKED** on access/integrity. Recorded in `reports/category/archive_verify.json`.
+Category labels were taken only from `material_categories.json` inside the archive. Filenames were not used as class names. Evaluation did not complete.
+BLOCKED: Split audit blocked: 33 exact-image MD5 groups cross splits (6 sequences). Evaluation refused; this is not a clean held-out test.
 
 ## Dataset / subset
 
-Not constructed. Prefer-all-categories filtering, exclusions, and imbalance disclosure require the catalog JSON inside the zip.
+- Layout: archive
+- Frames scanned: 29279
+- Sequences: 1832
+- Materials: 122
+- Sensors: 3
+- Positions: 18
+- Categories present after official mapping: ['Crafts', 'Metal', 'Paper_Cardboard', 'Plastic_Rubber', 'Small_Items', 'Textiles_Leather', 'Wood_Bamboo_Cork']
+- Frames with official category: 29039
+- Frames without official catalog match: 240
+- Unlabeled sequences (no official top_category): 15
+- Records kept after coverage filter: 29039
+- Records dropped (unlabeled or sparse class): 240
+- Included categories: ['Crafts', 'Metal', 'Paper_Cardboard', 'Plastic_Rubber', 'Small_Items', 'Textiles_Leather', 'Wood_Bamboo_Cork']
+- Excluded categories: `{}`
+- Directory `material_070020` did not match an `id` / `id_short` in official `material_categories.json`; those frames were left unlabeled. No substitute mapping was invented.
+- Opened archive contact files use both `depth_107.png` and `depth_106.8.png`. The adapter accepts integer and dotted depth stems from those inspected names.
 
-Author-reported RCT totals (project page, not re-counted from files): 29,279 frames, 122 materials, 7 top-level categories, 1,832 contact sequences, 3 DIGIT sensors. Those numbers are **not** treated as an on-disk audit.
+## Splits (sequence-disjoint)
 
-## Splits, model, gates, A/B/C
+Unit: contact sequence `(material, position, sensor)`. Same material **may** appear in different splits.
+**This experiment does not test unseen-material generalization.**
 
-**NOT RUN** on real category data. The held-out test set was never opened because there was no split.
+| Split | Frames | Sequences | Materials | Sensors | Labels |
+|---|---:|---:|---:|---:|---:|
+| train | 17412 | 1091 | 121 | 3 | 7 |
+| val | 5816 | 363 | 115 | 3 | 7 |
+| test | 5811 | 363 | 116 | 3 | 7 |
 
-The code path that would have run, once a verified zip exists:
+- Sequence overlap: `{"train_val": [], "train_test": [], "val_test": []}`
+- Cross-split MD5 duplicates blocked: True
+- Duplicate MD5 groups: 33
+- Sequences in duplicate groups: ['0710340__p3__s1', '0710340__p3__s3', '701440__p10__s1', '701440__p10__s2', '701440__p3__s1', '701440__p3__s3']
+- Materials in more than one split: 121
+- Sequences per label (train): `{"Crafts": 37, "Metal": 226, "Paper_Cardboard": 367, "Plastic_Rubber": 283, "Small_Items": 26, "Textiles_Leather": 89, "Wood_Bamboo_Cork": 63}`
+- Sequences per label (val): `{"Crafts": 13, "Metal": 75, "Paper_Cardboard": 123, "Plastic_Rubber": 94, "Small_Items": 8, "Textiles_Leather": 29, "Wood_Bamboo_Cork": 21}`
+- Sequences per label (test): `{"Crafts": 13, "Metal": 75, "Paper_Cardboard": 123, "Plastic_Rubber": 94, "Small_Items": 8, "Textiles_Leather": 29, "Wood_Bamboo_Cork": 21}`
 
-```text
-python -m touchguard verify-archive --zip data/raw/rct_dataset.zip
-python -m touchguard inspect-zip --zip data/raw/rct_dataset.zip --out reports/category/zip_listing.json
-python -m touchguard extract-archive --zip data/raw/rct_dataset.zip --dest data/rct --out reports/category/extract.json
-python -m touchguard run-category --zip data/raw/rct_dataset.zip --extract-dir data/rct --work reports/category --report docs/category_feasibility_report.md
+## Model
+
+- Baseline: `None` with `None`
+- Train seconds (features + fit): None
+- Fit-only seconds: None
+- Train frames / sequences: None / None
+- No additional models were searched.
+
+## Validation gate (frozen before test)
+
+- n_val_sequences: None
+- Coverage policy: labelled ~90% coverage comparator, **not** a reliability guarantee.
+- Confidence threshold: None
+- Achieved val coverage: None
+- Deployment readiness: **None**
+- Reasons: None
+- Uncertainty: None
+
+If validation is unusable or the model is confidently wrong, readiness is FAILED. Hitting the coverage target does not convert that into a successful gate.
+
+## Reference predictors (sequence-level)
+
+### validation
+- Majority-class (None): accuracy undefined, macro-F1 undefined
+- Class-balanced random (expected acc undefined): draw accuracy undefined, mean accuracy undefined, mean macro-F1 undefined
+
+### test
+- Majority-class (None): accuracy undefined, macro-F1 undefined
+- Class-balanced random (expected acc undefined): draw accuracy undefined, mean accuracy undefined, mean macro-F1 undefined
+
+## Clean held-out test (untouched until after validation freeze)
+
+Chance accuracy for 7 classes is 0.143.
+
+| Gate | Coverage | Selective risk | Ungated acc | Ungated macro-F1 | Accepted | Clean reject |
+|---|---:|---:|---:|---:|---:|---:|
+| A  | undefined | undefined | undefined | undefined | None | undefined |
+| B  | undefined | undefined | undefined | undefined | None | undefined |
+| C  | undefined | undefined | undefined | undefined | None | undefined |
+
+Matched-coverage B vs C: 
+
+
+
+## Synthetic corruptions (paired copies of the same test sequences)
+
+These are software stress tests, not verified sensor-failure models.
+
+| Type | Severity | Cover B | Cover C | Risk B | Risk C | Accepted C |
+|---|---|---:|---:|---:|---:|---:|
+
+## Environment and commands
+
+```json
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "executable": "D:\\tu_projects\\touchguard\\.venv\\Scripts\\python.exe",
+  "cwd": "D:\\tu_projects\\touchguard",
+  "packages": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "utc_time": "2026-11-01T10:33:54.917514+00:00",
+  "disk_free_bytes_work": 97305309184,
+  "disk_free_bytes_extract": 97305309184,
+  "figshare_url": "https://figshare.com/ndownloader/files/65037834"
+}
 ```
 
-That command would:
+Commands actually run:
 
-- Extract only `material_categories.json`, contact frames, and force `.txt` (not vision/rest payloads).
-- Use official `id` / `id_short` / `top_category` mapping only.
-- Keep categories with at least 3 sequences; disclose exclusions and imbalance.
-- Build whole-sequence-disjoint train/val/test splits, audit overlaps/duplicates/class coverage, and state that the same material may appear in several splits (**not** unseen-material generalization).
-- Fit the existing 24×24 grayscale + histogram + `StandardScaler` + balanced logistic regression (no model search). Target first fit under 15 minutes.
-- Report majority-class and class-balanced random sequence-level accuracy / macro-F1 from train labels only.
-- Freeze the ~90% coverage policy on validation as a **labelled coverage-based comparator, not a reliability guarantee**.
-- Mark deployment readiness **FAILED** if validation is near chance or the model is confidently wrong, rather than treating a coverage hit as success.
-- Allow at most one validation-only corrective rerun (drop classes missing from train/val). Never tune on test.
-- Evaluate A (no gate), B (confidence abstention), C (quality + confidence) on clean data and paired synthetic corruptions, including matched-coverage B vs C. Undefined risk stays undefined at zero acceptance.
-
-None of those steps were executed on archive frames.
-
-## Tests run in this round
-
-```text
-D:\tu_projects\touchguard
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\python -m pytest -q
+```
+verify-archive --zip D:\tu_projects\touchguard\data\raw\rct_dataset.zip
+inspect --root D:\tu_projects\touchguard\data\rct\rct_dataset --categories D:\tu_projects\touchguard\data\rct\rct_dataset\material_categories.json
+manifest --root D:\tu_projects\touchguard\data\rct\rct_dataset --out D:\tu_projects\touchguard\reports\category\manifest.csv
+split --manifest D:\tu_projects\touchguard\reports\category\manifest.csv --out-dir D:\tu_projects\touchguard\reports\category\splits
 ```
 
-**21 passed** (2026-11-01), including archive inspect/extract safety, majority and balanced-random references, FAILED readiness on a confidently wrong validator, matched-coverage comparison that does not reward extra rejections, and a synthetic category CLI pipeline that writes extra gate metadata without touching `reports/`.
+## Corrective rerun
 
-Demo `reports/` was not regenerated.
-
-## Environment
-
-See `reports/category/environment.json`.
-
-- Python 3.11.9
-- numpy 2.4.6, pillow 13.0.0, pandas 3.1.0, scikit-learn 1.9.1, matplotlib 3.11.2, pyyaml 6.0.3
-- Windows 10.0.26200, CPU-only
-- Actual commands: `reports/category/commands.txt`
+No corrective rerun.
 
 ## What this is not
 
-- Not a completed 7-class category result.
 - Not unseen-material generalization.
-- Not a sensor-held-out study (explicitly out of scope this round).
-- Not a foundation-model, extra-dataset, or robot result.
-- Not evidence that ordinary quality checks are a tactile reliability method.
-- Not a competition proposal.
+- Not a sensor-held-out study (not run in this round).
+- Not a foundation-model result.
+- Not industrial or robot-in-the-loop validation.
+- Not a claim that ordinary quality checks are a novel tactile reliability method.
 
-## How to unblock
-
-When Edge finishes `rct_dataset.zip` (or a complete copy is placed at `data/raw/rct_dataset.zip`):
-
-1. Confirm size is on the order of 9.23 GB.
-2. Verify MD5 `96ea9966d9e203fd8f1acbbf029985f6` before extract. If it does not match, stay BLOCKED.
-3. Inspect zip entries, then extract the category subset and run `python -m touchguard run-category`.
-4. Rewrite this report from the generated metrics; do not keep this blocked placeholder if the experiment actually runs.
-
-Until that happens, further proposal work is **not** justified.

@@ -69,7 +69,7 @@ See `docs/feasibility_report.md`.
 
 ## Category experiment (BLOCKED)
 
-The official `rct_dataset.zip` download did not complete (non-browser GET returned HTTP 403 from AWS WAF; the browser copy stalled incomplete). Zip entries were not listed. No official category mapping was opened. **No material-category metrics exist.**
+The official zip is local and checksum-matched (`data/raw/rct_dataset.zip`, MD5 `96ea9966d9e203fd8f1acbbf029985f6`). Extraction and a sequence-disjoint 7-class split completed. **Held-out A/B/C metrics were not computed:** 33 exact-image MD5 groups (6 sequences) crossed splits, so evaluation was refused. Passing tests and a successful download do not establish method effectiveness.
 
 See `docs/category_feasibility_report.md`.
 

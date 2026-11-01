@@ -253,7 +253,7 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     archive = bundle.get("archive") or {}
     inspect = bundle.get("inspect") or {}
     readiness = (gate.get("deployment_readiness") or eval_payload.get("deployment_readiness") or {})
-    classes = eval_payload.get("classes") or gate.get("classes") or []
+    classes = eval_payload.get("classes") or gate.get("classes") or selection.get("included_categories") or []
     n_classes = max(len(classes), 1)
     chance = 1.0 / n_classes
     clean = eval_payload.get("clean_test") or {}
@@ -308,6 +308,8 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
         f"- **Category-model usefulness:** {'YES, limited' if model_useful else 'NO / unusable'}.",
         f"- **Incremental benefit of C over B:** {'YES at matched coverage (still not a reliability method)' if c_benefit else 'NO'}.",
         f"- **Enough evidence to justify a competition proposal:** **{proposal}**. {proposal_reason}",
+        f"- **Method-effectiveness decision:** **{'NO-GO' if blocked or not pipeline_ok else proposal}** "
+        "(a verified download or passing tests alone do not establish method effectiveness).",
         "",
         "Quality checks in gate C are ordinary input validation (unreadable / near-black / extremely blurred frames). "
         "They are not a novel tactile reliability method.",
@@ -327,6 +329,9 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     lines.append(f"- Official verified extract: {bool(bundle.get('official'))}")
     lines.append("")
     zip_listing = bundle.get("zip_listing") or {}
+    csv_members = zip_listing.get("csv_members") or []
+    n_csv = len(csv_members)
+    n_macosx_csv = sum(1 for name in csv_members if str(name).replace("\\", "/").startswith("__MACOSX/"))
     lines += [
         "## Zip inspection (before extraction)",
         "",
@@ -334,20 +339,26 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
         f"- Catalog members: {zip_listing.get('catalog_members')}",
         f"- Contact image members: {zip_listing.get('n_contact_image_members')}",
         f"- Force txt members: {zip_listing.get('n_force_txt_members')}",
-        f"- CSV members: {zip_listing.get('csv_members')}",
+        f"- CSV members: {n_csv} ({n_macosx_csv} AppleDouble `__MACOSX` entries)",
         f"- Material directories named in the zip: {zip_listing.get('n_material_dirs')}",
         f"- Sensor IDs in paths: {zip_listing.get('sensor_ids_in_paths')}",
         f"- Position IDs in paths: {zip_listing.get('position_ids_in_paths')}",
         f"- Suffix counts: `{json.dumps(zip_listing.get('suffix_counts') or {})}`",
         "",
     ]
-    if blocked or not bundle.get("official"):
+    if not bundle.get("official"):
         lines.append(
             "This run did **not** use official verified RCT extracted data. "
             "Unverified trees are not labelled official. A catalog file alone is not provenance."
         )
         if blocked:
             lines.append(f"BLOCKED: {blocked}")
+    elif blocked:
+        lines.append(
+            "Category labels were taken only from `material_categories.json` inside the archive. "
+            "Filenames were not used as class names. Evaluation did not complete."
+        )
+        lines.append(f"BLOCKED: {blocked}")
     else:
         lines.append(
             "Category labels were taken only from `material_categories.json` inside the archive. "
@@ -366,8 +377,26 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     lines.append(f"- Sensors: {summary.get('n_sensors')}")
     lines.append(f"- Positions: {summary.get('n_positions')}")
     lines.append(f"- Categories present after official mapping: {summary.get('categories_present')}")
+    lines.append(f"- Frames with official category: {summary.get('n_frames_with_category')}")
+    n_unlabeled_frames = None
+    if summary.get("n_frames") is not None and summary.get("n_frames_with_category") is not None:
+        n_unlabeled_frames = int(summary["n_frames"]) - int(summary["n_frames_with_category"])
+    lines.append(f"- Frames without official catalog match: {n_unlabeled_frames}")
+    lines.append(
+        f"- Unlabeled sequences (no official top_category): {(selection.get('coverage') or {}).get('n_unlabeled_sequences')}"
+    )
+    lines.append(f"- Records kept after coverage filter: {selection.get('n_records_kept')}")
+    lines.append(f"- Records dropped (unlabeled or sparse class): {selection.get('n_records_dropped')}")
     lines.append(f"- Included categories: {selection.get('included_categories')}")
     lines.append(f"- Excluded categories: `{json.dumps(selection.get('excluded_categories') or {})}`")
+    lines.append(
+        "- Directory `material_070020` did not match an `id` / `id_short` in official "
+        "`material_categories.json`; those frames were left unlabeled. No substitute mapping was invented."
+    )
+    lines.append(
+        "- Opened archive contact files use both `depth_107.png` and `depth_106.8.png`. "
+        "The adapter accepts integer and dotted depth stems from those inspected names."
+    )
     lines.append("")
     lines += [
         "## Splits (sequence-disjoint)",
@@ -386,7 +415,11 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
         )
     lines.append("")
     lines.append(f"- Sequence overlap: `{json.dumps(audit.get('overlap'))}`")
+    dup_groups = audit.get("cross_split_md5_duplicates") or []
+    dup_seqs = sorted({seq for group in dup_groups for seq in group.get("sequences") or []})
     lines.append(f"- Cross-split MD5 duplicates blocked: {audit.get('blocked_for_duplicate_leakage')}")
+    lines.append(f"- Duplicate MD5 groups: {len(dup_groups)}")
+    lines.append(f"- Sequences in duplicate groups: {dup_seqs}")
     lines.append(
         f"- Materials in more than one split: {audit.get('n_materials_in_more_than_one_split')}"
     )
