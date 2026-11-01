@@ -131,7 +131,7 @@ A contact sequence identifier, consistent with RCT's `(material, position, senso
 
 ## Missing information / concrete blockers
 
-1. **Held-out category evaluation blocked:** 33 exact-image MD5 groups (6 sequences, materials `0710340` and `701440`) cross the sequence-disjoint split. A/B/C metrics were not computed.
+1. **Exact-image copies exist across some contact sequences.** The blocked sequence-only split is archived in `reports/category/blocked_sequence_split/`. The current split assigns duplicate-connected sequence components together; this prevents known MD5 leakage but does not make materials independent.
 2. **Force `.txt` schema still unused.** Contact-frame features do not include force. The adapter does not guess a txt layout.
 3. **Directory `material_070020`** has no matching `id` / `id_short` in official `material_categories.json` (240 unlabeled frames). No substitute mapping was invented.
 4. Website demo frames remain **WebP conversions**, not the released PNGs.
@@ -140,5 +140,5 @@ A contact sequence identifier, consistent with RCT's `(material, position, senso
 
 - DONE: inspect public code, paper, project page, Figshare item metadata, the public demo material, and the checksum-matched Figshare zip.
 - DONE: extract catalog + contact frames + force txt to `data/rct` on D: (not committed).
-- BLOCKED: 7-class held-out A/B/C evaluation because of cross-split exact-image leakage.
+- DONE: 7-class held-out A/B/C evaluation on duplicate-connected sequence components (see `docs/category_feasibility_report.md`). Gate C did not beat B on clean test sequences.
 - Fallback already recorded: demo-stage **contact-position classification** on one public material. That is not category recognition and not unseen-material generalization.

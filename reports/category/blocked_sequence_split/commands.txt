@@ -1,0 +1,4 @@
+verify-archive --zip D:\tu_projects\touchguard\data\raw\rct_dataset.zip
+inspect --root D:\tu_projects\touchguard\data\rct\rct_dataset --categories D:\tu_projects\touchguard\data\rct\rct_dataset\material_categories.json
+manifest --root D:\tu_projects\touchguard\data\rct\rct_dataset --out D:\tu_projects\touchguard\reports\category\manifest.csv
+split --manifest D:\tu_projects\touchguard\reports\category\manifest.csv --out-dir D:\tu_projects\touchguard\reports\category\splits

@@ -260,31 +260,59 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     ungated = clean.get("A") or {}
     acc = ungated.get("ungated_accuracy")
     f1 = ungated.get("ungated_macro_f1")
+    eval_ran = bool(clean)
+    train_ran = bool(train_meta)
+    gate_ran = bool(gate.get("confidence_threshold") is not None or gate.get("n_val_sequences") is not None)
     model_useful = (
-        acc is not None
+        eval_ran
+        and acc is not None
         and f1 is not None
         and acc > chance + 0.10
         and f1 > chance + 0.05
     )
     matched = eval_payload.get("matched_coverage_clean") or {}
-    c_benefit = bool(matched.get("C_better_at_matched_coverage"))
+    c_compared = bool(eval_ran and "C_better_at_matched_coverage" in matched)
+    c_benefit = bool(matched.get("C_better_at_matched_coverage")) if c_compared else None
     pipeline_ok = bundle.get("pipeline_ok", False)
     blocked = bundle.get("blocked")
     if blocked:
         proposal = "NO"
         proposal_reason = f"Experiment blocked: {blocked}"
+        usefulness = "NOT EVALUATED"
+        c_vs_b = "NOT EVALUATED"
+        pipeline_status = "BLOCKED"
+        decision = "NO-GO"
+    elif not eval_ran:
+        proposal = "NO"
+        proposal_reason = "Held-out evaluation was NOT RUN, so usefulness is NOT EVALUATED."
+        usefulness = "NOT EVALUATED"
+        c_vs_b = "NOT EVALUATED"
+        pipeline_status = "PARTIAL" if train_ran or gate_ran else "NOT RUN"
+        decision = "NO-GO"
     elif not model_useful:
         proposal = "NO"
         proposal_reason = (
             "The simple category baseline is not useful enough on this sequence-disjoint "
             "split to justify a competition proposal."
         )
+        usefulness = "NO / unusable"
+        c_vs_b = (
+            "YES at matched coverage (still not a reliability method)"
+            if c_benefit
+            else "NO"
+        )
+        pipeline_status = "YES" if pipeline_ok else "PARTIAL"
+        decision = "NO-GO"
     elif readiness.get("deployment_readiness") == "FAILED" and not c_benefit:
         proposal = "NO"
         proposal_reason = (
             "Validation failed the deployment-readiness check and gate C did not beat "
             "confidence-only abstention at matched coverage."
         )
+        usefulness = "YES, limited"
+        c_vs_b = "NO"
+        pipeline_status = "YES" if pipeline_ok else "PARTIAL"
+        decision = "NO-GO"
     else:
         proposal = "NOT YET"
         proposal_reason = (
@@ -292,23 +320,32 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
             "offline experiment on public data. It is not enough to justify writing a "
             "competition proposal in this round."
         )
+        usefulness = "YES, limited"
+        c_vs_b = (
+            "YES at matched coverage (still not a reliability method)"
+            if c_benefit
+            else "NO"
+        )
+        pipeline_status = "YES" if pipeline_ok else "PARTIAL"
+        decision = "CONDITIONAL GO"
 
     lines = [
         "# TouchGuard category feasibility report",
         "",
         f"Date: {date.today()}. This report is the real-archive category experiment.",
         "The previous `docs/feasibility_report.md` and `reports/` outputs remain the demo-only stage.",
+        "The blocked sequence-only split audit is preserved under `reports/category/blocked_sequence_split/`.",
         "",
         "Working title context: TouchGuard — predict or abstain/reacquire on tactile contact sequences.",
         "This is a software study on public RCT data. No robot, partner, UI, or competition document.",
         "",
         "## Final verdict",
         "",
-        f"- **Pipeline feasibility:** {'YES' if pipeline_ok else 'NO / BLOCKED'}.",
-        f"- **Category-model usefulness:** {'YES, limited' if model_useful else 'NO / unusable'}.",
-        f"- **Incremental benefit of C over B:** {'YES at matched coverage (still not a reliability method)' if c_benefit else 'NO'}.",
+        f"- **Pipeline feasibility:** {pipeline_status}.",
+        f"- **Category-model usefulness:** {usefulness}.",
+        f"- **Incremental benefit of C over B:** {c_vs_b}.",
         f"- **Enough evidence to justify a competition proposal:** **{proposal}**. {proposal_reason}",
-        f"- **Method-effectiveness decision:** **{'NO-GO' if blocked or not pipeline_ok else proposal}** "
+        f"- **Method-effectiveness decision:** **{decision}** "
         "(a verified download or passing tests alone do not establish method effectiveness).",
         "",
         "Quality checks in gate C are ordinary input validation (unreadable / near-black / extremely blurred frames). "
@@ -399,27 +436,41 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     )
     lines.append("")
     lines += [
-        "## Splits (sequence-disjoint)",
+        "## Splits (duplicate-connected sequence components)",
         "",
-        "Unit: contact sequence `(material, position, sensor)`. Same material **may** appear in different splits.",
+        "Unit: connected component of contact sequences that share any non-null exact-file MD5, "
+        "including transitive links. Every frame in a sequence and every sequence in a component "
+        "is assigned to one split.",
+        "These groups prevent known exact-duplicate leakage; they do **not** establish independence "
+        "between materials or eliminate all possible similarities.",
         "**This experiment does not test unseen-material generalization.**",
         "",
-        "| Split | Frames | Sequences | Materials | Sensors | Labels |",
-        "|---|---:|---:|---:|---:|---:|",
+        f"- Components: {audit.get('n_components')}",
+        f"- Linked (multi-sequence) components: {audit.get('n_linked_components')}",
+        f"- Size histogram: `{json.dumps(audit.get('component_size_histogram') or {})}`",
+        f"- Achieved proportions: `{json.dumps(audit.get('achieved_proportions') or {})}`",
+        f"- Class coverage: `{json.dumps(audit.get('class_coverage') or {})}`",
+        "",
+        "| Split | Frames | Sequences | Components | Materials | Sensors | Labels |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for split in ("train", "val", "test"):
         row = audit.get(split) or {}
         lines.append(
             f"| {split} | {row.get('n_frames')} | {row.get('n_sequences')} | "
-            f"{row.get('n_materials')} | {row.get('n_sensors')} | {row.get('n_labels')} |"
+            f"{row.get('n_components')} | {row.get('n_materials')} | {row.get('n_sensors')} | {row.get('n_labels')} |"
         )
     lines.append("")
     lines.append(f"- Sequence overlap: `{json.dumps(audit.get('overlap'))}`")
+    lines.append(f"- Component overlap: `{json.dumps(audit.get('component_overlap'))}`")
     dup_groups = audit.get("cross_split_md5_duplicates") or []
     dup_seqs = sorted({seq for group in dup_groups for seq in group.get("sequences") or []})
     lines.append(f"- Cross-split MD5 duplicates blocked: {audit.get('blocked_for_duplicate_leakage')}")
-    lines.append(f"- Duplicate MD5 groups: {len(dup_groups)}")
-    lines.append(f"- Sequences in duplicate groups: {dup_seqs}")
+    lines.append(f"- Component overlap blocked: {audit.get('blocked_for_component_overlap')}")
+    lines.append(f"- Duplicate MD5 groups remaining: {len(dup_groups)}")
+    lines.append(f"- Sequences in remaining duplicate groups: {dup_seqs}")
+    linked = audit.get("linked_components") or []
+    lines.append(f"- Linked component sequence IDs: `{json.dumps([c.get('sequences') for c in linked])}`")
     lines.append(
         f"- Materials in more than one split: {audit.get('n_materials_in_more_than_one_split')}"
     )
@@ -430,21 +481,37 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     lines += [
         "## Model",
         "",
-        f"- Baseline: `{train_meta.get('model')}` with `{train_meta.get('features')}`",
-        f"- Train seconds (features + fit): {train_meta.get('train_seconds')}",
-        f"- Fit-only seconds: {train_meta.get('fit_seconds')}",
-        f"- Train frames / sequences: {train_meta.get('n_train_frames')} / {train_meta.get('n_train_sequences')}",
-        "- No additional models were searched.",
+    ]
+    if not train_ran:
+        lines.append("- Status: **NOT RUN**.")
+        lines.append("- No additional models were searched.")
+    else:
+        lines += [
+            f"- Baseline: `{train_meta.get('model')}` with `{train_meta.get('features')}`",
+            f"- Train seconds (features + fit): {train_meta.get('train_seconds')}",
+            f"- Fit-only seconds: {train_meta.get('fit_seconds')}",
+            f"- Train frames / sequences: {train_meta.get('n_train_frames')} / {train_meta.get('n_train_sequences')}",
+            "- No additional models were searched.",
+        ]
+    lines += [
         "",
         "## Validation gate (frozen before test)",
         "",
-        f"- n_val_sequences: {gate.get('n_val_sequences')}",
-        f"- Coverage policy: labelled ~90% coverage comparator, **not** a reliability guarantee.",
-        f"- Confidence threshold: {gate.get('confidence_threshold')}",
-        f"- Achieved val coverage: {gate.get('achieved_val_coverage')}",
-        f"- Deployment readiness: **{readiness.get('deployment_readiness')}**",
-        f"- Reasons: {readiness.get('reasons')}",
-        f"- Uncertainty: {readiness.get('uncertainty_note')}",
+    ]
+    if not gate_ran:
+        lines.append("- Status: **NOT RUN**.")
+        lines.append("- Coverage policy: labelled ~90% coverage comparator, **not** a reliability guarantee.")
+    else:
+        lines += [
+            f"- n_val_sequences: {gate.get('n_val_sequences')}",
+            f"- Coverage policy: labelled ~90% coverage comparator, **not** a reliability guarantee.",
+            f"- Confidence threshold: {gate.get('confidence_threshold')}",
+            f"- Achieved val coverage: {gate.get('achieved_val_coverage')}",
+            f"- Deployment readiness: **{readiness.get('deployment_readiness')}**",
+            f"- Reasons: {readiness.get('reasons')}",
+            f"- Uncertainty: {readiness.get('uncertainty_note')}",
+        ]
+    lines += [
         "",
         "If validation is unusable or the model is confidently wrong, readiness is FAILED. "
         "Hitting the coverage target does not convert that into a successful gate.",
@@ -470,19 +537,25 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     lines += [
         "## Clean held-out test (untouched until after validation freeze)",
         "",
-        f"Chance accuracy for {n_classes} classes is {chance:.3f}.",
-        "",
-        "| Gate | Coverage | Selective risk | Ungated acc | Ungated macro-F1 | Accepted | Clean reject |",
-        "|---|---:|---:|---:|---:|---:|---:|",
     ]
-    for g in ("A", "B", "C"):
-        m = clean.get(g) or {}
-        lines.append(
-            f"| {g} {m.get('name', '')} | {_fmt_metric(m.get('coverage'), 3)} | "
-            f"{_fmt_metric(m.get('selective_risk'))} | {_fmt_metric(m.get('ungated_accuracy'))} | "
-            f"{_fmt_metric(m.get('ungated_macro_f1'))} | {m.get('n_accepted')} | "
-            f"{_fmt_metric(m.get('clean_rejection_rate'), 3)} |"
-        )
+    if not eval_ran:
+        lines.append("Status: **NOT COMPUTED** (held-out evaluation was not run).")
+        lines.append("A blocked or incomplete experiment does not show that the model is unusable or that gate C is ineffective.")
+        lines.append("")
+    else:
+        lines.append(f"Chance accuracy for {n_classes} classes is {chance:.3f}.")
+        lines.append("If a gate accepts zero predictions, selective risk is undefined and accepted count is 0.")
+        lines.append("")
+        lines.append("| Gate | Coverage | Selective risk | Ungated acc | Ungated macro-F1 | Accepted | Clean reject |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|")
+        for g in ("A", "B", "C"):
+            m = clean.get(g) or {}
+            lines.append(
+                f"| {g} {m.get('name', '')} | {_fmt_metric(m.get('coverage'), 3)} | "
+                f"{_fmt_metric(m.get('selective_risk'))} | {_fmt_metric(m.get('ungated_accuracy'))} | "
+                f"{_fmt_metric(m.get('ungated_macro_f1'))} | {m.get('n_accepted')} | "
+                f"{_fmt_metric(m.get('clean_rejection_rate'), 3)} |"
+            )
     lines += [
         "",
         f"Matched-coverage B vs C: {matched.get('claim', '')}",

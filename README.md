@@ -67,11 +67,11 @@ Held-out test (6 sequences): ungated accuracy 0, macro-F1 0, coverage 1.0 for A/
 
 See `docs/feasibility_report.md`.
 
-## Category experiment (BLOCKED)
+## Category experiment
 
-The official zip is local and checksum-matched (`data/raw/rct_dataset.zip`, MD5 `96ea9966d9e203fd8f1acbbf029985f6`). Extraction and a sequence-disjoint 7-class split completed. **Held-out A/B/C metrics were not computed:** 33 exact-image MD5 groups (6 sequences) crossed splits, so evaluation was refused. Passing tests and a successful download do not establish method effectiveness.
+The official zip is checksum-matched. Duplicate-connected sequence components (seed 42) are the split unit so exact-file MD5 copies stay together. The earlier sequence-only split that leaked across splits is archived in `reports/category/blocked_sequence_split/`.
 
-See `docs/category_feasibility_report.md`.
+Held-out 7-class results: ungated accuracy 0.517 / macro-F1 0.472 versus majority 0.340. Gate C matched B on clean data (no incremental benefit). This is **not** unseen-material generalization and does not establish reliability. See `docs/category_feasibility_report.md`.
 
 ## Setup (Windows PowerShell)
 

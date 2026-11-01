@@ -159,9 +159,28 @@ def cmd_split(args: argparse.Namespace) -> int:
         )
     out_dir = Path(args.out_dir)
     write_split_tables(split_df, out_dir, audit)
-    print(json.dumps({k: audit[k] for k in ("seed", "train", "val", "test", "blocked_for_duplicate_leakage")}, indent=2))
-    if audit["blocked_for_duplicate_leakage"]:
-        print("BLOCKED: exact image duplicates cross splits. See audit.json.", file=sys.stderr)
+    print(
+        json.dumps(
+            {
+                k: audit[k]
+                for k in (
+                    "seed",
+                    "n_components",
+                    "n_linked_components",
+                    "train",
+                    "val",
+                    "test",
+                    "blocked_for_duplicate_leakage",
+                    "blocked_for_component_overlap",
+                    "achieved_proportions",
+                )
+                if k in audit
+            },
+            indent=2,
+        )
+    )
+    if audit["blocked_for_duplicate_leakage"] or audit.get("blocked_for_component_overlap"):
+        print("BLOCKED: exact image duplicates or component overlap cross splits. See audit.json.", file=sys.stderr)
         return 2
     return 0
 
