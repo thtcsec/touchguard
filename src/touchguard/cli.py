@@ -26,7 +26,9 @@ from touchguard.download import (
     extract_experiment_subset,
     figshare_download_command,
     inspect_zip,
+    validate_extract_reuse,
     verify_archive,
+    write_extract_provenance,
 )
 from touchguard.model import (
     aggregate_sequences,
@@ -480,7 +482,10 @@ def cmd_extract_archive(args: argparse.Namespace) -> int:
         return 2
     listing = inspect_zip(path)
     extracted = extract_experiment_subset(path, Path(args.dest), listing)
-    payload = {"verify": verify, "zip_listing": listing, "extract": extracted}
+    provenance = None
+    if extracted.get("status") == "OK":
+        provenance = write_extract_provenance(Path(args.dest), verify, extracted)
+    payload = {"verify": verify, "zip_listing": listing, "extract": extracted, "provenance": provenance}
     if args.out:
         _json_dump(Path(args.out), payload)
     print(json.dumps({"verify": verify["status"], "extract": extracted["status"], "n_extracted": extracted.get("n_extracted")}, indent=2))
@@ -513,67 +518,75 @@ def cmd_run_category(args: argparse.Namespace) -> int:
         commands.append(cmd)
         (work / "commands.txt").write_text("\n".join(commands) + "\n", encoding="utf-8")
 
+    def block(reason: str) -> int:
+        bundle["blocked"] = reason
+        bundle["official"] = False
+        write_category_feasibility_report(bundle, Path(args.report))
+        print("BLOCKED:", reason, file=sys.stderr)
+        return 2
+
     extract_dir = Path(args.extract_dir)
     zip_path = Path(args.zip) if args.zip else locate_archive_zip()
-    catalog_guess = list(extract_dir.rglob("material_categories.json")) if extract_dir.exists() else []
-    if not catalog_guess:
-        if zip_path is None:
-            bundle["blocked"] = "Complete rct_dataset.zip was not available."
-            write_category_feasibility_report(bundle, Path(args.report))
-            print("BLOCKED: archive missing", file=sys.stderr)
-            return 2
+    verify = None
+    if zip_path is not None:
         record(f"verify-archive --zip {zip_path}")
         verify = verify_archive(zip_path)
         bundle["archive"] = verify
+        bundle["official"] = False
         _json_dump(work / "archive_verify.json", verify)
-        if verify["status"] == "BLOCKED":
-            bundle["blocked"] = verify["reason"]
-            write_category_feasibility_report(bundle, Path(args.report))
-            print("BLOCKED:", verify["reason"], file=sys.stderr)
-            return 2
+        if verify.get("status") != "OK":
+            return block(verify.get("reason") or "Supplied archive failed verification.")
+
+    reuse = validate_extract_reuse(extract_dir, verify=verify)
+    bundle["extract_provenance"] = reuse
+    _json_dump(work / "extract_provenance.json", reuse)
+    if reuse.get("status") == "OK":
+        archive_meta = dict(verify or reuse.get("archive") or {})
+        archive_meta.update(
+            {
+                "status": "REUSED_EXTRACT",
+                "reason": reuse.get("reason"),
+                "official": True,
+                "published_md5": archive_meta.get("published_md5") or FIGSHARE_PUBLISHED_MD5,
+            }
+        )
+        bundle["archive"] = archive_meta
+        bundle["official"] = True
+        _json_dump(work / "archive_verify.json", archive_meta)
+    elif zip_path is not None and verify is not None and verify.get("status") == "OK":
         record(f"inspect-zip --zip {zip_path}")
         listing = inspect_zip(zip_path)
         bundle["zip_listing"] = listing
         _json_dump(work / "zip_listing.json", listing)
         if listing.get("status") != "OK":
-            bundle["blocked"] = listing.get("reason")
-            write_category_feasibility_report(bundle, Path(args.report))
-            return 2
+            return block(listing.get("reason") or "Zip inspection failed.")
         record(f"extract-archive --zip {zip_path} --dest {extract_dir}")
         extracted = extract_experiment_subset(zip_path, extract_dir, listing)
         bundle["extract"] = extracted
         _json_dump(work / "extract.json", extracted)
         if extracted.get("status") != "OK":
-            bundle["blocked"] = extracted.get("reason")
-            write_category_feasibility_report(bundle, Path(args.report))
-            return 2
+            return block(extracted.get("reason") or "Archive extract failed.")
+        provenance = write_extract_provenance(extract_dir, verify, extracted)
+        bundle["extract_provenance"] = provenance
+        _json_dump(work / "extract_provenance.json", provenance)
+        if provenance.get("status") != "OK":
+            return block(provenance.get("reason") or "Could not record verified-archive provenance.")
+        bundle["official"] = True
+        bundle["archive"] = {**verify, "official": True}
     else:
-        bundle["archive"] = {
-            "status": "REUSED_EXTRACT",
-            "path": str(zip_path) if zip_path else None,
-            "reason": "material_categories.json already present under extract-dir; zip extract skipped.",
-            "published_md5": FIGSHARE_PUBLISHED_MD5,
-        }
-        if zip_path and zip_path.is_file():
-            verify = verify_archive(zip_path)
-            bundle["archive"] = verify
-            bundle["zip_listing"] = inspect_zip(zip_path)
-            _json_dump(work / "archive_verify.json", verify)
-            _json_dump(work / "zip_listing.json", bundle["zip_listing"])
+        return block(
+            reuse.get("reason")
+            or "Complete rct_dataset.zip was not available, and extracted data has no verified provenance."
+        )
 
     try:
         root = find_extracted_root(extract_dir)
     except FileNotFoundError as exc:
-        bundle["blocked"] = str(exc)
-        write_category_feasibility_report(bundle, Path(args.report))
-        print("BLOCKED:", exc, file=sys.stderr)
-        return 2
+        return block(str(exc))
 
     cats = _find_categories(root)
     if cats is None:
-        bundle["blocked"] = "Official material_categories.json was not found after extract."
-        write_category_feasibility_report(bundle, Path(args.report))
-        return 2
+        return block("Official material_categories.json was not found after extract.")
 
     cfg = load_config(Path(args.config) if args.config else None)
     record(f"inspect --root {root} --categories {cats}")

@@ -27,6 +27,7 @@ CONTACT_MEMBER_RE = re.compile(
     re.I,
 )
 CATALOG_NAME = "material_categories.json"
+PROVENANCE_FILENAME = "touchguard_extract_provenance.json"
 FORCE_MEMBER_RE = re.compile(r"(^|/)force_data/.+\.txt$", re.I)
 CSV_MEMBER_RE = re.compile(r"\.csv$", re.I)
 
@@ -274,11 +275,206 @@ def extract_experiment_subset(zip_path: Path, dest_dir: Path, listing: dict[str,
         "status": "OK",
         "dest": str(dest_dir),
         "n_extracted": len(extracted),
+        "extracted_members": extracted,
         "n_skipped_unsafe": len(skipped_unsafe),
         "catalog_path": str(catalog_path) if catalog_path else None,
         "extracted_catalogs": [n for n in extracted if Path(n).name.lower() == CATALOG_NAME],
         "n_extracted_contact": sum(1 for n in extracted if CONTACT_MEMBER_RE.search(n)),
         "n_extracted_force": sum(1 for n in extracted if FORCE_MEMBER_RE.search(n)),
+    }
+
+
+def provenance_path(extract_dir: Path) -> Path:
+    return extract_dir.resolve() / PROVENANCE_FILENAME
+
+
+def build_extracted_file_manifest(dest_dir: Path, relative_names: Iterable[str]) -> dict[str, Any]:
+    dest_dir = dest_dir.resolve()
+    files: list[dict[str, Any]] = []
+    missing: list[str] = []
+    for name in relative_names:
+        rel = str(name).replace("\\", "/")
+        path = dest_dir / rel
+        if not path.is_file():
+            missing.append(rel)
+            continue
+        files.append(
+            {
+                "relative_path": rel,
+                "size_bytes": int(path.stat().st_size),
+                "md5": md5_file(path),
+            }
+        )
+    return {"files": files, "missing": missing}
+
+
+def write_extract_provenance(
+    dest_dir: Path,
+    verify: dict[str, Any],
+    extract: dict[str, Any],
+    files: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Record that dest_dir came from a successfully verified archive. Catalog-only is not enough."""
+    dest_dir = dest_dir.resolve()
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    members = extract.get("extracted_members") or []
+    if files is None:
+        built = build_extracted_file_manifest(dest_dir, members)
+        files = built["files"]
+        missing = built["missing"]
+    else:
+        missing = []
+    catalog_listed = any(Path(str(row.get("relative_path", ""))).name.lower() == CATALOG_NAME for row in files)
+    verified = verify.get("status") == "OK" and verify.get("published_md5_matched") is True
+    if not verified:
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "reason": "Refusing to record official provenance for an unverified archive.",
+            "archive": {
+                "path": verify.get("path"),
+                "local_md5": verify.get("local_md5"),
+                "published_md5": verify.get("published_md5"),
+                "published_md5_matched": verify.get("published_md5_matched"),
+                "verify_status": verify.get("status"),
+            },
+        }
+    if missing or not files or not catalog_listed:
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "reason": (
+                "Refusing to record official provenance: extracted files are missing or "
+                "the catalog is not in the file manifest."
+            ),
+            "missing": missing,
+        }
+    payload = {
+        "status": "OK",
+        "official": True,
+        "source": "official_verified_archive",
+        "archive": {
+            "path": verify.get("path"),
+            "size_bytes": verify.get("size_bytes"),
+            "local_md5": verify.get("local_md5"),
+            "published_md5": verify.get("published_md5"),
+            "published_md5_matched": verify.get("published_md5_matched"),
+            "verify_status": verify.get("status"),
+            "figshare_url": verify.get("figshare_url"),
+            "figshare_file_id": verify.get("figshare_file_id"),
+        },
+        "catalog_path": extract.get("catalog_path"),
+        "files": files,
+        "n_files": len(files),
+        "reason": "Extracted files are tied to a successfully verified archive.",
+    }
+    path = provenance_path(dest_dir)
+    path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    payload["provenance_path"] = str(path)
+    return payload
+
+
+def validate_extract_reuse(
+    extract_dir: Path,
+    verify: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Reuse extracted data only with a verified-archive file manifest. Catalog alone is insufficient."""
+    extract_dir = extract_dir.resolve()
+    catalogs = list(extract_dir.rglob(CATALOG_NAME)) if extract_dir.exists() else []
+    if verify is not None and verify.get("status") != "OK":
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "catalog_present": bool(catalogs),
+            "reason": verify.get("reason") or "Supplied archive failed verification.",
+        }
+    path = provenance_path(extract_dir)
+    if not path.is_file():
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "catalog_present": bool(catalogs),
+            "reason": (
+                "Extracted data cannot be reused: no provenance manifest tying the required "
+                "files to a successfully verified archive. Presence of material_categories.json "
+                "alone is not sufficient. Do not treat this tree as official RCT data."
+            ),
+        }
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "catalog_present": bool(catalogs),
+            "reason": f"Provenance manifest could not be read: {exc}",
+        }
+    archive = payload.get("archive") or {}
+    files = payload.get("files") or []
+    catalog_listed = any(Path(str(row.get("relative_path", ""))).name.lower() == CATALOG_NAME for row in files)
+    recorded_ok = (
+        payload.get("status") == "OK"
+        and payload.get("official") is True
+        and archive.get("verify_status") == "OK"
+        and archive.get("published_md5_matched") is True
+        and bool(files)
+        and catalog_listed
+    )
+    if not recorded_ok:
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "catalog_present": bool(catalogs),
+            "provenance_path": str(path),
+            "reason": (
+                "Recorded provenance is not from a successfully verified archive, or it does "
+                "not list the required extracted files including material_categories.json. "
+                "Do not treat this tree as official RCT data."
+            ),
+        }
+    missing: list[str] = []
+    mismatched: list[str] = []
+    for entry in files:
+        rel = str(entry.get("relative_path", "")).replace("\\", "/")
+        file_path = extract_dir / rel
+        if not rel or not file_path.is_file():
+            missing.append(rel or "<missing-path>")
+            continue
+        if entry.get("size_bytes") is not None and int(file_path.stat().st_size) != int(entry["size_bytes"]):
+            mismatched.append(rel)
+            continue
+        expected_md5 = entry.get("md5")
+        if expected_md5 and md5_file(file_path) != expected_md5:
+            mismatched.append(rel)
+    if missing or mismatched:
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "catalog_present": bool(catalogs),
+            "provenance_path": str(path),
+            "missing": missing,
+            "mismatched": mismatched,
+            "reason": (
+                "Extracted files do not match the recorded provenance manifest. "
+                "Do not treat this tree as official RCT data."
+            ),
+        }
+    if verify is not None and verify.get("local_md5") != archive.get("local_md5"):
+        return {
+            "status": "BLOCKED",
+            "official": False,
+            "catalog_present": bool(catalogs),
+            "provenance_path": str(path),
+            "reason": "Supplied archive MD5 does not match the provenance record.",
+        }
+    return {
+        "status": "OK",
+        "official": True,
+        "catalog_present": True,
+        "provenance_path": str(path),
+        "n_files": len(files),
+        "archive": archive,
+        "reason": "Reused extracted files match provenance from a successfully verified archive.",
     }
 
 

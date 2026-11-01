@@ -322,6 +322,9 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
     lines.append(f"- Local MD5: `{archive.get('local_md5')}`")
     lines.append(f"- Publisher checksum match: {archive.get('published_md5_matched')}")
     lines.append(f"- Status: {archive.get('status')} — {archive.get('reason', '')}")
+    provenance = bundle.get("extract_provenance") or {}
+    lines.append(f"- Extract provenance: {provenance.get('status')} — {provenance.get('reason', '')}")
+    lines.append(f"- Official verified extract: {bool(bundle.get('official'))}")
     lines.append("")
     zip_listing = bundle.get("zip_listing") or {}
     lines += [
@@ -337,8 +340,20 @@ def write_category_feasibility_report(bundle: dict[str, Any], out_path: Path) ->
         f"- Position IDs in paths: {zip_listing.get('position_ids_in_paths')}",
         f"- Suffix counts: `{json.dumps(zip_listing.get('suffix_counts') or {})}`",
         "",
-        "Category labels were taken only from `material_categories.json` inside the archive. "
-        "Filenames were not used as class names.",
+    ]
+    if blocked or not bundle.get("official"):
+        lines.append(
+            "This run did **not** use official verified RCT extracted data. "
+            "Unverified trees are not labelled official. A catalog file alone is not provenance."
+        )
+        if blocked:
+            lines.append(f"BLOCKED: {blocked}")
+    else:
+        lines.append(
+            "Category labels were taken only from `material_categories.json` inside the archive. "
+            "Filenames were not used as class names."
+        )
+    lines += [
         "",
         "## Dataset / subset",
         "",

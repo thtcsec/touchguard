@@ -252,6 +252,39 @@ def write_split_tables(df: pd.DataFrame, out_dir: Path, audit: dict[str, Any]) -
     (out_dir / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
 
 
+def _normalize_split_label(value: Any) -> str | None:
+    if value is None:
+        return None
+    try:
+        if pd.isna(value):
+            return None
+    except (TypeError, ValueError):
+        pass
+    text = str(value).strip()
+    if text == "" or text.lower() in {"nan", "none", "<na>", "nat", "null"}:
+        return None
+    return text
+
+
 def assert_no_test_in_fit(used_splits: set[str]) -> None:
     if "test" in used_splits:
         raise RuntimeError("Attempted to fit preprocessing, model, or thresholds on test data")
+
+
+def assert_fit_split(df: pd.DataFrame, expected_split: str) -> None:
+    """Require every input row to belong to a single expected split. Missing/null/mixed values fail."""
+    if "split" not in df.columns:
+        raise RuntimeError(
+            f"Missing split column; refusing to fit on rows not verified as '{expected_split}'"
+        )
+    normalized = df["split"].map(_normalize_split_label)
+    if bool(normalized.isna().any()):
+        raise RuntimeError(
+            f"Null or empty split values present; refusing to fit on unverified '{expected_split}' rows"
+        )
+    used = {str(v) for v in normalized.tolist()}
+    assert_no_test_in_fit(used)
+    if used != {expected_split}:
+        raise RuntimeError(
+            f"Expected every row to belong to '{expected_split}' split, found {sorted(used)}"
+        )
