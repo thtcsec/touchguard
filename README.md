@@ -16,6 +16,8 @@ There is **no robot**, no industrial partner, and no deployment validation in th
 | [`docs/proposal_outline_en.md`](docs/proposal_outline_en.md) | English proposal draft (not an official template; no advisor consent claimed). |
 | [`docs/claims_evidence_matrix.md`](docs/claims_evidence_matrix.md) | What may and may not be claimed. |
 | [`docs/demo_plan.md`](docs/demo_plan.md) | 2–3 minute walkthrough of the local sequence demonstrator. |
+| [`docs/replay_protocol.md`](docs/replay_protocol.md) | Frozen two-contact offline replay protocol. |
+| [`docs/replay_report.md`](docs/replay_report.md) | Replay results: no demonstrated adaptive benefit at the existing threshold. |
 | [`docs/demo_manifest.json`](docs/demo_manifest.json) | Hashes of the frozen category model, gate and eval artifacts. |
 | [`docs/submission_checklist.md`](docs/submission_checklist.md) | Organizer guidance and pending form fields. |
 | [`reports/tables.md`](reports/tables.md) | Demo A/B/C metrics on the held-out sequences. |
@@ -142,7 +144,17 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m touchguard serve-demo
 ```
 
-Open http://127.0.0.1:8501/ . Arbitrary folders stay CLI-only (`--input`). The UI only lists curated illustrations and other eligible held-out sequences under the configured local data root.
+Open http://127.0.0.1:8501/ (one-contact inspector) and http://127.0.0.1:8501/replay (two-contact offline replay). Arbitrary folders stay CLI-only (`--input`). The UI only lists curated illustrations and other eligible held-out sequences under the configured local data root.
+
+Two-contact replay (frozen model/gate, no refit):
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m touchguard audit-replay --splits reports\category\splits --out reports\replay
+.\.venv\Scripts\python.exe -m touchguard run-replay --splits reports\category\splits --root data\rct\rct_dataset --model reports\category\model --gates reports\category\gates --eval reports\category\eval --out reports\replay
+```
+
+See `docs/replay_protocol.md` and `docs/replay_report.md`. Replay on the existing test split is exploratory. Compact summaries live under `reports/replay/`; per-episode dumps are gitignored.
 
 Print Figshare file metadata (does not download the zip):
 
@@ -177,4 +189,5 @@ docs/               audit, demo report, category report, proposal drafts, demo m
 reports/            demo-stage summaries (tables, split audits, eval JSON, plots)
 reports/category/   category-stage evidence (checksum, audit, eval); raw data not included
 reports/demo/       small sequence-inference JSON/HTML (no RCT frames)
+reports/replay/     two-contact replay compact summaries (episode dumps gitignored)
 ```

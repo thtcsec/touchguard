@@ -55,3 +55,16 @@ def test_frame_path_cannot_escape(demo_http):
     assert status == 404
     status2, _ = _get(host, port, "/frame?example=clean_accepted&name=..\\..\\secret.png")
     assert status2 == 404
+
+
+def test_replay_page_shows_aggregates_and_no_improvement(demo_http):
+    host, port = demo_http
+    status, body = _get(host, port, "/replay")
+    text = body.decode("utf-8", errors="replace")
+    assert status == 200
+    assert "Two-contact offline replay" in text
+    assert "Adaptive benefit on this cohort" in text
+    assert "No improvement example exists" in text or "no first-wrong" in text.lower()
+    assert "CERTIFIED" not in text
+    assert "SAFE" not in text
+    assert "robot control" in text.lower()

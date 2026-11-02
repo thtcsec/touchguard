@@ -32,6 +32,7 @@ from touchguard.download import (
 )
 from touchguard.demo_catalog import freeze_demo_manifest, paths_from_env
 from touchguard.infer import infer_sequence
+from touchguard.replay_run import audit_splits, run_replay
 from touchguard.model import (
     aggregate_sequences,
     apply_gates,
@@ -810,6 +811,60 @@ def cmd_freeze_demo(args: argparse.Namespace) -> int:
     return 0 if not payload.get("blocker") else 2
 
 
+def cmd_audit_replay(args: argparse.Namespace) -> int:
+    bundle = audit_splits(Path(args.splits), Path(args.out))
+    compact = {
+        split: {
+            "n_episodes": payload["n_episodes"],
+            "n_sequences_in_split": payload["n_sequences_in_split"],
+            "exclusion_counts": payload.get("exclusion_counts"),
+            "episodes_per_label": payload.get("episodes_per_label"),
+            "sparse_labels": payload.get("sparse_labels"),
+        }
+        for split, payload in bundle["audit"]["splits"].items()
+    }
+    print(json.dumps({"out": args.out, "splits": compact}, indent=2))
+    return 0
+
+
+def cmd_run_replay(args: argparse.Namespace) -> int:
+    try:
+        summary = run_replay(
+            splits_dir=Path(args.splits),
+            root=Path(args.root),
+            model_dir=Path(args.model),
+            gates_dir=Path(args.gates),
+            eval_dir=Path(args.eval),
+            out_dir=Path(args.out),
+        )
+    except (FileNotFoundError, RuntimeError) as exc:
+        print("BLOCKED:", exc, file=sys.stderr)
+        return 2
+    print(
+        json.dumps(
+            {
+                "n_val_episodes": summary["n_val_episodes"],
+                "n_test_episodes": summary["n_test_episodes"],
+                "demonstrated_adaptive_benefit": summary["comparison"]["demonstrated_adaptive_benefit"],
+                "D": {
+                    k: summary["policies_test"]["D"][k]
+                    for k in (
+                        "n_accepted",
+                        "coverage",
+                        "selective_risk",
+                        "mean_contacts",
+                        "fraction_request_second",
+                        "transitions",
+                    )
+                },
+                "out": args.out,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
 def _find_categories(root: Path) -> Path | None:
     for cand in (
         root / "material_categories.json",
@@ -935,7 +990,7 @@ def build_parser() -> argparse.ArgumentParser:
     inf.add_argument("--embed-previews", action="store_true")
     inf.set_defaults(func=cmd_infer_sequence)
 
-    sd = sub.add_parser("serve-demo", help="Launch the local 127.0.0.1 Streamlit inspector")
+    sd = sub.add_parser("serve-demo", help="Launch the local 127.0.0.1 inspector")
     sd.add_argument("--address", default="127.0.0.1")
     sd.add_argument("--port", type=int, default=8501)
     sd.set_defaults(func=cmd_serve_demo)
@@ -943,6 +998,20 @@ def build_parser() -> argparse.ArgumentParser:
     fd = sub.add_parser("freeze-demo", help="Write docs/demo_manifest.json from local category artifacts")
     fd.add_argument("--out", default="docs/demo_manifest.json")
     fd.set_defaults(func=cmd_freeze_demo)
+
+    ar = sub.add_parser("audit-replay", help="Build and audit two-contact replay episodes (no model fit)")
+    ar.add_argument("--splits", default="reports/category/splits")
+    ar.add_argument("--out", default="reports/replay")
+    ar.set_defaults(func=cmd_audit_replay)
+
+    rr = sub.add_parser("run-replay", help="Run frozen two-contact offline replay on val/test episodes")
+    rr.add_argument("--splits", default="reports/category/splits")
+    rr.add_argument("--root", default="data/rct/rct_dataset")
+    rr.add_argument("--model", default="reports/category/model")
+    rr.add_argument("--gates", default="reports/category/gates")
+    rr.add_argument("--eval", default="reports/category/eval")
+    rr.add_argument("--out", default="reports/replay")
+    rr.set_defaults(func=cmd_run_replay)
     return p
 
 

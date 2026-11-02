@@ -70,6 +70,10 @@ def default_paths(repo_root: Path | None = None) -> dict[str, Path]:
         / "severe",
         "categories": root / "data" / "rct" / "rct_dataset" / "material_categories.json",
         "manifest": root / "docs" / "demo_manifest.json",
+        "replay_summary": root / "reports" / "replay" / "summary.json",
+        "replay_illustrations": root / "reports" / "replay" / "illustrations.json",
+        "replay_tables": root / "reports" / "replay" / "tables.md",
+        "replay_dir": root / "reports" / "replay",
     }
 
 

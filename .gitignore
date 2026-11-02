@@ -76,3 +76,9 @@ reports/demo/**/*.jpg
 reports/demo/**/*.jpeg
 reports/demo/**/*.webp
 reports/demo/**/frames/
+
+# Replay per-episode dumps and caches (compact summaries are committed)
+reports/replay/cache/
+reports/replay/episodes_val.json
+reports/replay/episodes_test.json
+reports/replay/**/*.jsonl

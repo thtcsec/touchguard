@@ -1,0 +1,14 @@
+{
+  "protocol": "docs/replay_protocol.md",
+  "pairing_seed": 42,
+  "budget_seeds": [
+    101,
+    202,
+    303
+  ],
+  "threshold": 0.360006186645478,
+  "fusion": "arithmetic_mean_of_valid_sequence_softmax",
+  "no_threshold_search": true,
+  "no_fusion_search": true,
+  "no_fitting": true
+}

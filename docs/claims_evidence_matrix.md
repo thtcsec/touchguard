@@ -46,4 +46,19 @@ Supported for the proposal: C01–C09, C11–C13, C20–C21, with the listed lim
 
 Could not be supported (do not put in slides or forms): C10, C14–C18, C22–C26 as positive claims.
 
+## Amendment 2026-11-02 (two-contact replay)
+
+Evidence freeze for this amendment: branch `feature/two-contact-replay` after `run-replay`. Historical category numbers above are unchanged.
+
+| ID | Claim | Status | Evidence | Permitted wording | Limitation |
+|---|---|---|---|---|---|
+| C24a | A local one-contact inspector exists | IMPLEMENTED | `src/touchguard/demo_server.py`; `python -m touchguard serve-demo` | “A 127.0.0.1 inspector can show one sequence’s PREDICT/REACQUIRE recommendation.” | Not a certified product. C24 above recorded the earlier no-GUI plan. |
+| C27 | Two-contact offline replay was executed on a matched episode cohort | IMPLEMENTED / MEASURED | `docs/replay_protocol.md`; `docs/replay_report.md`; `reports/replay/summary.json` | “On 101 test episodes (matching, seed 42), policies A–E and budget controls F_D/F_E were scored with the frozen classifier.” | Exploratory reuse of the inspected test split. Catalog `material_id`, not specimen UUID. |
+| C28 | Confidence-triggered second contact improves the error/coverage/cost tradeoff | NOT ESTABLISHED | D selective risk 0.5638 vs B 0.5618; recoveries 0; F_D mean risk 0.5596 | **Forbidden** as a positive claim. Say: “No demonstrated adaptive benefit at the existing frozen threshold.” | Always-two C did lower episode error (0.5545 → 0.4356) at two contacts; that is not the adaptive policy. |
+| C14 | Reacquisition improves classification or safety | NOT ESTABLISHED (still) | Replay recoveries = 0; 50 confidently wrong first contacts never requested contact 2 | **Forbidden.** | Bottleneck is the coverage-frozen τ, not a missing GUI. |
+
+Software tests at this amendment: 61 passed (synthetic fixtures plus local demo HTTP). Tests still do not establish scientific effectiveness (C19).
+
+The category report’s “NOT YET” proposal-readiness line is still a research-report judgment. This amendment does not rewrite it.
+
 The category feasibility report’s line “Enough evidence to justify a competition proposal: NOT YET” is a **research-report** judgment from the offline study. The applicant’s later decision to prepare a submission is a **process** decision. Do not silently rewrite that research report. In the proposal, state that the scientific claim remains conditional and that the submission presents an engineering workflow with those limits attached.
