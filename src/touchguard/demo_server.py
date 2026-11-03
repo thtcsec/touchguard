@@ -51,7 +51,7 @@ a.dl {{ display: inline-block; margin-right: 1rem; }}
 <body>
 <h1>TouchGuard</h1>
 <p class="sub">Inspect a tactile contact sequence and understand its prediction or reacquisition recommendation. Offline decision support — not robot control, not a safety certification.</p>
-<p><a href="/">One-contact inspector</a> · <a href="/replay">Two-contact offline replay</a></p>
+<p><a href="/">One-contact inspector</a> · <a href="/replay">Two-contact offline replay</a> · <a href="/budgeted">Experimental request trigger</a></p>
 {note}
 {body}
 </body>
@@ -83,6 +83,9 @@ def make_handler(paths: dict[str, Path]):
             parsed = urlparse(self.path)
             if parsed.path == "/":
                 self._send(200, self._index(parse_qs(parsed.query)))
+                return
+            if parsed.path == "/budgeted":
+                self._send(200, _budgeted_page(paths))
                 return
             if parsed.path == "/replay":
                 self._send(200, self._replay(parse_qs(parsed.query)))
@@ -447,3 +450,28 @@ def serve(address: str = "127.0.0.1", port: int = 8501) -> None:
     httpd = ThreadingHTTPServer((address, port), make_handler(paths))
     print(f"TouchGuard demo: http://{address}:{port}/")
     httpd.serve_forever()
+
+
+def _budgeted_page(paths):
+    source = paths["repo_root"] / "reports/replay_budgeted/summary.json"
+    if not source.exists():
+        return _page("<p>Budgeted trigger experiment NOT RUN.</p>")
+    data = json.loads(source.read_text(encoding="utf-8"))
+    body = "<h2>Validation-selected request trigger</h2><p class='warn'>Exploratory offline replay. The historical test was already inspected. No physical reacquisition.</p>"
+    body += "<p><a href='/replay'>Original negative replay result</a>: zero adaptive recoveries at the original trigger; this result remains visible separately.</p>"
+    body += "<h3>Validation candidates</h3><table><tr><th>Target</th><th>Trigger</th><th>Coverage</th><th>Wrong accepted/N</th><th>Contacts</th></tr>"
+    for c in data['validation']:
+        m=c['metrics']
+        body += f"<tr><td>{c['target']}</td><td>{c['request_threshold']:.6f}</td><td>{m['coverage']:.4f}</td><td>{m['wrong_accepted_over_episodes']:.4f}</td><td>{m['mean_contacts']:.4f}</td></tr>"
+    body += '</table><p>Selection: '+html.escape(data['selection'])+'</p>'
+    if data['selection']=='NO_CANDIDATE':
+        body += '<p>New test comparison and random controls: NOT RUN. No candidate met coverage ≥90% and mean contacts ≤1.50. Final acceptance threshold remains 0.360006186645478. No selected trigger or demonstrated improvement.</p>'
+    if data.get('test'):
+        body += '<h3>Same test cohort; measured outcomes</h3><table><tr><th>Policy</th><th>Accepted/N</th><th>Coverage</th><th>Risk</th><th>Wrong accepted/N</th><th>Contacts</th></tr>'
+        for name,r in data['test'].items():
+            m=r['selective']
+            body += f"<tr><td>{name}</td><td>{m['n_accepted']}/{m['n_episodes']}</td><td>{m['coverage']:.4f}</td><td>{_num(m['selective_risk'])}</td><td>{m['wrong_accepted_over_episodes']:.4f}</td><td>{m['mean_contacts']:.4f}</td></tr>"
+        body += '</table><p>Routing score is uncalibrated; final confidence threshold remains 0.360006186645478. Additional contacts and coverage must be considered alongside errors.</p>'
+        body += '<p>Dominating measured reference policies: '+html.escape(str(data.get('dominators')))+'. No general superiority claim.</p>'
+    body += '<details><summary>Protocol and evidence</summary><pre>'+html.escape(json.dumps({k:v for k,v in data.items() if k not in ('random_controls','test')},indent=2))+'</pre></details>'
+    return _page(body)

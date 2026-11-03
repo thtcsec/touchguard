@@ -82,3 +82,6 @@ reports/replay/cache/
 reports/replay/episodes_val.json
 reports/replay/episodes_test.json
 reports/replay/**/*.jsonl
+
+reports/replay_budgeted/cache/
+reports/replay_budgeted/details/

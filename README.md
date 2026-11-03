@@ -191,3 +191,12 @@ reports/category/   category-stage evidence (checksum, audit, eval); raw data no
 reports/demo/       small sequence-inference JSON/HTML (no RCT frames)
 reports/replay/     two-contact replay compact summaries (episode dumps gitignored)
 ```
+
+Budgeted request-trigger experiment (frozen classifier/gate):
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m touchguard.budgeted_replay
+```
+
+See `docs/budgeted_trigger_protocol.md` and `docs/budgeted_trigger_report.md`. Outcome: NO_CANDIDATE on validation; new test comparison NOT RUN. The separate experimental view is `/budgeted`; `/replay` retains the historical negative replay.

@@ -62,3 +62,7 @@ Software tests at this amendment: 61 passed (synthetic fixtures plus local demo 
 The category report’s “NOT YET” proposal-readiness line is still a research-report judgment. This amendment does not rewrite it.
 
 The category feasibility report’s line “Enough evidence to justify a competition proposal: NOT YET” is a **research-report** judgment from the offline study. The applicant’s later decision to prepare a submission is a **process** decision. Do not silently rewrite that research report. In the proposal, state that the scientific claim remains conditional and that the submission presents an engineering workflow with those limits attached.
+
+## Budgeted routing experiment (2026-11-03)
+
+`docs/budgeted_trigger_report.md` records NO_CANDIDATE on 97 validation episodes. Three prespecified routing budgets failed the frozen coverage/contact constraints; no new test or random-control results were computed. Permitted: auditable validation-selected routing evaluation with explicit failure. Not established: an improved adaptive tradeoff, calibrated confidence, physical reacquisition benefit. Historical replay claims remain unchanged.
