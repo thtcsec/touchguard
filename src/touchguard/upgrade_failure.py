@@ -181,7 +181,7 @@ def describe(table, columns):
 def run(args):
     t0 = perf_counter()
     assignment = load_assignments(args.baseline)
-    rows = assignment[assignment.split.isin(("train", "val"))]
+    rows = assignment[assignment.split.isin(("train", "val"))].assign(cluster=lambda data: data.cluster.astype(str))
     lock = json.loads((args.old / "protocol_lock.json").read_text())
     if sha256_file(args.embeddings) != lock["features"]["frozen_sha256"]:
         raise ValueError("Sparsh embedding SHA-256 differs from verified sprint artifact")
