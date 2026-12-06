@@ -4,7 +4,7 @@ import pytest
 
 from touchguard.contact_features import force_descriptor, sequence_vectors
 from touchguard.finalist import fit_contact_model
-from touchguard.finalist_metrics import calibrated, error_ranking, fit_temperature
+from touchguard.finalist_metrics import calibrated, error_ranking, fit_temperature, normalized_probabilities
 from touchguard.finalist_policy import fit_policy, request_mask
 from touchguard.specimens import find_copy_links, make_assignment
 
@@ -50,6 +50,14 @@ def test_equal_suspicion_does_not_rank_using_labels():
     assert got["curve"] == [[1.0, 0.5]]
     assert got["risk_by_coverage"]["0.5"] == {"coverage": 1.0, "risk": 0.5}
     assert got["auroc"] == 0.5
+
+
+def test_float32_probability_exports_are_normalized_in_float64():
+    raw = np.array([[0.2, 0.3, 0.5]], dtype=np.float32)
+    normalized = normalized_probabilities(raw)
+    assert normalized.dtype == np.float64
+    np.testing.assert_allclose(normalized.sum(axis=1), 1.0, atol=1e-12, rtol=0)
+    assert normalized.argmax() == raw.argmax()
 
 
 def test_force_uses_unique_raw_channel_at_each_height(tmp_path):

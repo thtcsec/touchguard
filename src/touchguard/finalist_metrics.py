@@ -85,6 +85,11 @@ def calibrated(prob, temperature):
     return softmax(np.log(np.clip(prob, 1e-15, 1)) / temperature, axis=1)
 
 
+def normalized_probabilities(prob):
+    values = np.asarray(prob, dtype=np.float64)
+    return values / values.sum(axis=1, keepdims=True)
+
+
 def fit_temperature(rows, prob, classes):
     assert_fit_split(rows, "val")
     y = np.searchsorted(classes, rows.label)

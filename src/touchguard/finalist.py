@@ -17,7 +17,7 @@ from .config import load_config
 from .finalist_data import dump
 from .finalist_history import historical_audit
 from .finalist_metrics import (
-    calibrated, classification, fit_temperature, fixed_coverage_threshold, paired_accuracy_gain,
+    calibrated, classification, fit_temperature, fixed_coverage_threshold, normalized_probabilities, paired_accuracy_gain,
     probability_metrics,
 )
 from .finalist_policy import evaluate_policies, fit_policy, fit_quality, quality_evaluation, replay_episodes, signals
@@ -42,11 +42,13 @@ def fit_contact_model(rows, cache, strategy, cfg):
 
 def predict_contacts(pipe, rows, cache, strategy):
     if strategy != "frame_mean":
-        return pipe.predict_proba(np.stack([cache["vectors"][sid][strategy] for sid in rows.index]))
+        prob = pipe.predict_proba(np.stack([cache["vectors"][sid][strategy] for sid in rows.index]))
+        return normalized_probabilities(prob)
     data = [cache["frame_vectors"][sid] for sid in rows.index]
     lengths = np.asarray([len(a) for a in data])
-    prob = pipe.predict_proba(np.concatenate(data))
-    return np.add.reduceat(prob, np.r_[0, lengths.cumsum()[:-1]], axis=0) / lengths[:, None]
+    prob = pipe.predict_proba(np.concatenate(data)).astype(np.float64)
+    means = np.add.reduceat(prob, np.r_[0, lengths.cumsum()[:-1]], axis=0) / lengths[:, None]
+    return normalized_probabilities(means)
 
 
 def save_predictions(path, rows, probabilities, classes):

@@ -10,7 +10,7 @@ import pandas as pd
 
 from .contact_features import image_descriptors, sequence_vectors
 from .finalist_data import dump
-from .finalist_metrics import calibrated, uncertainty
+from .finalist_metrics import calibrated, normalized_probabilities, uncertainty
 from .finalist_policy import utility_lookup
 from .rct import DEPTH_FILE_RE
 from .sequence_io import load_sequence_folder, sha256_file
@@ -45,10 +45,11 @@ def inspect_contact(experiment, input_dir, sequence_id, remaining_contacts, budg
     strategy = bundle["strategy"]
     model = bundle["model"]
     if strategy == "frame_mean":
-        prob = model.predict_proba(values).mean(axis=0, keepdims=True)
+        prob = model.predict_proba(values).mean(axis=0, keepdims=True, dtype=np.float64)
     else:
         representation = sequence_vectors(values, None)[strategy]
         prob = model.predict_proba(representation[None, :])
+    prob = normalized_probabilities(prob)
     scaled = calibrated(prob, lock["temperature"])
     index = int(prob[0].argmax())
     conf = float(prob.max())
