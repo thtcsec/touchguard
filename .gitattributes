@@ -1,2 +1,3 @@
 # Preserve the bytes referenced by the finalist protocol lock on every platform.
 /reports/finalist/split_*.csv -text whitespace=cr-at-eol
+/reports/competitive-upgrade/real/frames.csv text eol=lf

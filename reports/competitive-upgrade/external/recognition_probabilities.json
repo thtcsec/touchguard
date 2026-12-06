@@ -1,0 +1,77 @@
+{
+  "nll": 1.008451776986008,
+  "brier": 0.7444084008941465,
+  "ece": 0.34307529245104107,
+  "reliability_bins": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.1,
+      "upper": 0.2,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.3,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.3,
+      "upper": 0.4,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.5,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.6,
+      "n": 2,
+      "confidence": 0.5640169978141785,
+      "accuracy": 0.5
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.7,
+      "n": 2,
+      "confidence": 0.6815221309661865,
+      "accuracy": 0.5
+    },
+    {
+      "lower": 0.7,
+      "upper": 0.8,
+      "n": 1,
+      "confidence": 0.79509437084198,
+      "accuracy": 1.0
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.9,
+      "n": 2,
+      "confidence": 0.8527715802192688,
+      "accuracy": 0.0
+    },
+    {
+      "lower": 0.9,
+      "upper": 1.0,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+    }
+  ]
+}

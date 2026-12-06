@@ -1,0 +1,119 @@
+{
+  "checks": {
+    "RD-01": "PASS",
+    "RD-02": "PASS",
+    "RD-03": "PASS",
+    "RD-04": "PASS",
+    "RD-05": "PASS",
+    "RD-06": "SEE sparsh_verification.json",
+    "RD-07": "PASS",
+    "RD-08": "PASS",
+    "RD-09": "PASS",
+    "RD-10": "PASS"
+  },
+  "code_commit": "80943232bbfba11d3f7e27ee37ef845c3d291247",
+  "archive": {
+    "status": "OK",
+    "path": "D:\\tu_projects\\touchguard\\data\\raw\\rct_dataset.zip",
+    "size_bytes": 9905561734,
+    "size_gib": 9.2253,
+    "local_md5": "96ea9966d9e203fd8f1acbbf029985f6",
+    "published_md5": "96ea9966d9e203fd8f1acbbf029985f6",
+    "published_md5_matched": true,
+    "reason": "Local MD5 matches the Figshare-published MD5.",
+    "figshare_url": "https://figshare.com/ndownloader/files/65037834",
+    "figshare_share": "https://figshare.com/s/a5ed417ba6602ccad0f6",
+    "figshare_file_id": "65037834"
+  },
+  "source_manifest_sha256": "1fa929ecbba0a7bbe63a0cfacd866e3497d0f08f1a3dc5d3d9546acc5c33bf32",
+  "split_sha256": "0a6d1e5a02b202cc15956458d30f52837e835530f38832b35a1dc315fc4de63c",
+  "cpu_model_sha256": "d9c80ab6a9b2bcb4436882802aecf1b3619a64a69017be2de7522edc06516739",
+  "fallback_trace": [
+    {
+      "sequence_id": "0701320__p1__s3",
+      "frame": 3,
+      "reference": 0,
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "rest_shape": [
+        480,
+        640,
+        3
+      ]
+    },
+    {
+      "sequence_id": "0701320__p1__s3",
+      "frame": 8,
+      "reference": 0,
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "rest_shape": [
+        480,
+        640,
+        3
+      ]
+    },
+    {
+      "sequence_id": "0701320__p1__s3",
+      "frame": 10,
+      "reference": 0,
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "rest_shape": [
+        480,
+        640,
+        3
+      ]
+    },
+    {
+      "sequence_id": "0701320__p1__s3",
+      "frame": 15,
+      "reference": 0,
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "rest_shape": [
+        480,
+        640,
+        3
+      ]
+    }
+  ],
+  "identical_cpu_serialization": true,
+  "catalogs": 24,
+  "contacts": 48,
+  "pairs": 24,
+  "frames": 771,
+  "sensor_coverage": {
+    "3": 20,
+    "1": 18,
+    "2": 10
+  },
+  "category_coverage": {
+    "Metal": 10,
+    "Paper_Cardboard": 8,
+    "Plastic_Rubber": 8,
+    "Crafts": 6,
+    "Textiles_Leather": 6,
+    "Wood_Bamboo_Cork": 6,
+    "Small_Items": 4
+  },
+  "unavailable_metadata": [
+    "physical specimen UUID",
+    "calibrated inter-contact time or measured acquisition cost"
+  ],
+  "prior_copy_audit_sha256": "0c2ca8411aec1591785e2de06dd988b701a6f3c9d28241b0939a04d03e9a7ef4",
+  "prior_catalog_only_copy_components_across_splits": 0,
+  "seconds": 92.64535700000124
+}

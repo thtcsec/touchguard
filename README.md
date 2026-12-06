@@ -1,5 +1,11 @@
 # TouchGuard
 
+The [competitive upgrade report](docs/competitive_upgrade_report.md) distinguishes
+real-data scientific evaluation, opt-in real-data integration, software tests,
+the external VidTouch pilot and physical deployment status. See the
+[reproduction commands](docs/competitive_upgrade_reproduce.md) for the
+immutable RCT and Sparsh inputs and optional local evidence panel.
+
 The [final Sparsh research study](docs/final_research_results.md) examines
 catalog overlap, a validation-ranked SVM challenger and embedding-aware
 replay. The [updated defense claims and demo](docs/final_research_defense.md)

@@ -1,0 +1,11 @@
+{
+  "live_cpu_inference_examples": [
+    "0700000__p1__s2",
+    "0700000__p2__s1",
+    "0700000__p4__s1",
+    "0700170__p3__s2",
+    "0700720__p2__s3"
+  ],
+  "agreement_absolute_tolerance": 1e-07,
+  "upgrade_panel_uses_saved_evidence": true
+}

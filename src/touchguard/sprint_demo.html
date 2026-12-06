@@ -33,6 +33,12 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}dd{margin
 </div>
 <section class="card reveal" id="recorded"><h2>Recorded counterfactual</h2><p class="muted">Inspect the existing second press and how fusion changed the outcome.</p><button id="show" class="separation">Reveal second press</button><div id="second" hidden><div class="strip separation" id="second-images"></div><p id="outcome" class="separation"></p></div></section>
 <section class="card reveal" hidden id="research"><h2>Saved Sparsh research comparison</h2><p id="research-pred"></p><p id="research-trace" class="muted"></p></section>
+<section class="card reveal" id="utility-evidence" hidden>
+<h2>Saved research evidence · recorded Sparsh replay</h2>
+<p id="utility-summary"></p>
+<dl id="cost-sensitivity"></dl>
+<details class="trace"><summary>Recorded rescue and harm · source IDs</summary><pre id="utility-examples"></pre></details>
+</section>
 <details class="trace"><summary>Experiment trace</summary><pre id="trace"></pre><button id="download">Save trace</button></details>
 <small>Recorded tactile frames from <a href="https://faerber-lab.github.io/RCT/" style="color:inherit">RCT, He et al.</a> · CC BY 4.0 · resized for display</small>
 </main>
@@ -118,5 +124,20 @@ el("download").addEventListener("click",()=>{
  const anchor=document.createElement("a");anchor.href=url;anchor.download="touchguard-trace.json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 });
 replay();
+const audited=book.upgrade_evidence;
+if(audited){
+ el("utility-evidence").hidden=false;
+ el("utility-summary").textContent=audited.operational_status+" · "+audited.pairs+" recorded pairs · "+audited.counts.rescue+
+  " rescues · "+audited.counts.harm+" harms · "+audited.counts.unresolved+" stayed wrong.";
+ field("cost-sensitivity",Object.entries(audited.sensitivity).map(([cost,value])=>["Contact cost "+cost,pp(value)]));
+ const lines=[];
+ for(const [name,trial] of Object.entries(audited.examples)){
+  lines.push(name.toUpperCase()+" · "+trial.contact1_sequence_id+" → "+trial.contact2_sequence_id);
+  lines.push(label(trial.first_pred)+" → fused "+label(trial.fused_pred)+" · reference "+label(trial.label));
+  lines.push("Predicted-class prototype gap "+trial.predicted_catalog_gap.toFixed(3)+" · signed utility "+pp(trial.utility_at_primary_cost_if_requested));
+ }
+ lines.push("Source ledger SHA-256 "+audited.source_sha256);
+ el("utility-examples").textContent=lines.join("\n");
+}
 </script>
 </html>

@@ -133,7 +133,8 @@ class DemoData:
                 }
             entries.append(evidence)
         return {"examples": entries, "selection_sha256": self.digest,
-                "model_sha256": self.lock["model_sha256"], "model": self.lock["selected"]}
+                "model_sha256": self.lock["model_sha256"], "model": self.lock["selected"],
+                "upgrade_evidence": getattr(self, "upgrade_evidence", None)}
 
     def live(self, sid, budget):
         if sid not in self.subjects:
@@ -209,10 +210,13 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path("reports/category/manifest.csv"))
     parser.add_argument("--archive", type=Path, default=Path("data/raw/rct_dataset.zip"))
     parser.add_argument("--research", type=Path, help="Show saved evidence from a separate final research run")
+    parser.add_argument("--upgrade-evidence", type=Path, help="Show audited historical utility and source observations")
     parser.add_argument("--port", type=int, default=8511)
     parser.add_argument("--export", type=Path)
     args = parser.parse_args()
     data = DemoData(args.experiment, args.root, args.manifest, args.archive, args.research)
+    if args.upgrade_evidence:
+        data.upgrade_evidence = json.loads(args.upgrade_evidence.read_text(encoding="utf-8"))
     if args.export:
         args.export.write_bytes(render(data.replay(), False))
         return

@@ -1,0 +1,168 @@
+{
+  "RD-06": "PASS",
+  "contacts": 48,
+  "max_absolute_difference": 0.0,
+  "exact_match_all_embeddings": true,
+  "provenance": [
+    {
+      "source_commit": "fee6a05a97330eca014b59c71ac41596fe3974a7",
+      "weights_sha256": "4126ba669f0fbe62b50893f46185d021f86d7a3dc671ac6397b2e9e3b9aeb8b8",
+      "parameters": 21894144,
+      "window_batch": 16,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "peak_allocated_vram_bytes": 241736704,
+      "peak_reserved_vram_bytes": 283115520,
+      "mismatched_background_fallback": [
+        "0701320__p1__s3"
+      ],
+      "fallback_trace": [
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 8,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        },
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 3,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        },
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 15,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        },
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 10,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        }
+      ],
+      "background_mode": "archive",
+      "seconds": 11.939649099978851,
+      "transform": "RGB rest subtraction, clockwise landscape rotation, bilinear 320x240, two stride-five depth windows; mean patch and window pooling"
+    },
+    {
+      "source_commit": "fee6a05a97330eca014b59c71ac41596fe3974a7",
+      "weights_sha256": "4126ba669f0fbe62b50893f46185d021f86d7a3dc671ac6397b2e9e3b9aeb8b8",
+      "parameters": 21894144,
+      "window_batch": 16,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "peak_allocated_vram_bytes": 241736704,
+      "peak_reserved_vram_bytes": 283115520,
+      "mismatched_background_fallback": [
+        "0701320__p1__s3"
+      ],
+      "fallback_trace": [
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 8,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        },
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 3,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        },
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 15,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        },
+        {
+          "sequence_id": "0701320__p1__s3",
+          "frame": 10,
+          "reference": 0,
+          "frame_shape": [
+            1080,
+            1920,
+            3
+          ],
+          "rest_shape": [
+            480,
+            640,
+            3
+          ]
+        }
+      ],
+      "background_mode": "archive",
+      "seconds": 9.012006700009806,
+      "transform": "RGB rest subtraction, clockwise landscape rotation, bilinear 320x240, two stride-five depth windows; mean patch and window pooling"
+    }
+  ]
+}
