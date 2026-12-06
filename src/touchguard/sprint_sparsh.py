@@ -142,7 +142,7 @@ def extract(args):
     provenance = {
         "source_commit": SOURCE_COMMIT, "weights_sha256": WEIGHTS_SHA256,
         "parameters": parameter_count, "window_batch": 2 * args.batch,
-        "device": str(device), "torch": torch.__version__, "cuda": torch.version.cuda,
+        "device": str(device), "torch": str(torch.__version__), "cuda": torch.version.cuda,
         "gpu": torch.cuda.get_device_name() if args.device == "cuda" else None,
         "peak_allocated_vram_bytes": torch.cuda.max_memory_allocated() if args.device == "cuda" else 0,
         "peak_reserved_vram_bytes": torch.cuda.max_memory_reserved() if args.device == "cuda" else 0,
