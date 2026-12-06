@@ -1,0 +1,15 @@
+TouchGuard CPU sprint verification
+
+Research source commit: e3c8974
+Frozen finalist comparison: ac8937b
+CPU shortlist and policy comparison: reports/sprint-cpu/metrics.json
+Independent CPU rerun: identical model, selection lock, probabilities and
+routing CSV hashes. Metrics agreed after removing timing.
+Verification: 9 test-model result groups, 8 validation-model result groups,
+and both routing ledgers passed. The original verifier passed all 61 groups.
+Full test suite: 82 passed.
+Demo: loopback inference matched saved raw confidence within 1e-7 across
+five recorded tactile inputs. Chromium headless opened the standalone export,
+hid the unavailable live controls and revealed the recorded rescue on click.
+The first verification used pandas Series equality on differing string dtypes.
+Index and value equality corrected the verifier. Predictions remained intact.

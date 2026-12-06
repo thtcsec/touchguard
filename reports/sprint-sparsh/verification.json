@@ -1,0 +1,24 @@
+{
+  "feature_rows": 1817,
+  "max_abs_feature_difference": 0.0,
+  "equal_artifact_hashes": {
+    "contact_decisions.csv": true,
+    "diagnostic_contacts.csv": true,
+    "pairs_test.csv": true,
+    "pairs_val.csv": true,
+    "probabilities_test.csv": true,
+    "probabilities_val.csv": true,
+    "routing_test.csv": true,
+    "routing_val.csv": true,
+    "selection_lock.json": true
+  },
+  "metrics_equal_except_timing": true,
+  "first_and_repeat_probe_seconds": [
+    22.182853799982695,
+    24.647856099996716
+  ],
+  "first_and_repeat_feature_seconds": [
+    183.35159239999484,
+    152.5846528999973
+  ]
+}

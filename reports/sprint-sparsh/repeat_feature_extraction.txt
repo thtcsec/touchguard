@@ -1,0 +1,14 @@
+D:\tu_projects\touchguard\data\rct\sprint-sparsh\source\tactile_ssl\model\layers\attention.py:37: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+D:\tu_projects\touchguard\data\rct\sprint-sparsh\source\tactile_ssl\model\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+D:\tu_projects\touchguard\data\rct\sprint-sparsh\source\tactile_ssl\model\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+Queued paired depth windows for 1 contacts
+Queued paired depth windows for 301 contacts
+Queued paired depth windows for 601 contacts
+Queued paired depth windows for 901 contacts
+Queued paired depth windows for 1201 contacts
+Queued paired depth windows for 1501 contacts
+Queued paired depth windows for 1801 contacts
+{'source_commit': 'fee6a05a97330eca014b59c71ac41596fe3974a7', 'weights_sha256': '4126ba669f0fbe62b50893f46185d021f86d7a3dc671ac6397b2e9e3b9aeb8b8', 'parameters': 21894144, 'window_batch': 16, 'device': 'cuda', 'torch': '2.5.1+cu121', 'cuda': '12.1', 'gpu': 'NVIDIA GeForce RTX 4050 Laptop GPU', 'peak_allocated_vram_bytes': 241736704, 'peak_reserved_vram_bytes': 289406976, 'mismatched_background_fallback': ['0701320__p1__s3'], 'seconds': 152.5846528999973, 'transform': 'RGB rest subtraction, clockwise landscape rotation, bilinear 320x240, two stride-five depth windows; mean patch and window pooling'}

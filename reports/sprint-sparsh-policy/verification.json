@@ -1,0 +1,11 @@
+{
+  "repeated_file_hash_matches": {
+    "contact_decisions.csv": true,
+    "metrics.json": true,
+    "pairs_test.csv": true,
+    "pairs_val.csv": true,
+    "routing_test.csv": true,
+    "routing_val.csv": true,
+    "selection_lock.json": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "same_metrics_excluding_timing": true,
+  "matching_sha256": {
+    "contact_decisions.csv": true,
+    "diagnostic_contacts.csv": true,
+    "model.joblib": true,
+    "pairs_test.csv": true,
+    "pairs_val.csv": true,
+    "probabilities_test.csv": true,
+    "probabilities_val.csv": true,
+    "routing_test.csv": true,
+    "routing_val.csv": true,
+    "selection_lock.json": true
+  }
+}

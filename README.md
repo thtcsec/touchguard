@@ -1,5 +1,10 @@
 # TouchGuard
 
+The [competitive sprint](docs/sprint_results.md) adds a separate recognition
+and policy study, [tactile encoder feasibility](docs/sprint_pretrained.md), and
+a [local and offline defense demo](docs/sprint_defense.md). The verified
+finalist package remains the frozen baseline.
+
 ## Finalist experiment
 
 The finalist workflow evaluates held-out RCT catalog IDs, compares contact-frame

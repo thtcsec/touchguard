@@ -1,0 +1,2 @@
+Validation frozen: frame_mean; {'0.25': None, '0.5': None, '0.75': None}
+Saved reports\sprint-sparsh\metrics.json

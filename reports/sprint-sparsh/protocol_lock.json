@@ -1,0 +1,148 @@
+{
+  "git_commit": "4cdb100ff94a202d4977bb27bf710d0bee194f19",
+  "config": {
+    "id": "touchguard-sprint-v1",
+    "baseline_commit": "ac8937b",
+    "seed": 42,
+    "bootstrap": 1000,
+    "contact_cost": 0.05,
+    "abstain_cost": 0.6,
+    "budgets": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "cost_sensitivity": [
+      0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "models": [
+      [
+        "frame_mean",
+        "frame_mean",
+        "balanced",
+        1.0
+      ],
+      [
+        "moments_balanced",
+        "mean_std",
+        "balanced",
+        1.0
+      ],
+      [
+        "moments_unweighted",
+        "mean_std",
+        "none",
+        1.0
+      ],
+      [
+        "moments_catalog_regularized",
+        "mean_std",
+        "catalog",
+        0.05
+      ],
+      [
+        "rest_texture",
+        "rest_texture",
+        "balanced",
+        0.05
+      ],
+      [
+        "rest_texture_catalog",
+        "rest_texture",
+        "catalog",
+        0.05
+      ],
+      [
+        "rest_texture_unweighted",
+        "rest_texture",
+        "none",
+        0.05
+      ],
+      [
+        "rest_texture_rbf",
+        "rest_texture",
+        "balanced",
+        0.05
+      ]
+    ],
+    "frozens": [
+      [
+        "sparsh_linear",
+        "sparsh",
+        "catalog",
+        0.05
+      ]
+    ],
+    "utility_contexts": [
+      "confidence",
+      "margin",
+      "calibrated_error"
+    ]
+  },
+  "config_sha256": "702566cd92be243f434eebbd8b2304e0948425526cb89eab038f14cca05902bf",
+  "protocol_sha256": "ee3f3540e883e8f6ba894d94eafddf0f23fa5ed5b3b7e6aacc5f94c7464d2386",
+  "split_sha256": "0a6d1e5a02b202cc15956458d30f52837e835530f38832b35a1dc315fc4de63c",
+  "baseline_metrics_sha256": "834b11815f4eb969ba52ea2af2fa008b40a21e072cdc8944b75a986c4b7cd3d9",
+  "features": {
+    "rest_sha256": "5842745060e20986d588ba0b21a2fef3c6a9fc361f7a6f8f4f4f310b6daf3182",
+    "frame_cache_sha256": "4cbdb32e454f6d3862322f4ef0a72f0259f593cf8693f57ee7cd299eb9610b56",
+    "dataset": {
+      "dataset": "RCT Figshare file 65037834",
+      "catalog_sha256": "1d525f3a01492e48507185ff7c6848e171eda39c7a6a0cab62b4150dfe445132",
+      "frame_manifest_sha256": "1fa929ecbba0a7bbe63a0cfacd866e3497d0f08f1a3dc5d3d9546acc5c33bf32",
+      "historical_manifest_sha256": "704e01c702be31a72b263ca86d39bf3debc06d480a7cd4024bd1ba7d293fe015",
+      "frame_manifest_rows": 29039,
+      "verified_labeled_frames": 29039,
+      "excluded_unlabeled_frames": 0,
+      "excluded_unlabeled_catalogs": [],
+      "force_channel": "abs_raw_force_z",
+      "force_status_counts": {
+        "matched": 1659,
+        "repeated_image_height": 83,
+        "ambiguous_height": 68,
+        "insufficient_heights": 7
+      },
+      "workers": 6,
+      "prepare_seconds": 268.2080983000051
+    },
+    "pretrained": {
+      "source_commit": "fee6a05a97330eca014b59c71ac41596fe3974a7",
+      "weights_sha256": "4126ba669f0fbe62b50893f46185d021f86d7a3dc671ac6397b2e9e3b9aeb8b8",
+      "parameters": 21894144,
+      "window_batch": 16,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "peak_allocated_vram_bytes": 241736704,
+      "peak_reserved_vram_bytes": 289406976,
+      "mismatched_background_fallback": [
+        "0701320__p1__s3"
+      ],
+      "seconds": 183.35159239999484,
+      "transform": "RGB rest subtraction, clockwise landscape rotation, bilinear 320x240, two stride-five depth windows; mean patch and window pooling"
+    },
+    "frozen_sha256": "6cdd39476371cc3ad4d81af8b20bdcbca0781b5719a14dbded64b0248460cc14"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "device": "CPU",
+    "blas_thread_limit": 2,
+    "dependencies": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.0",
+      "pillow": "13.0.0",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "threadpoolctl": "3.7.0",
+      "pytest": "9.2.0"
+    }
+  }
+}
