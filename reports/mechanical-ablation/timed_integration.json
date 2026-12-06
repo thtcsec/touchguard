@@ -1,0 +1,17 @@
+{
+  "contacts_checked": 54,
+  "catalogs_checked": 30,
+  "matched_frames_verified_against_image_bytes": 704,
+  "eligible_contacts": 44,
+  "eligible_catalogs": 24,
+  "status_counts": {
+    "eligible": 44,
+    "repeated_image_height": 5,
+    "ambiguous_height": 3,
+    "missing_log": 2
+  },
+  "elapsed_first_seconds": 1.030880200007232,
+  "elapsed_two_passes_seconds": 1.7446937000204343,
+  "manifest_sha256": "1fa929ecbba0a7bbe63a0cfacd866e3497d0f08f1a3dc5d3d9546acc5c33bf32",
+  "repeat_exact": true
+}

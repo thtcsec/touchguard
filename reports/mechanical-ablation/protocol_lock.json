@@ -1,0 +1,55 @@
+{
+  "repository": {
+    "reports/mechanical-ablation/protocol.md": "1be2691a70c0dba727f7524ce4d269b494ecbf851f2fe8968d2723e13baf5399",
+    "reports/mechanical-ablation/owner_confirmation.md": "68ed3b7f5c7913fc02fc5e4eca2b59bf585ae6488a4b9dab3a966073240af785",
+    "reports/competitive-upgrade/failure/fold_manifest.json": "8cc81433ff2f6897bbff9f0946eecb52510fd27efd2dfd2d19779460d104ed18",
+    "reports/competitive-upgrade/real/integration_manifest.json": "1515985540e07c870f79a539cb900809d5214b11654afbd61aa1824fddfb9fb3",
+    "src/touchguard/mechanical_data.py": "6f10807fb039ea5dcb4e2b3c0194bdefa59043ac7857f9aafbc5ffa73d1220da",
+    "src/touchguard/mechanical_ablation.py": "8d5ccdbb96a3fa89fd0cb113e2b67fc7d502caf3c00d668a311605e803dd3b27",
+    "reports/finalist/split_duplicate_aware.csv": "2088ba6e0f3f607f1a3c0bf84c9e173120e55a5dfa1e81404c445b4ab8ed9d52",
+    "reports/finalist/force_alignment.csv": "b72ca7cf011b776513e2f690b0ad1a3eb28df9c2061c3768f615967b2c65ada2"
+  },
+  "cohort": {
+    "contacts.csv": "a725a61b539bf23b415c2fd7994ad3795dee111a38273018f4867d816da79049",
+    "folds.json": "a73a3855c5ccf88ec3a797bdf5424b1c4276a474f63c6d36eb8c9664d736b933",
+    "features.csv": "90249bd330f507bde61109536d5bb6d318002e8b517da4c9c2951a6da0b9a717",
+    "force_image_frames.csv": "2a1a50d8688d0f308b7cfcb0989498367bcec19093a080bca2835e01de3e09d8"
+  },
+  "raw_manifest_sha256": "1fa929ecbba0a7bbe63a0cfacd866e3497d0f08f1a3dc5d3d9546acc5c33bf32",
+  "sparsh_cache_sha256": "6cdd39476371cc3ad4d81af8b20bdcbca0781b5719a14dbded64b0248460cc14",
+  "sparsh_checkpoint_sha256": "4126ba669f0fbe62b50893f46185d021f86d7a3dc671ac6397b2e9e3b9aeb8b8",
+  "source_archive_verified_md5": "96ea9966d9e203fd8f1acbbf029985f6",
+  "controls": {
+    "M0": [],
+    "M1": [
+      "metadata"
+    ],
+    "M2": [
+      "sparsh"
+    ],
+    "M3": [
+      "legacy"
+    ],
+    "M4": [
+      "response"
+    ],
+    "M5": [
+      "sparsh",
+      "legacy"
+    ],
+    "M6": [
+      "sparsh",
+      "response"
+    ],
+    "D0": [
+      "depth"
+    ]
+  },
+  "regularization_grid": [
+    0.005,
+    0.05,
+    0.5
+  ],
+  "seed": 42,
+  "replicates": 2000
+}
