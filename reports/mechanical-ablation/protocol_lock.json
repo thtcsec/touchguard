@@ -1,11 +1,11 @@
 {
   "repository": {
-    "reports/mechanical-ablation/protocol.md": "1be2691a70c0dba727f7524ce4d269b494ecbf851f2fe8968d2723e13baf5399",
+    "reports/mechanical-ablation/protocol.md": "04507a113fd2040427bd25c4c2208ae5d1e59935062d678315a8711485b26652",
     "reports/mechanical-ablation/owner_confirmation.md": "68ed3b7f5c7913fc02fc5e4eca2b59bf585ae6488a4b9dab3a966073240af785",
     "reports/competitive-upgrade/failure/fold_manifest.json": "8cc81433ff2f6897bbff9f0946eecb52510fd27efd2dfd2d19779460d104ed18",
     "reports/competitive-upgrade/real/integration_manifest.json": "1515985540e07c870f79a539cb900809d5214b11654afbd61aa1824fddfb9fb3",
     "src/touchguard/mechanical_data.py": "6f10807fb039ea5dcb4e2b3c0194bdefa59043ac7857f9aafbc5ffa73d1220da",
-    "src/touchguard/mechanical_ablation.py": "8d5ccdbb96a3fa89fd0cb113e2b67fc7d502caf3c00d668a311605e803dd3b27",
+    "src/touchguard/mechanical_ablation.py": "392f7b30372cc70131353ce0b799d93df42cfef9172023c74845cf6b51bab65a",
     "reports/finalist/split_duplicate_aware.csv": "2088ba6e0f3f607f1a3c0bf84c9e173120e55a5dfa1e81404c445b4ab8ed9d52",
     "reports/finalist/force_alignment.csv": "b72ca7cf011b776513e2f690b0ad1a3eb28df9c2061c3768f615967b2c65ada2"
   },

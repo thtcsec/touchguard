@@ -9,7 +9,7 @@
 | Method | Inputs |
 |---|---|
 | M0 | Training contact frequencies and majority prediction |
-| M1 | Sensor and position one-hot fixed categories (1–3 and 1–6), travel span, frame count |
+| M1 | Sensor and position one-hot fixed categories (1–3 and 1–18), travel span, frame count |
 | M2 | Existing frozen 384-dimensional Sparsh |
 | M3 | Existing whole-press force mean, std, max, terminal, terminal-minus-initial, slope, travel span |
 | M4 | Nine new common-travel mechanical response descriptors |

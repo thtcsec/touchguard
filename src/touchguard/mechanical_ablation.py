@@ -195,7 +195,7 @@ def run(owner, out, locked, commit):
               "legacy": feature.iloc[:, :7], "response": feature.iloc[:, 7:16],
               "depth": feature.iloc[:, 16:18]}
     sensor = pd.Categorical(rows.sensor_id.astype(int), categories=range(1, 4))
-    position = pd.Categorical(rows.position_id.astype(int), categories=range(1, 7))
+    position = pd.Categorical(rows.position_id.astype(int), categories=range(1, 19))
     if np.any(sensor.codes < 0) or np.any(position.codes < 0):
         raise ValueError("Unknown acquisition categories")
     blocks["metadata"] = pd.DataFrame(np.column_stack((pd.get_dummies(sensor), pd.get_dummies(position),
