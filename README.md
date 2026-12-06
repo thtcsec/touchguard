@@ -1,5 +1,10 @@
 # TouchGuard
 
+The [final Sparsh research study](docs/final_research_results.md) examines
+catalog overlap, a validation-ranked SVM challenger and embedding-aware
+replay. The [updated defense claims and demo](docs/final_research_defense.md)
+use the original CPU inference default and separately labeled Sparsh evidence.
+
 The [competitive sprint](docs/sprint_results.md) adds a separate recognition
 and policy study, [tactile encoder feasibility](docs/sprint_pretrained.md), and
 a [local and offline defense demo](docs/sprint_defense.md). The verified

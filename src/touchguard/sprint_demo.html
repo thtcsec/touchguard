@@ -32,6 +32,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}dd{margin
 <section class="card"><h2>Interaction decision</h2><span class="decision" id="decision"></span><p id="reason"></p><dl id="utility"></dl></section>
 </div>
 <section class="card reveal" id="recorded"><h2>Recorded counterfactual</h2><p class="muted">Inspect the existing second press and how fusion changed the outcome.</p><button id="show" class="separation">Reveal second press</button><div id="second" hidden><div class="strip separation" id="second-images"></div><p id="outcome" class="separation"></p></div></section>
+<section class="card reveal" hidden id="research"><h2>Saved Sparsh research comparison</h2><p id="research-pred"></p><p id="research-trace" class="muted"></p></section>
 <details class="trace"><summary>Experiment trace</summary><pre id="trace"></pre><button id="download">Save trace</button></details>
 <small>Recorded tactile frames from <a href="https://faerber-lab.github.io/RCT/" style="color:inherit">RCT, He et al.</a> · CC BY 4.0 · resized for display</small>
 </main>
@@ -62,6 +63,13 @@ function photos(id, entries){
 function display(card, preview, info, live){
  const {preview:ignored, ...record}=info;
  trace={...record,card};
+ const research=current().research;
+ el("research").hidden=!research;
+ if(research){
+  trace.research_comparison=research;
+  el("research-pred").textContent=label(research.category)+" · "+pct(research.calibrated_confidence)+" calibrated confidence";
+  el("research-trace").textContent=research.model+" · held-out cohort accuracy "+pct(research.accuracy)+" · head "+research.sha256.slice(0,12);
+ }
  el("mode").textContent=live?"Live software inference · recorded tactile input":"Offline replay · saved test predictions";
  el("status").textContent="";
  photos("first",preview);

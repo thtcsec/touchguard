@@ -1,0 +1,16 @@
+TouchGuard final research verification
+
+Research source commit: 516e148b951b0b19b25183800e7eecc1c3a0fd4c
+Frozen finalist and prior sprint artifacts retained.
+First run and a separate repeated run both selected linear_svm as the
+challenger and retained incumbent. Both verified 8 validation probes,
+2 held-out probes and 108 reliability / replay result groups.
+Metrics were identical after removing timing. Model heads, prediction CSVs,
+protocol and selection locks, and decision ledgers matched byte-for-byte.
+Fallback embedding and earlier-frame references were verified on actual RCT
+data against the two earlier archive-reference GPU extractions.
+The finalist verifier and both sprint verifiers passed.
+Full test suite: 86 passed.
+Five live CPU inputs matched saved probabilities to 1e-7 after adding the
+saved Sparsh panel. Chromium checked the offline panel, confirmed that it
+hid live controls and displayed the saved rescue after the reveal action.

@@ -1,0 +1,1312 @@
+{
+  "challenger": "linear_svm",
+  "retained": "incumbent",
+  "validation_order": [
+    "linear_svm",
+    "incumbent",
+    "class_weighted",
+    "weak_regularization",
+    "unweighted",
+    "strong_regularization",
+    "balanced_sampling",
+    "unit_length"
+  ],
+  "models": {
+    "incumbent": {
+      "temperature": 3.1571908814436385,
+      "abstention": {
+        "selected": {
+          "axis": "confidence_raw",
+          "threshold": 0.2393258007588619,
+          "target": "0.25",
+          "coverage": 0.25071225071225073,
+          "cost": 0.5749287749287748
+        },
+        "scenarios": [
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.6,
+            "target": "cost_cutoff",
+            "coverage": 0.17094017094017094,
+            "cost": 0.5857549857549856
+          },
+          {
+            "axis": "confidence_raw",
+            "threshold": 0.2393258007588619,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5749287749287748
+          },
+          {
+            "axis": "confidence_raw",
+            "threshold": 0.40052680090667847,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5925925925925926
+          },
+          {
+            "axis": "confidence_raw",
+            "threshold": 0.5165354638833224,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6074074074074074
+          },
+          {
+            "axis": "margin_raw",
+            "threshold": 0.371741792259609,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5749287749287749
+          },
+          {
+            "axis": "margin_raw",
+            "threshold": 0.6352467656034866,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5811965811965812
+          },
+          {
+            "axis": "margin_raw",
+            "threshold": 0.8318740574257789,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6216524216524216
+          },
+          {
+            "axis": "entropy_raw",
+            "threshold": 0.7391497508814632,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5863247863247862
+          },
+          {
+            "axis": "entropy_raw",
+            "threshold": 1.006976591539822,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5925925925925926
+          },
+          {
+            "axis": "entropy_raw",
+            "threshold": 1.2171140309785557,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6074074074074074
+          },
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.63129832670942,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5806267806267805
+          },
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.6873595085569899,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5897435897435898
+          },
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.7255410512930793,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6045584045584045
+          },
+          {
+            "axis": "margin_scaled",
+            "threshold": 0.8480019839432907,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5749287749287749
+          },
+          {
+            "axis": "margin_scaled",
+            "threshold": 0.9196146002580595,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5897435897435898
+          },
+          {
+            "axis": "margin_scaled",
+            "threshold": 0.9628456240915784,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6216524216524216
+          },
+          {
+            "axis": "entropy_scaled",
+            "threshold": 1.6087243931911797,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5977207977207976
+          },
+          {
+            "axis": "entropy_scaled",
+            "threshold": 1.7035235857301492,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5897435897435896
+          },
+          {
+            "axis": "entropy_scaled",
+            "threshold": 1.7732879614688504,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6017094017094017
+          },
+          {
+            "axis": "catalog_distance",
+            "threshold": 0.059965986419099115,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.6005698005698005
+          },
+          {
+            "axis": "catalog_distance",
+            "threshold": 0.0727229204241644,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5925925925925926
+          },
+          {
+            "axis": "catalog_distance",
+            "threshold": 0.09448887947770723,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.5903133903133903
+          },
+          {
+            "axis": "predicted_catalog_gap",
+            "threshold": -0.008861688058509065,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.6062678062678062
+          },
+          {
+            "axis": "predicted_catalog_gap",
+            "threshold": 0.00011917610216027885,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5982905982905983
+          },
+          {
+            "axis": "predicted_catalog_gap",
+            "threshold": 0.010265010854482393,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6045584045584045
+          }
+        ],
+        "abstain_cost": 0.6
+      },
+      "routing": {
+        "comparators": {
+          "utility": {
+            "edges": [
+              0.2797766383453538,
+              0.4809110234116077
+            ],
+            "bins": [
+              {
+                "bin": 0,
+                "episodes": 53,
+                "catalogs": 22,
+                "clusters": 22,
+                "rescues": 1,
+                "harms": 1,
+                "expected_gain": 0.0,
+                "net_score": -0.05,
+                "lower_bound": -0.046511627906976744,
+                "eligible": false
+              },
+              {
+                "bin": 1,
+                "episodes": 53,
+                "catalogs": 21,
+                "clusters": 21,
+                "rescues": 4,
+                "harms": 5,
+                "expected_gain": -0.015873015873015872,
+                "net_score": -0.06587301587301587,
+                "lower_bound": -0.125,
+                "eligible": false
+              },
+              {
+                "bin": 2,
+                "episodes": 53,
+                "catalogs": 22,
+                "clusters": 22,
+                "rescues": 8,
+                "harms": 2,
+                "expected_gain": 0.09523809523809523,
+                "net_score": 0.04523809523809523,
+                "lower_bound": 0.0,
+                "eligible": false
+              }
+            ],
+            "contact_cost": 0.05
+          },
+          "thresholds": {
+            "0.25": {
+              "confidence": 0.5143621820178432,
+              "margin": 0.8011905363949428,
+              "entropy": 1.2270019029395909,
+              "quality": 0.6723992493802862,
+              "combined": 0.6860160766454964
+            },
+            "0.5": {
+              "confidence": 0.40052680090667847,
+              "margin": 0.634539499290932,
+              "entropy": 1.0064055291480494,
+              "quality": 0.6163932490200074,
+              "combined": 0.6341204030550437
+            },
+            "0.75": {
+              "confidence": 0.21030406228284526,
+              "margin": 0.3633302693130581,
+              "entropy": 0.6969292390405321,
+              "quality": 0.5869954814452227,
+              "combined": 0.5629855593148665
+            }
+          },
+          "utility_status": {
+            "0.25": "NO_CANDIDATE",
+            "0.5": "NO_CANDIDATE",
+            "0.75": "NO_CANDIDATE"
+          },
+          "val_signal_quantiles": {
+            "confidence": {
+              "0": 0.002950761679067493,
+              "0.25": 0.21106131075996692,
+              "0.5": 0.40052680090667847,
+              "0.75": 0.5139229340194332,
+              "1": 0.735469252733381
+            },
+            "margin": {
+              "0": 0.0052413213013153825,
+              "0.25": 0.3673365123553089,
+              "0.5": 0.634539499290932,
+              "0.75": 0.7989694299554311,
+              "1": 0.9994739592367535
+            },
+            "entropy": {
+              "0": 0.022490044527943585,
+              "0.25": 0.6980959154832325,
+              "0.5": 1.0064055291480494,
+              "0.75": 1.2207377643959159,
+              "1": 1.6394560675104837
+            },
+            "quality": {
+              "0": 0.5018212313184478,
+              "0.25": 0.5871793406781658,
+              "0.5": 0.6163932490200074,
+              "0.75": 0.6708910580835393,
+              "1": 0.992844377024043
+            },
+            "combined": {
+              "0": 0.4315949529572881,
+              "0.25": 0.5642281426815807,
+              "0.5": 0.6341204030550437,
+              "0.75": 0.6852266114762122,
+              "1": 0.9947372443094119
+            }
+          }
+        },
+        "policy_config": {
+          "seed": 42,
+          "bootstrap_replicates": 2000,
+          "contact_cost": 0.05,
+          "cost_sensitivity": [
+            0,
+            0.05,
+            0.1,
+            0.2
+          ],
+          "budgets": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "candidates": {
+          "confidence": {
+            "fit": {
+              "edges": [
+                0.2797766383453538,
+                0.4809110234116077
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 1,
+                  "harms": 1,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.046511627906976744,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 21,
+                  "clusters": 21,
+                  "rescues": 4,
+                  "harms": 5,
+                  "expected_gain": -0.015873015873015872,
+                  "net_score": -0.06587301587301587,
+                  "lower_bound": -0.125,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 8,
+                  "harms": 2,
+                  "expected_gain": 0.09523809523809523,
+                  "net_score": 0.04523809523809523,
+                  "lower_bound": 0.0,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "margin": {
+            "fit": {
+              "edges": [
+                0.4606567349361385,
+                0.741828438430886
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 1,
+                  "harms": 1,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.046511627906976744,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 24,
+                  "clusters": 24,
+                  "rescues": 2,
+                  "harms": 5,
+                  "expected_gain": -0.047619047619047616,
+                  "net_score": -0.09761904761904762,
+                  "lower_bound": -0.14035087719298245,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 23,
+                  "clusters": 23,
+                  "rescues": 10,
+                  "harms": 2,
+                  "expected_gain": 0.12698412698412698,
+                  "net_score": 0.07698412698412697,
+                  "lower_bound": 0.022727272727272728,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "calibrated_error": {
+            "fit": {
+              "edges": [
+                0.6415462190079837,
+                0.7138890651263603
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 19,
+                  "clusters": 19,
+                  "rescues": 3,
+                  "harms": 1,
+                  "expected_gain": 0.031746031746031744,
+                  "net_score": -0.01825396825396826,
+                  "lower_bound": -0.03451300665456745,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 23,
+                  "clusters": 23,
+                  "rescues": 4,
+                  "harms": 4,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.09523809523809523,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 20,
+                  "clusters": 20,
+                  "rescues": 6,
+                  "harms": 3,
+                  "expected_gain": 0.047619047619047616,
+                  "net_score": -0.0023809523809523864,
+                  "lower_bound": -0.03849924585218703,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "catalog_distance": {
+            "fit": {
+              "edges": [
+                0.0634184466719901,
+                0.08635643657790504
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 20,
+                  "clusters": 20,
+                  "rescues": 4,
+                  "harms": 4,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.09438454627133873,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 21,
+                  "clusters": 21,
+                  "rescues": 5,
+                  "harms": 2,
+                  "expected_gain": 0.047619047619047616,
+                  "net_score": -0.0023809523809523864,
+                  "lower_bound": 0.0,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 19,
+                  "clusters": 19,
+                  "rescues": 4,
+                  "harms": 2,
+                  "expected_gain": 0.031746031746031744,
+                  "net_score": -0.01825396825396826,
+                  "lower_bound": -0.06382978723404255,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "predicted_catalog_gap": {
+            "fit": {
+              "edges": [
+                -0.0059817315291923485,
+                0.005768974004446166
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 20,
+                  "clusters": 20,
+                  "rescues": 3,
+                  "harms": 2,
+                  "expected_gain": 0.015873015873015872,
+                  "net_score": -0.03412698412698413,
+                  "lower_bound": -0.045454545454545456,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 4,
+                  "harms": 3,
+                  "expected_gain": 0.015873015873015872,
+                  "net_score": -0.03412698412698413,
+                  "lower_bound": -0.06451612903225806,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 23,
+                  "clusters": 23,
+                  "rescues": 6,
+                  "harms": 3,
+                  "expected_gain": 0.047619047619047616,
+                  "net_score": -0.0023809523809523864,
+                  "lower_bound": -0.020020408163265304,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          }
+        },
+        "selected_by_budget": {
+          "0.25": null,
+          "0.5": null,
+          "0.75": null
+        }
+      },
+      "sha256": "310253b0968979bffe51d41880d3f99e459044ecb3306c7cfffa8769e880c37e"
+    },
+    "linear_svm": {
+      "temperature": 1.6173944991847256,
+      "abstention": {
+        "selected": {
+          "axis": "confidence_raw",
+          "threshold": 0.6189924077077691,
+          "target": "0.5",
+          "coverage": 0.5014245014245015,
+          "cost": 0.5698005698005697
+        },
+        "scenarios": [
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.6,
+            "target": "cost_cutoff",
+            "coverage": 0.17663817663817663,
+            "cost": 0.5766381766381766
+          },
+          {
+            "axis": "confidence_raw",
+            "threshold": 0.4725679690505492,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5720797720797719
+          },
+          {
+            "axis": "confidence_raw",
+            "threshold": 0.6189924077077691,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5698005698005697
+          },
+          {
+            "axis": "confidence_raw",
+            "threshold": 0.6965468590985227,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6045584045584045
+          },
+          {
+            "axis": "margin_raw",
+            "threshold": 0.6487659703407351,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5777777777777777
+          },
+          {
+            "axis": "margin_raw",
+            "threshold": 0.8331163977765577,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5754985754985755
+          },
+          {
+            "axis": "margin_raw",
+            "threshold": 0.9195278290095983,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.5988603988603989
+          },
+          {
+            "axis": "entropy_raw",
+            "threshold": 1.4228350515028803,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5777777777777777
+          },
+          {
+            "axis": "entropy_raw",
+            "threshold": 1.6287373608831246,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5754985754985755
+          },
+          {
+            "axis": "entropy_raw",
+            "threshold": 1.756916958945098,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6017094017094017
+          },
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.6355551331595626,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5720797720797719
+          },
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.7158865591879168,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5726495726495726
+          },
+          {
+            "axis": "confidence_scaled",
+            "threshold": 0.7609605248324995,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6102564102564102
+          },
+          {
+            "axis": "margin_scaled",
+            "threshold": 0.8197437998127235,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5777777777777777
+          },
+          {
+            "axis": "margin_scaled",
+            "threshold": 0.9149814059575747,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5754985754985755
+          },
+          {
+            "axis": "margin_scaled",
+            "threshold": 0.9594937336969455,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.5988603988603989
+          },
+          {
+            "axis": "entropy_scaled",
+            "threshold": 1.7288312284690732,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5806267806267805
+          },
+          {
+            "axis": "entropy_scaled",
+            "threshold": 1.8142145697975718,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5783475783475783
+          },
+          {
+            "axis": "entropy_scaled",
+            "threshold": 1.8696177526115692,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6102564102564102
+          },
+          {
+            "axis": "catalog_distance",
+            "threshold": 0.059965986419099115,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.5834757834757834
+          },
+          {
+            "axis": "catalog_distance",
+            "threshold": 0.0727229204241644,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5925925925925926
+          },
+          {
+            "axis": "catalog_distance",
+            "threshold": 0.09448887947770723,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.6017094017094017
+          },
+          {
+            "axis": "predicted_catalog_gap",
+            "threshold": -0.006579903157698075,
+            "target": "0.25",
+            "coverage": 0.25071225071225073,
+            "cost": 0.6062678062678062
+          },
+          {
+            "axis": "predicted_catalog_gap",
+            "threshold": 0.003236872091612275,
+            "target": "0.5",
+            "coverage": 0.5014245014245015,
+            "cost": 0.5925925925925926
+          },
+          {
+            "axis": "predicted_catalog_gap",
+            "threshold": 0.013481315397657623,
+            "target": "0.75",
+            "coverage": 0.7521367521367521,
+            "cost": 0.5874643874643874
+          }
+        ],
+        "abstain_cost": 0.6
+      },
+      "routing": {
+        "comparators": {
+          "utility": {
+            "edges": [
+              0.5308397943977482,
+              0.6797761338162628
+            ],
+            "bins": [
+              {
+                "bin": 0,
+                "episodes": 53,
+                "catalogs": 21,
+                "clusters": 21,
+                "rescues": 1,
+                "harms": 2,
+                "expected_gain": -0.015873015873015872,
+                "net_score": -0.06587301587301587,
+                "lower_bound": -0.09232193732193733,
+                "eligible": false
+              },
+              {
+                "bin": 1,
+                "episodes": 53,
+                "catalogs": 23,
+                "clusters": 23,
+                "rescues": 7,
+                "harms": 2,
+                "expected_gain": 0.07936507936507936,
+                "net_score": 0.029365079365079358,
+                "lower_bound": 0.01885045422781272,
+                "eligible": false
+              },
+              {
+                "bin": 2,
+                "episodes": 53,
+                "catalogs": 22,
+                "clusters": 22,
+                "rescues": 4,
+                "harms": 4,
+                "expected_gain": 0.0,
+                "net_score": -0.05,
+                "lower_bound": -0.08777777777777777,
+                "eligible": false
+              }
+            ],
+            "contact_cost": 0.05
+          },
+          "thresholds": {
+            "0.25": {
+              "confidence": 0.7064167241013162,
+              "margin": 0.9344514908476885,
+              "entropy": 1.7721712201744144,
+              "quality": 0.6608758283826874,
+              "combined": 0.7084121448434136
+            },
+            "0.5": {
+              "confidence": 0.6279767433771056,
+              "margin": 0.8549080865545764,
+              "entropy": 1.6349626990834576,
+              "quality": 0.6322327799249785,
+              "combined": 0.6690497757116156
+            },
+            "0.75": {
+              "confidence": 0.4677011193331495,
+              "margin": 0.645901115212132,
+              "entropy": 1.397864676162763,
+              "quality": 0.6130141779798873,
+              "combined": 0.5982726041050989
+            }
+          },
+          "utility_status": {
+            "0.25": "NO_CANDIDATE",
+            "0.5": "NO_CANDIDATE",
+            "0.75": "NO_CANDIDATE"
+          },
+          "val_signal_quantiles": {
+            "confidence": {
+              "0": 0.01767725918918739,
+              "0.25": 0.4684509489682475,
+              "0.5": 0.6279767433771056,
+              "0.75": 0.7054796762179476,
+              "1": 0.7975974354818682
+            },
+            "margin": {
+              "0": 0.023767746999327155,
+              "0.25": 0.6473335427764335,
+              "0.5": 0.8549080865545764,
+              "0.75": 0.9343475911799146,
+              "1": 0.9996723879501721
+            },
+            "entropy": {
+              "0": 0.11729742425724216,
+              "0.25": 1.400874576092983,
+              "0.5": 1.6349626990834576,
+              "0.75": 1.7691501566022043,
+              "1": 1.8993235906020345
+            },
+            "quality": {
+              "0": 0.5378864334615563,
+              "0.25": 0.6130432484776109,
+              "0.5": 0.6322327799249785,
+              "0.75": 0.6608232134471297,
+              "1": 0.9510337665676379
+            },
+            "combined": {
+              "0": 0.31723072093655896,
+              "0.25": 0.6000901951512237,
+              "0.5": 0.6690497757116156,
+              "0.75": 0.7070518626031803,
+              "1": 0.9639863262182247
+            }
+          }
+        },
+        "policy_config": {
+          "seed": 42,
+          "bootstrap_replicates": 2000,
+          "contact_cost": 0.05,
+          "cost_sensitivity": [
+            0,
+            0.05,
+            0.1,
+            0.2
+          ],
+          "budgets": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "candidates": {
+          "confidence": {
+            "fit": {
+              "edges": [
+                0.5308397943977482,
+                0.6797761338162628
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 21,
+                  "clusters": 21,
+                  "rescues": 1,
+                  "harms": 2,
+                  "expected_gain": -0.015873015873015872,
+                  "net_score": -0.06587301587301587,
+                  "lower_bound": -0.09232193732193733,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 23,
+                  "clusters": 23,
+                  "rescues": 7,
+                  "harms": 2,
+                  "expected_gain": 0.07936507936507936,
+                  "net_score": 0.029365079365079358,
+                  "lower_bound": 0.01885045422781272,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 4,
+                  "harms": 4,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.08777777777777777,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "margin": {
+            "fit": {
+              "edges": [
+                0.7057303846701067,
+                0.9075814113997017
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 20,
+                  "clusters": 20,
+                  "rescues": 1,
+                  "harms": 2,
+                  "expected_gain": -0.015873015873015872,
+                  "net_score": -0.06587301587301587,
+                  "lower_bound": -0.09302325581395349,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 21,
+                  "clusters": 21,
+                  "rescues": 5,
+                  "harms": 2,
+                  "expected_gain": 0.047619047619047616,
+                  "net_score": -0.0023809523809523864,
+                  "lower_bound": -0.019230769230769232,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 6,
+                  "harms": 4,
+                  "expected_gain": 0.031746031746031744,
+                  "net_score": -0.01825396825396826,
+                  "lower_bound": -0.05560796645702305,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "calibrated_error": {
+            "fit": {
+              "edges": [
+                0.6685473570370218,
+                0.7514653399886172
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 19,
+                  "clusters": 19,
+                  "rescues": 2,
+                  "harms": 2,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.09302325581395349,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 23,
+                  "clusters": 23,
+                  "rescues": 6,
+                  "harms": 2,
+                  "expected_gain": 0.06349206349206349,
+                  "net_score": 0.013492063492063486,
+                  "lower_bound": 0.0,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 4,
+                  "harms": 4,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.08777777777777777,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "catalog_distance": {
+            "fit": {
+              "edges": [
+                0.0634184466719901,
+                0.08635643657790504
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 20,
+                  "clusters": 20,
+                  "rescues": 3,
+                  "harms": 5,
+                  "expected_gain": -0.031746031746031744,
+                  "net_score": -0.08174603174603175,
+                  "lower_bound": -0.12966988727858292,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 21,
+                  "clusters": 21,
+                  "rescues": 4,
+                  "harms": 2,
+                  "expected_gain": 0.031746031746031744,
+                  "net_score": -0.01825396825396826,
+                  "lower_bound": -0.03707197763801537,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 19,
+                  "clusters": 19,
+                  "rescues": 5,
+                  "harms": 1,
+                  "expected_gain": 0.06349206349206349,
+                  "net_score": 0.013492063492063486,
+                  "lower_bound": -0.020833333333333332,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          },
+          "predicted_catalog_gap": {
+            "fit": {
+              "edges": [
+                -0.0033295466011988854,
+                0.01069192019352368
+              ],
+              "bins": [
+                {
+                  "bin": 0,
+                  "episodes": 53,
+                  "catalogs": 20,
+                  "clusters": 20,
+                  "rescues": 3,
+                  "harms": 3,
+                  "expected_gain": 0.0,
+                  "net_score": -0.05,
+                  "lower_bound": -0.09523809523809523,
+                  "eligible": false
+                },
+                {
+                  "bin": 1,
+                  "episodes": 53,
+                  "catalogs": 22,
+                  "clusters": 22,
+                  "rescues": 5,
+                  "harms": 3,
+                  "expected_gain": 0.031746031746031744,
+                  "net_score": -0.01825396825396826,
+                  "lower_bound": -0.057692307692307696,
+                  "eligible": false
+                },
+                {
+                  "bin": 2,
+                  "episodes": 53,
+                  "catalogs": 21,
+                  "clusters": 21,
+                  "rescues": 4,
+                  "harms": 2,
+                  "expected_gain": 0.031746031746031744,
+                  "net_score": -0.01825396825396826,
+                  "lower_bound": -0.03777213352685051,
+                  "eligible": false
+                }
+              ],
+              "contact_cost": 0.05
+            },
+            "budgets": {
+              "0.25": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.5": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              },
+              "0.75": {
+                "requested": 0,
+                "mean_utility": 0.0,
+                "lower_95_one_sided": 0.0
+              }
+            }
+          }
+        },
+        "selected_by_budget": {
+          "0.25": null,
+          "0.5": null,
+          "0.75": null
+        }
+      },
+      "sha256": "44cd258ca22405f224c9bd5ff28dcb661cd088b84ca91b2bbbd7dd67abb5235d"
+    }
+  }
+}

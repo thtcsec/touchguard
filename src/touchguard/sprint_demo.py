@@ -58,7 +58,7 @@ def thumbnail(path):
 
 
 class DemoData:
-    def __init__(self, experiment, root, manifest, archive):
+    def __init__(self, experiment, root, manifest, archive, research=None):
         self.root, self.archive = root.resolve(), archive
         self.experiment = experiment
         self.lock = json.loads((experiment / "selection_lock.json").read_text(encoding="utf-8"))
@@ -75,6 +75,22 @@ class DemoData:
         self.examples = {r.episode_id: r for r in selected.itertuples(index=False)}
         self.subjects = {r.contact1_sequence_id for r in self.examples.values()}
         self.model = None
+        self.research = None
+        if research:
+            lock_path = research / "selection_lock.json"
+            lock = json.loads(lock_path.read_text(encoding="utf-8"))
+            model = lock["retained"]
+            summary = json.loads((research / "metrics.json").read_text(encoding="utf-8"))
+            predictions = pd.read_csv(research / "probabilities_test.csv").set_index("sequence_id")
+            if not predictions.label.sort_index().equals(self.raw.label.sort_index()):
+                raise ValueError("Research comparison uses a different held-out cohort")
+            classes = summary["classes"]
+            self.research = {
+                "accuracy": summary["test"][model]["accuracy"], "model": f"Sparsh / {model}",
+                "sha256": lock["models"][model]["sha256"], "selection_sha256": sha256_file(lock_path),
+                "probabilities": predictions[[f"{model}__p_{label}" for label in classes]],
+                "classes": classes, "temperature": lock["models"][model]["temperature"],
+            }
 
     def frames(self, sid):
         rows = order_archive_frames(self.rows[self.rows.sequence_id == sid])
@@ -98,13 +114,24 @@ class DemoData:
             cards = {str(budget): prediction_card(self.saved(row.contact1_sequence_id), self.lock,
                                                    row.first_quality_failed_frames, row.n_frames_1, budget)
                      for budget in (0.25, 0.5, 0.75)}
-            entries.append({
+            evidence = {
                 "id": row.episode_id, "sequence_id": row.contact1_sequence_id,
                 "transition": row.transition, "example": row.example,
                 "sensor": row.sensor_id, "cards": cards, "preview": self.preview(row.contact1_sequence_id),
                 "counterfactual": {"category": row.second_pred, "fused": row.fused_pred, "truth": row.label,
                                    "preview": self.preview(row.contact2_sequence_id)},
-            })
+            }
+            if self.research:
+                meta = self.research
+                raw = meta["probabilities"].loc[row.contact1_sequence_id].to_numpy(dtype=float)
+                scaled = calibrated(raw[None, :], meta["temperature"])[0]
+                evidence["research"] = {
+                    "mode": "saved research prediction",
+                    "category": meta["classes"][int(scaled.argmax())],
+                    "calibrated_confidence": float(scaled.max()),
+                    **{key: meta[key] for key in ("accuracy", "model", "sha256", "selection_sha256")},
+                }
+            entries.append(evidence)
         return {"examples": entries, "selection_sha256": self.digest,
                 "model_sha256": self.lock["model_sha256"], "model": self.lock["selected"]}
 
@@ -181,10 +208,11 @@ def main():
     parser.add_argument("--root", type=Path, default=Path("data/rct/rct_dataset"))
     parser.add_argument("--manifest", type=Path, default=Path("reports/category/manifest.csv"))
     parser.add_argument("--archive", type=Path, default=Path("data/raw/rct_dataset.zip"))
+    parser.add_argument("--research", type=Path, help="Show saved evidence from a separate final research run")
     parser.add_argument("--port", type=int, default=8511)
     parser.add_argument("--export", type=Path)
     args = parser.parse_args()
-    data = DemoData(args.experiment, args.root, args.manifest, args.archive)
+    data = DemoData(args.experiment, args.root, args.manifest, args.archive, args.research)
     if args.export:
         args.export.write_bytes(render(data.replay(), False))
         return
