@@ -1,0 +1,67 @@
+{
+  "model_run_commit": "1decc83f51cc633ac4558f252771da67577c5f88",
+  "metric_groups_verified_per_run": 61,
+  "pytest_passed": 76,
+  "metrics_equal_except_timing": true,
+  "artifact_hash_agreement": {
+    "decisions_test.csv": true,
+    "decisions_val.csv": true,
+    "episodes_test.csv": true,
+    "episodes_val.csv": true,
+    "force_alignment.csv": true,
+    "predictions_deepest_force_cohort_test.csv": true,
+    "predictions_duplicate_aware_test.csv": true,
+    "predictions_force_depth_test.csv": true,
+    "predictions_historical_test.csv": true,
+    "predictions_primary_validation.csv": true,
+    "predictions_selected_calibrated_test.csv": true,
+    "predictions_sensitivity_test.csv": true,
+    "selected_model.joblib": true,
+    "selection_lock.json": true,
+    "split_audit.json": true,
+    "split_catalog_only.csv": true,
+    "split_duplicate_aware.csv": true,
+    "split_historical.csv": true,
+    "split_sensitivity.csv": true,
+    "uncertainty_selected_test.csv": true,
+    "validation_classification.json": true
+  },
+  "inference_matches_saved_probabilities_within_1e-7": true,
+  "representative_inference": "0701460__p2__s1",
+  "run_resources": [
+    {
+      "run_seconds": 65.42899509999552,
+      "train_and_validate_seconds": {
+        "historical/frame_mean": 20.52356490000966,
+        "duplicate_aware/frame_mean": 19.414538100012578,
+        "duplicate_aware/deepest": 0.7503867999766953,
+        "duplicate_aware/deep_five": 0.7716635999968275,
+        "duplicate_aware/uniform_five": 0.82975949998945,
+        "duplicate_aware/mean_std": 1.1088622999959625,
+        "duplicate_aware/differences": 0.6125463000207674,
+        "duplicate_aware/force_depth": 0.04048080000211485,
+        "duplicate_aware/deepest_force_cohort": 0.6610115999937989,
+        "sensitivity/frame_mean": 17.91972869998426
+      },
+      "frame_descriptor_cache_bytes": 29664979,
+      "gpu_vram_bytes": 0
+    },
+    {
+      "run_seconds": 65.5443563000008,
+      "train_and_validate_seconds": {
+        "historical/frame_mean": 20.53540309998789,
+        "duplicate_aware/frame_mean": 19.520550099987304,
+        "duplicate_aware/deepest": 0.7515707999991719,
+        "duplicate_aware/deep_five": 0.7616669000126421,
+        "duplicate_aware/uniform_five": 0.8490736999956425,
+        "duplicate_aware/mean_std": 1.1063902000023518,
+        "duplicate_aware/differences": 0.601474800001597,
+        "duplicate_aware/force_depth": 0.04737559999921359,
+        "duplicate_aware/deepest_force_cohort": 0.6654512000095565,
+        "sensitivity/frame_mean": 18.008148499997333
+      },
+      "frame_descriptor_cache_bytes": 29664979,
+      "gpu_vram_bytes": 0
+    }
+  ]
+}

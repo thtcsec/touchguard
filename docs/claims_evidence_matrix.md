@@ -1,5 +1,8 @@
 # Claims / evidence matrix
 
+The [finalist claims matrix](finalist_defense.md#claims-matrix) governs
+the December defense. This document retains the original proposal assessment.
+
 Date: 2026-11-01. Evidence freeze: git `004819695245f481f58f514497071040bee542ba`.
 
 Statuses:

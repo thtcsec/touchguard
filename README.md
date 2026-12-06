@@ -6,6 +6,7 @@ The finalist workflow evaluates held-out RCT catalog IDs, compares contact-frame
 representations, assesses calibration, and replays cost-aware routing on recorded
 contact pairs. The historical sequence-level workflow below remains available.
 See [the frozen protocol](docs/finalist_protocol.md) and
+[the experimental results](docs/finalist_results.md) and
 [the defense package](docs/finalist_defense.md).
 
 From the repository root in PowerShell, install the dependencies and set
