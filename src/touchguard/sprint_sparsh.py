@@ -70,6 +70,15 @@ def sparsh_image(image, rest):
     return np.asarray(frame.resize((240, 320), Image.Resampling.BILINEAR), dtype=np.float32).transpose(2, 0, 1) / 255
 
 
+def same_shape_background(read_frame, image, index):
+    """Use the earliest matching geometry at or before the current frame."""
+    for earlier_index in range(index):
+        earlier = read_frame(earlier_index)
+        if earlier.shape == image.shape:
+            return earlier_index, earlier
+    return index, image
+
+
 def extract(args):
     import torch
     if not torch.cuda.is_available() and args.device == "cuda":
@@ -79,7 +88,9 @@ def extract(args):
     device = torch.device(args.device)
     model = encoder(args.source, args.weights).to(device)
     rows = read_table(args.manifest)
-    rests, vectors, fallback_contacts = {}, {}, set()
+    if args.out.exists():
+        raise FileExistsError(f"Refusing to overwrite feature cache: {args.out}")
+    rests, vectors, fallback_contacts, fallback_trace = {}, {}, set(), []
     if args.device == "cuda":
         torch.cuda.reset_peak_memory_stats()
     parameter_count = sum(p.numel() for p in model.parameters())
@@ -120,15 +131,16 @@ def extract(args):
                     if i not in contact_images:
                         image = verified_image(i)
                         background = rest
-                        if image.shape != rest.shape:
+                        mismatch = image.shape != rest.shape
+                        if mismatch:
                             fallback_contacts.add(sid)
+                        if mismatch or args.background == "shallow":
                             if image.shape not in local_backgrounds:
-                                for j in range(i + 1):
-                                    earlier = verified_image(j) if j != i else image
-                                    if earlier.shape == image.shape:
-                                        local_backgrounds[image.shape] = earlier
-                                        break
-                            background = local_backgrounds[image.shape]
+                                local_backgrounds[image.shape] = same_shape_background(verified_image, image, i)
+                            earlier_index, background = local_backgrounds[image.shape]
+                            if mismatch:
+                                fallback_trace.append({"sequence_id": sid, "frame": i, "reference": earlier_index,
+                                                       "frame_shape": list(image.shape), "rest_shape": list(rest.shape)})
                         contact_images[i] = sparsh_image(image, background)
                     pair.append(contact_images[i])
                 batch.append(np.concatenate(pair))
@@ -147,6 +159,8 @@ def extract(args):
         "peak_allocated_vram_bytes": torch.cuda.max_memory_allocated() if args.device == "cuda" else 0,
         "peak_reserved_vram_bytes": torch.cuda.max_memory_reserved() if args.device == "cuda" else 0,
         "mismatched_background_fallback": sorted(fallback_contacts),
+        "fallback_trace": fallback_trace,
+        "background_mode": args.background,
         "seconds": perf_counter() - started,
         "transform": "RGB rest subtraction, clockwise landscape rotation, bilinear 320x240, two stride-five depth windows; mean patch and window pooling",
     }
@@ -165,4 +179,5 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("data/rct/sprint-sparsh/features.joblib"))
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--batch", type=int, choices=(1, 2, 4, 8, 16), default=8)
+    parser.add_argument("--background", choices=("archive", "shallow"), default="archive")
     extract(parser.parse_args())

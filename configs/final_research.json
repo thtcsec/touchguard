@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "bootstrap": 2000,
+  "contact_cost": 0.05,
+  "abstain_cost": 0.60,
+  "budgets": [0.25, 0.5, 0.75],
+  "cost_sensitivity": [0, 0.05, 0.10, 0.20],
+  "models": [
+    ["incumbent", "logistic", "standard", "catalog", 0.05],
+    ["strong_regularization", "logistic", "standard", "catalog", 0.01],
+    ["weak_regularization", "logistic", "standard", "catalog", 0.25],
+    ["class_weighted", "logistic", "standard", "class", 0.05],
+    ["unweighted", "logistic", "standard", "none", 0.05],
+    ["balanced_sampling", "logistic", "standard", "sample", 0.05],
+    ["unit_length", "logistic", "unit", "catalog", 0.05],
+    ["linear_svm", "svm", "standard", "catalog", 0.05]
+  ],
+  "coverage_targets": [0.25, 0.50, 0.75],
+  "minimum_validation_coverage": 0.20,
+  "utility_contexts": ["confidence", "margin", "calibrated_error", "catalog_distance", "predicted_catalog_gap"]
+}
