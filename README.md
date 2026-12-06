@@ -1,5 +1,36 @@
 # TouchGuard
 
+## Finalist experiment
+
+The finalist workflow evaluates held-out RCT catalog IDs, compares contact-frame
+representations, assesses calibration, and replays cost-aware routing on recorded
+contact pairs. The historical sequence-level workflow below remains available.
+See [the frozen protocol](docs/finalist_protocol.md) and
+[the defense package](docs/finalist_defense.md).
+
+From the repository root in PowerShell, install the dependencies and set
+`PYTHONPATH` as described below. Obtain the checksum-matched official RCT
+archive. A fresh checkout needs to regenerate the ignored historical inputs
+before running the finalist study. Skip the first two commands if these
+verified inputs and replay caches already exist.
+
+```powershell
+.\.venv\Scripts\python -m touchguard run-category --zip data/raw/rct_dataset.zip --extract-dir data/rct --work reports/category
+.\.venv\Scripts\python -m touchguard run-replay
+.\.venv\Scripts\python -m touchguard.finalist_data
+.\.venv\Scripts\python -m touchguard.finalist --out reports/finalist-reproduction
+.\.venv\Scripts\python -m touchguard.finalist_verify --experiment reports/finalist-reproduction
+.\.venv\Scripts\python -m touchguard.finalist_demo --experiment reports/finalist-reproduction replay --out reports/finalist-reproduction/replay.html
+```
+
+The historical budget-routing validation cache is optional for the finalist run.
+Its independent recomputation uses the original frozen model, gates and cohort.
+The included compact historical artifact records the original selection status.
+The finalist runner requires a fresh output directory and saves split hashes,
+validation selection, environment, metrics, probabilities and routing decisions.
+No GPU is required. Keep raw data, trained binaries, and private submission
+files local.
+
 Offline software feasibility prototype for tactile **predict / abstain / reacquire**.
 
 Given a contact-sequence of vision-based tactile frames, the pipeline either returns a class prediction or abstains and recommends reacquisition when a conservative image-quality check fails or classifier confidence is below a validation-frozen threshold.

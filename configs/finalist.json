@@ -1,0 +1,12 @@
+{
+  "experiment_id": "tg-rct-finalist-v1",
+  "seed": 42,
+  "sensitivity_seed": 31415,
+  "bootstrap_replicates": 1000,
+  "validation_fraction": 0.20,
+  "test_fraction": 0.20,
+  "strategies": ["frame_mean", "deepest", "deep_five", "uniform_five", "mean_std", "differences", "force_depth"],
+  "budgets": [0.25, 0.50, 0.75],
+  "contact_cost": 0.05,
+  "cost_sensitivity": [0, 0.05, 0.10, 0.20]
+}
