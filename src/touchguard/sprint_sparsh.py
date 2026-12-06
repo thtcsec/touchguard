@@ -79,7 +79,7 @@ def extract(args):
     device = torch.device(args.device)
     model = encoder(args.source, args.weights).to(device)
     rows = read_table(args.manifest)
-    rests, vectors = {}, {}
+    rests, vectors, fallback_contacts = {}, {}, set()
     if args.device == "cuda":
         torch.cuda.reset_peak_memory_stats()
     parameter_count = sum(p.numel() for p in model.parameters())
@@ -102,18 +102,34 @@ def extract(args):
                 rests[member] = decode(z.read(member))
             rest = rests[member]
             contact_images = {}
+            local_backgrounds = {}
+
+            def verified_image(index):
+                row = sequence.iloc[index]
+                path = (root / row.relative_image_path).resolve()
+                if not path.is_relative_to(root):
+                    raise ValueError("Sparsh sample escaped RCT root")
+                data = path.read_bytes()
+                if hashlib.md5(data).hexdigest() != row.md5:
+                    raise ValueError(f"Sparsh frame changed: {sid}")
+                return decode(data)
+
             for end in (len(sequence) // 2, len(sequence) - 1):
                 pair = []
                 for i in (end, max(0, end - 5)):
                     if i not in contact_images:
-                        row = sequence.iloc[i]
-                        path = (root / row.relative_image_path).resolve()
-                        if not path.is_relative_to(root):
-                            raise ValueError("Sparsh sample escaped RCT root")
-                        data = path.read_bytes()
-                        if hashlib.md5(data).hexdigest() != row.md5:
-                            raise ValueError(f"Sparsh frame changed: {sid}")
-                        contact_images[i] = sparsh_image(decode(data), rest)
+                        image = verified_image(i)
+                        background = rest
+                        if image.shape != rest.shape:
+                            fallback_contacts.add(sid)
+                            if image.shape not in local_backgrounds:
+                                for j in range(i + 1):
+                                    earlier = verified_image(j) if j != i else image
+                                    if earlier.shape == image.shape:
+                                        local_backgrounds[image.shape] = earlier
+                                        break
+                            background = local_backgrounds[image.shape]
+                        contact_images[i] = sparsh_image(image, background)
                     pair.append(contact_images[i])
                 batch.append(np.concatenate(pair))
             identifiers.append(sid)
@@ -130,6 +146,7 @@ def extract(args):
         "gpu": torch.cuda.get_device_name() if args.device == "cuda" else None,
         "peak_allocated_vram_bytes": torch.cuda.max_memory_allocated() if args.device == "cuda" else 0,
         "peak_reserved_vram_bytes": torch.cuda.max_memory_reserved() if args.device == "cuda" else 0,
+        "mismatched_background_fallback": sorted(fallback_contacts),
         "seconds": perf_counter() - started,
         "transform": "RGB rest subtraction, clockwise landscape rotation, bilinear 320x240, two stride-five depth windows; mean patch and window pooling",
     }
