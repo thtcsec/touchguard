@@ -3,8 +3,10 @@ import pandas as pd
 import pytest
 
 from touchguard.sprint import fit_model
+from touchguard.sprint_demo import render
 from touchguard.sprint_features import rest_descriptor
 from touchguard.sprint_policy import action, fit_contexts, route_context
+from touchguard.sprint_sparsh import sparsh_image
 
 
 def test_rest_descriptor_removes_additive_background_before_pooling():
@@ -47,3 +49,16 @@ def test_abstain_when_estimated_loss_exceeds_cost_or_quality_fails():
     assert action(prob, prob, 0, 5, policy)["decision"] == "ABSTAIN"
     certain = np.array([.9, .1])
     assert action(certain, certain, 5, 5, policy)["decision"] == "ABSTAIN"
+
+
+def test_replay_escapes_embedded_json_and_disables_live_mode():
+    html = render({"value": "</script>"}, online=False).decode()
+    assert '''"value": "\\u003c/script>"''' in html
+    assert "const online=false" in html
+
+
+def test_sparsh_background_subtraction_and_layout():
+    bg = np.full((240, 320, 3), 30, dtype=np.int16)
+    actual = sparsh_image(bg + 10, bg)
+    assert actual.shape == (3, 320, 240)
+    np.testing.assert_allclose(actual, 137 / 255)

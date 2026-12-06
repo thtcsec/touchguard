@@ -28,7 +28,8 @@ def verify(folder, baseline):
     val, test = [read(folder / f"probabilities_{split}.csv").set_index("sequence_id") for split in ("val", "test")]
     for split, table in (("val", val), ("test", test)):
         expected = assignment[assignment.split == split]
-        if not table.label.sort_index().equals(expected.label.sort_index()):
+        actual, reference = table.label.sort_index(), expected.label.sort_index()
+        if not actual.index.equals(reference.index) or not np.array_equal(actual, reference):
             raise ValueError(f"Incorrect {split} sequence cohort or labels")
     for name, summary in metrics["test"].items():
         check_classifier(test, name, summary, classes)
