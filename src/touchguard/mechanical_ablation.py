@@ -240,7 +240,7 @@ def run(owner, out, locked, commit):
         for sensor_id in sorted(rows.sensor_id.unique()):
             fit = train.loc[train.sensor_id != sensor_id]
             val = assess.loc[assess.sensor_id == sensor_id]
-            info = {"fold": fold, "sensor": sensor_id, **describe_split(fit, val)}
+            info = {"fold": fold, "sensor": str(sensor_id), **describe_split(fit, val)}
             if val.empty or set(fit.label) != set(classes):
                 diagnostics.append(dict(**info, status="unsupported", absent_fitting_classes=sorted(
                     set(classes) - set(fit.label))))
@@ -270,6 +270,7 @@ def run(owner, out, locked, commit):
                                                      for m in ("M1", "D0")),
              "two_positive_sensors": sum(d["M6"]["macro_f1"] > d["M2"]["macro_f1"]
                                          for d in per_sensor.values()) >= 2}
+    gates = {name: bool(passed) for name, passed in gates.items()}
     verdict = ("NO_GO" if delta < .03 else "INCONCLUSIVE" if lower <= 0 else
                "GO_PENDING_REPRODUCTION" if all(gates.values()) else "NO_GO")
     pd.concat(predictions).to_csv(out / "predictions.csv", float_format="%.17g")

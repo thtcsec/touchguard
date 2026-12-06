@@ -5,7 +5,7 @@
     "reports/competitive-upgrade/failure/fold_manifest.json": "8cc81433ff2f6897bbff9f0946eecb52510fd27efd2dfd2d19779460d104ed18",
     "reports/competitive-upgrade/real/integration_manifest.json": "1515985540e07c870f79a539cb900809d5214b11654afbd61aa1824fddfb9fb3",
     "src/touchguard/mechanical_data.py": "6f10807fb039ea5dcb4e2b3c0194bdefa59043ac7857f9aafbc5ffa73d1220da",
-    "src/touchguard/mechanical_ablation.py": "392f7b30372cc70131353ce0b799d93df42cfef9172023c74845cf6b51bab65a",
+    "src/touchguard/mechanical_ablation.py": "92471792bf18e7e1a73a2213a8da104c929ea8a71aeb0947e92b94506ca97a71",
     "reports/finalist/split_duplicate_aware.csv": "2088ba6e0f3f607f1a3c0bf84c9e173120e55a5dfa1e81404c445b4ab8ed9d52",
     "reports/finalist/force_alignment.csv": "b72ca7cf011b776513e2f690b0ad1a3eb28df9c2061c3768f615967b2c65ada2"
   },
