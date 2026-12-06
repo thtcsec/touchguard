@@ -40,7 +40,7 @@ def freeze(cache, out):
     ids = {key: set(split[f"{key}_ids"]) for key in ("train", "val", "test")}
     if any(ids[a] & ids[b] for a, b in (("train", "val"), ("train", "test"), ("val", "test"))):
         raise ValueError("Official VidTouch split overlaps")
-    common = set(split["metadata"]["covered_labels"]["weave"])
+    common = set(split["metadata"]["label_filter"]["allowed_labels"]["weave"])
     counts = fabrics.loc[sorted(ids["train"])].weave.value_counts()
     labels = sorted(common, key=lambda name: (-counts.get(name, 0), name))[:2]
     plan = []
