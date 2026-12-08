@@ -15,6 +15,11 @@ button.primary{background:var(--mint);color:#152515;border-color:var(--mint);fon
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}figure{margin:0}img{width:100%;max-height:120px;display:block;background:#20272a;aspect-ratio:4/3;object-fit:contain;border-radius:5px}
 figcaption{font-size:12px;margin-top:4px}.stat{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.05em}.decision{display:inline-block;color:var(--amber);font-size:26px;letter-spacing:.02em;font-weight:750;margin-bottom:4px}.decision[data-action="ACCEPT"],.decision[data-action="REACQUIRE"]{color:var(--mint)}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}dd{margin:0;font-weight:650}summary{cursor:pointer}.trace{margin:16px 0}.trace pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#111619}.reveal{margin-top:16px}.separation{margin-top:10px}.status{color:var(--amber)}.status:empty{display:none}
+[hidden]{display:none!important}
+.receipt{margin-top:12px}.receipt summary{font-weight:700}
+.receipt dd{overflow-wrap:anywhere;min-width:0}.receipt dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.receipt-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:14px}
+.receipt-controls label{display:flex;align-items:center;gap:6px}
 @media(max-width:730px){header{display:block}header .muted{margin-top:12px}.layout{grid-template-columns:1fr}.card{padding:14px}main{padding:26px 14px 54px}}
 </style>
 <main>
@@ -25,14 +30,32 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}dd{margin
 <button id="replay">Saved replay</button><button class="primary" id="live" hidden>Run local inference</button>
 </div>
 <p class="mode" id="mode" aria-live="polite"></p><p class="status" id="status" aria-live="polite"></p>
-<div class="layout">
+<details class="receipt card" id="receipt">
+<summary>Inspect decision</summary>
+<p class="mode separation" id="receipt-source"></p>
+<p class="muted" id="receipt-state" role="status"></p>
+<div id="receipt-content" hidden>
+<h2 class="decision separation" id="receipt-action"></h2>
+<p id="receipt-reason"></p>
+<dl id="receipt-facts"></dl>
+<details class="separation" id="receipt-probabilities"><summary>Class probabilities</summary><dl id="receipt-classes"></dl></details>
+<details class="separation" id="receipt-provenance"><summary>Source identifiers</summary><dl id="receipt-ids"></dl></details>
+<p class="muted separation">Quality flags report the severe image screen only. Costs are assumed loss relative to a wrong classification (1 unit).</p>
+</div>
+<div class="receipt-controls">
+<button id="receipt-cpu" hidden>Return to CPU decision</button>
+<label id="receipt-review-control" hidden><input type="checkbox" id="receipt-review">Human review requested</label>
+<button id="receipt-download" disabled>Save review record</button>
+</div>
+</details>
+<div class="layout" id="result">
 <section class="card"><h2>First tactile contact</h2><div class="strip" id="first"></div><p class="muted separation" id="contact"></p></section>
 <section class="card"><h2>Material prediction</h2><p class="stat" id="pred"></p><dl id="probability"></dl></section>
 <section class="card"><h2>Contact quality</h2><p id="quality"></p><dl id="support"></dl></section>
 <section class="card"><h2>Interaction decision</h2><span class="decision" id="decision"></span><p id="reason"></p><dl id="utility"></dl></section>
 </div>
 <section class="card reveal" id="recorded"><h2>Recorded counterfactual</h2><p class="muted">Inspect the existing second press and how fusion changed the outcome.</p><button id="show" class="separation">Reveal second press</button><div id="second" hidden><div class="strip separation" id="second-images"></div><p id="outcome" class="separation"></p></div></section>
-<section class="card reveal" hidden id="research"><h2>Saved Sparsh research comparison</h2><p id="research-pred"></p><p id="research-trace" class="muted"></p></section>
+<section class="card reveal" hidden id="research"><h2>Saved Sparsh research comparison</h2><p id="research-pred"></p><p id="research-trace" class="muted"></p><button id="inspect-research" class="separation">Inspect saved Sparsh evidence</button></section>
 <section class="card reveal" id="utility-evidence" hidden>
 <h2>Saved research evidence · recorded Sparsh replay</h2>
 <p id="utility-summary"></p>
@@ -50,9 +73,129 @@ const el=id=>document.getElementById(id);
 const cap=()=>el("cap").value;
 const current=()=>book.examples[Number(el("example").value)];
 const pct=x=>(100*x).toFixed(1)+"%";
-const pp=x=>x===null?"Unavailable":(100*x).toFixed(1)+" pp";
+const pp=x=>Number.isFinite(x)?(100*x).toFixed(1)+" pp":"Unavailable";
 const label=x=>x.replaceAll("_"," ");
-let trace={}, serial=0;
+const receiptModes={
+ live:"LIVE CPU INFERENCE ON RECORDED DATA",
+ replay:"OFFLINE RECORDED REPLAY · CPU saved predictions",
+ research:"SAVED SPARSH RESEARCH EVIDENCE",
+};
+const available=value=>typeof value==="string" && value.trim().length>0;
+const digest=value=>typeof value==="string" && /^[a-f0-9]{64}$/i.test(value);
+const ratio=value=>Number.isFinite(value) && value>=0 && value<=1;
+const recordObject=value=>value!==null && typeof value==="object" && !Array.isArray(value);
+let trace={}, serial=0, activeReceipt=null, cpuReceipt=null, savedResearch=null;
+
+function cpuDecisionReceipt(card, record, live){
+ const mode=live?"live":"replay";
+ const expectedMode=live?"local inference from recorded input":"saved replay";
+ if(!available(book.model) || !digest(record.model_sha256) || !digest(record.selection_sha256)
+    || record.model_sha256!==book.model_sha256 || record.selection_sha256!==book.selection_sha256
+    || record.mode!==expectedMode || record.sequence_id!==current().sequence_id
+    || String(record.budget)!==cap()){
+  throw new Error("CPU model, source, or input provenance is unavailable or inconsistent.");
+ }
+ if(!card || !available(card.category) || !available(card.reason)
+    || !["ACCEPT","ABSTAIN","REACQUIRE"].includes(card.decision) || !available(card.candidate_status)
+    || !ratio(card.estimated_error) || !ratio(card.abstain_cost)
+    || !ratio(card.raw_confidence) || !ratio(card.calibrated_confidence)
+    || !Number.isInteger(card.frames) || card.frames<1
+    || !Number.isInteger(card.flagged) || card.flagged<0 || card.flagged>card.frames){
+  throw new Error("Required CPU decision or quality-screen fields are unavailable.");
+ }
+ const hashes=record.file_sha256;
+ if(live && (!recordObject(hashes) || Object.keys(hashes).length!==card.frames
+    || !Object.entries(hashes).every(([name,hash])=>!/[\\/:]/.test(name) && digest(hash)))){
+  throw new Error("Live input frame fingerprints are unavailable or incomplete.");
+ }
+ if(!live && (!available(record.episode_id) || record.episode_id!==current().id)){
+  throw new Error("Saved CPU episode identity is unavailable or inconsistent.");
+ }
+ const created=live?new Date().toISOString():null;
+ const probabilities=recordObject(card.expected_categories)?card.expected_categories:null;
+ return {
+  schema_version:1,
+  record_type:"operator_review_record",
+  receipt_id:[mode,record.model_sha256.slice(0,12),record.selection_sha256.slice(0,12),
+   live?record.sequence_id:record.episode_id,cap(),...(live?[created,serial]:[])].join("/"),
+  evidence_mode:mode,
+  model:{name:book.model,sha256:record.model_sha256,selection_sha256:record.selection_sha256,
+   path:live?"CPU inference on recorded RCT frames":"Saved CPU predictions from recorded RCT pairs"},
+  input:{sequence_id:record.sequence_id,episode_id:live?null:record.episode_id,
+   request_cap:Number(record.budget),file_sha256:live?hashes:null},
+  prediction:{category:card.category,raw_confidence:card.raw_confidence,
+   calibrated_confidence:card.calibrated_confidence,
+   class_probabilities:probabilities && Object.keys(probabilities).length &&
+    Object.values(probabilities).every(ratio)?probabilities:null},
+  decision:{action:card.decision,reason:card.reason,estimated_classification_error:card.estimated_error,
+   assumed_abstention_cost:card.abstain_cost,cost_units:"loss relative to a wrong classification (1 unit)",
+   historical_policy_status:card.candidate_status},
+  quality_screen:{type:"severe image screen",flagged_frames:card.flagged,total_frames:card.frames},
+  inference_displayed_at:created,
+ };
+}
+
+function renderReceipt(receipt, message=""){
+ activeReceipt=receipt?.decision?receipt:null;
+ const research=receipt?.evidence_mode==="research";
+ el("receipt-source").textContent=receipt?receiptModes[receipt.evidence_mode]+" · "+(receipt.model.name || "Model unavailable"):"";
+ el("receipt-state").textContent=message;
+ el("receipt-content").hidden=!receipt;
+ el("receipt-cpu").hidden=!research || !cpuReceipt;
+ el("receipt-review").checked=false;
+ el("receipt-review-control").hidden=!activeReceipt;
+ el("receipt-download").disabled=!activeReceipt;
+ el("receipt-probabilities").open=false;
+ el("receipt-provenance").open=false;
+ if(!receipt){
+  el("receipt-action").textContent="";
+  el("receipt-reason").textContent="";
+  for(const id of ["receipt-facts","receipt-classes","receipt-ids"])field(id,[]);
+  return;
+ }
+ const {decision,prediction,quality_screen:quality,input,model}=receipt;
+ const action=decision?.action || "Decision unavailable";
+ el("receipt-action").textContent=action;
+ el("receipt-action").dataset.action=decision?.action || "";
+ el("receipt-reason").textContent=decision?.reason || "This source supplies a saved prediction without a corresponding action.";
+ const probability=value=>ratio(value)?pct(value):"Unavailable";
+ field("receipt-facts",[
+  ["Recorded sequence",input.sequence_id || "Unavailable"],
+  ["Predicted category",prediction.category?label(prediction.category):"Unavailable"],
+  ["Raw confidence",probability(prediction.raw_confidence)],
+  ["Calibrated confidence",probability(prediction.calibrated_confidence)],
+  ["Severe-screen result",quality?quality.flagged_frames+" of "+quality.total_frames+" frames flagged":"Unavailable"],
+  ["Estimated classification error",probability(decision?.estimated_classification_error)],
+  ["Assumed abstention cost",decision?String(decision.assumed_abstention_cost)+" loss units":"Unavailable"],
+  ["Historical validation policy status",decision?.historical_policy_status || "Unavailable"],
+ ]);
+ field("receipt-classes",prediction.class_probabilities?
+  Object.entries(prediction.class_probabilities).map(([name,score])=>[label(name),pct(score)]):
+  [["Calibrated class distribution","Unavailable"]]);
+ field("receipt-ids",[
+  ["Receipt ID",receipt.receipt_id || "Unavailable"],["Inference path",model.path],
+  ["Model SHA-256",model.sha256 || "Unavailable"],["Selection-lock SHA-256",model.selection_sha256 || "Unavailable"],
+  ["Saved episode",input.episode_id || (research?"Unavailable":"First-contact inference")],
+  ["Request cap",input.request_cap==null?"Unavailable":pct(input.request_cap)],
+  ...(input.file_sha256?Object.entries(input.file_sha256):[]),
+ ]);
+}
+
+function invalidateResult(message){
+ cpuReceipt=null;
+ savedResearch=null;
+ trace={};
+ el("trace").textContent="";
+ el("download").disabled=true;
+ for(const id of ["result","recorded","research"])el(id).hidden=true;
+ renderReceipt(null,message);
+}
+
+function saveJson(text, filename){
+ const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+ const anchor=document.createElement("a");anchor.href=url;anchor.download=filename;anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
 function field(id, fields){
  const list=el(id);list.replaceChildren();
  for(const [term,value] of fields){
@@ -68,43 +211,62 @@ function photos(id, entries){
 }
 function display(card, preview, info, live){
  const {preview:ignored, ...record}=info;
+ const receipt=cpuDecisionReceipt(card,record,live);
  trace={...record,card};
  const research=current().research;
+ savedResearch=research || null;
  el("research").hidden=!research;
  if(research){
   trace.research_comparison=research;
-  el("research-pred").textContent=label(research.category)+" · "+pct(research.calibrated_confidence)+" calibrated confidence";
-  el("research-trace").textContent=research.model+" · held-out cohort accuracy "+pct(research.accuracy)+" · head "+research.sha256.slice(0,12);
+  el("research-pred").textContent=(available(research.category)?label(research.category):"Prediction unavailable")+" · "+(ratio(research.calibrated_confidence)?pct(research.calibrated_confidence)+" calibrated confidence":"Confidence unavailable");
+  el("research-trace").textContent=(research.model || "Model unavailable")+" · held-out cohort accuracy "+(ratio(research.accuracy)?pct(research.accuracy):"unavailable")+" · head "+(digest(research.sha256)?research.sha256.slice(0,12):"unavailable");
  }
  el("mode").textContent=live?"Live software inference · recorded tactile input":"Offline replay · saved test predictions";
  el("status").textContent="";
+ el("result").hidden=false;
+ el("download").disabled=false;
  photos("first",preview);
  el("contact").textContent=record.sequence_id;
  el("pred").textContent=label(card.category);
- field("probability",[["Calibrated confidence",pct(card.calibrated_confidence)],["Raw confidence",pct(card.raw_confidence)],["Top-two margin",pct(card.margin)],["Predictive entropy",card.entropy.toFixed(2)+" nats"]]);
+ field("probability",[["Calibrated confidence",pct(card.calibrated_confidence)],["Raw confidence",pct(card.raw_confidence)],["Top-two margin",pct(card.margin)],["Predictive entropy",Number.isFinite(card.entropy)?card.entropy.toFixed(2)+" nats":"Unavailable"]]);
  el("quality").textContent=card.flagged+" of "+card.frames+" frames flagged by the severe image screen.";
  field("support",[["Validation pairs in bin",card.validation_pairs],["Catalogs in bin",card.validation_catalogs]]);
  el("decision").textContent=card.decision;el("decision").dataset.action=card.decision;
- el("reason").textContent=card.reason+" "+card.candidate_status.replaceAll("_"," ")+".";
+ el("reason").textContent=card.reason;
  field("utility",[["Expected accuracy gain",pp(card.expected_gain)],["Gain lower bound",pp(card.gain_lower_bound)],["Contact cost",pp(card.contact_cost)],["Estimated error / abstain cost",pct(card.estimated_error)+" / "+pct(card.abstain_cost)]]);
  el("second").hidden=true;el("recorded").hidden=live;
  el("trace").textContent=JSON.stringify(trace,null,2);
+ cpuReceipt=receipt;
+ renderReceipt(cpuReceipt);
 }
 function replay(){
  serial++;el("live").disabled=false;
  const row=current();
- display(row.cards[cap()],row.preview,{mode:"saved replay",sequence_id:row.sequence_id,episode_id:row.id,
-  model_sha256:book.model_sha256,selection_sha256:book.selection_sha256,budget:cap()},false);
+ try{
+  display(row.cards[cap()],row.preview,{mode:"saved replay",sequence_id:row.sequence_id,episode_id:row.id,
+   model_sha256:book.model_sha256,selection_sha256:book.selection_sha256,budget:cap()},false);
+ }catch(error){
+  el("mode").textContent="Offline replay unavailable";
+  el("status").textContent=error.message;
+  invalidateResult(error.message);
+ }
 }
 async function run(){
  const id=++serial,row=current(),value=cap();
+ invalidateResult("Waiting for the current CPU inference.");
+ el("mode").textContent="Live CPU inference pending";
  el("live").disabled=true;el("status").textContent="Running local model…";
  try{
   const response=await fetch("/infer?"+new URLSearchParams({id:row.sequence_id,cap:value}));
   const info=await response.json();
   if(!response.ok)throw new Error(info.error);
   if(id===serial)display(info.card,info.preview,info,true);
- }catch(error){if(id===serial)el("status").textContent="Local inference unavailable. "+error.message;}
+ }catch(error){
+  if(id!==serial)return;
+  el("mode").textContent="Live CPU inference unavailable";
+  el("status").textContent="Local inference unavailable. "+error.message;
+  invalidateResult(error.message+" Select Saved replay to inspect a recorded result.");
+ }
  finally{if(id===serial)el("live").disabled=false;}
 }
 for(const [i,row] of book.examples.entries())el("example").add(new Option(row.example.toUpperCase()+" · "+row.sequence_id,i));
@@ -120,9 +282,33 @@ el("show").addEventListener("click",()=>{
  el("trace").textContent=JSON.stringify(trace,null,2);
 });
 el("download").addEventListener("click",()=>{
- const url=URL.createObjectURL(new Blob([el("trace").textContent],{type:"application/json"}));
- const anchor=document.createElement("a");anchor.href=url;anchor.download="touchguard-trace.json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ if(cpuReceipt)saveJson(el("trace").textContent,"touchguard-trace.json");
 });
+el("inspect-research").addEventListener("click",()=>{
+ if(!cpuReceipt || !savedResearch)return;
+ const evidence=savedResearch;
+ const valid=evidence.mode==="saved research prediction" && available(evidence.model) &&
+  digest(evidence.sha256) && digest(evidence.selection_sha256) && available(evidence.category);
+ renderReceipt({
+  evidence_mode:"research",
+  model:{name:valid?evidence.model:null,sha256:valid?evidence.sha256:null,
+   selection_sha256:valid?evidence.selection_sha256:null,path:"Saved Sparsh research prediction"},
+  input:{sequence_id:cpuReceipt.input.sequence_id},
+  prediction:{category:valid?evidence.category:null,calibrated_confidence:valid?evidence.calibrated_confidence:null},
+ },valid?"Evidence only. This source supplies no contact decision for export.":"Required Sparsh prediction or model provenance is unavailable.");
+ el("receipt").open=true;
+ el("receipt").querySelector("summary").focus();
+});
+el("receipt-cpu").addEventListener("click",()=>{
+ renderReceipt(cpuReceipt);
+ el("receipt").querySelector("summary").focus();
+});
+el("receipt-download").addEventListener("click",()=>{
+ if(!activeReceipt)return;
+ saveJson(JSON.stringify({...activeReceipt,operator_review_requested:el("receipt-review").checked,
+  exported_at:new Date().toISOString()},null,2),"touchguard-decision-receipt.v1.json");
+});
+
 replay();
 const audited=book.upgrade_evidence;
 if(audited){
