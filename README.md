@@ -1,22 +1,62 @@
 # TouchGuard
 
+TouchGuard is an offline research and software feasibility package for tactile
+**predict / abstain / reacquire** decisions on recorded vision-based tactile
+contacts from the public RCT dataset. It is **not** a deployed industrial
+product, and physical robotic deployment has **not** been evaluated.
+
+## Current research status (catalog-blocked Sparsh study)
+
+On the previously inspected RCT holdout of **332 contacts** from **24** held-out
+catalogs, the frozen **Sparsh** logistic probe reached **42.47%** accuracy
+(141/332) and macro-F1 **0.3556**. The matched majority baseline is **37.65%**.
+The paired catalog-bootstrap 95% interval for the accuracy difference versus
+majority is **−8.616 to +18.438** percentage points and **spans zero**, so this
+does **not** establish superiority over majority.
+
+Related locked outcomes (full caveats in the linked reports):
+
+- Temperature scaling improved NLL and ECE but **did not** improve
+  maximum-probability error detection.
+- Geometry-assisted failure detection: **NO_GO**.
+- Mechanical common-travel fusion: **NO_GO**.
+- Retrospective Sparsh reacquisition replay: **7 rescued**, **5 harmed**
+  (recorded pairs only; no prospective physical reacquisition).
+- Historical utility-policy validation: **NO_CANDIDATE** at each
+  prespecified request cap. `NO_CANDIDATE` means no policy passed the
+  validation screen under the stated assumptions—not that reacquisition can
+  never help.
+- VidTouch remains a **descriptive, underpowered** external pilot.
+- The live CPU demo defaults to **`frame_mean`**, not Sparsh. Saved Sparsh
+  research predictions must be labelled separately and must **not** be
+  presented as live CPU inference.
+
+Primary evidence:
+
+| Document | Role |
+|---|---|
+| [`docs/final_research_results.md`](docs/final_research_results.md) | Catalog-blocked Sparsh study narrative |
+| [`reports/final-research/metrics.json`](reports/final-research/metrics.json) | Machine-readable locked metrics |
+| [`docs/defense/approved_claims.md`](docs/defense/approved_claims.md) | Owner-reviewed claim wording and exclusions |
+| [`docs/competitive_upgrade_report.md`](docs/competitive_upgrade_report.md) | Geometry / history / external pilot / deployment boundaries |
+| [`docs/final_research_defense.md`](docs/final_research_defense.md) | Defense packaging of CPU vs Sparsh evidence |
+
+Chinese overview: [`README.zh-CN.md`](README.zh-CN.md) (added in WP11).
+
+## Earlier study layers (historical baselines)
+
 The [competitive upgrade report](docs/competitive_upgrade_report.md) distinguishes
 real-data scientific evaluation, opt-in real-data integration, software tests,
 the external VidTouch pilot and physical deployment status. See the
 [reproduction commands](docs/competitive_upgrade_reproduce.md) for the
 immutable RCT and Sparsh inputs and optional local evidence panel.
 
-The [final Sparsh research study](docs/final_research_results.md) examines
-catalog overlap, a validation-ranked SVM challenger and embedding-aware
-replay. The [updated defense claims and demo](docs/final_research_defense.md)
-use the original CPU inference default and separately labeled Sparsh evidence.
-
 The [competitive sprint](docs/sprint_results.md) adds a separate recognition
 and policy study, [tactile encoder feasibility](docs/sprint_pretrained.md), and
 a [local and offline defense demo](docs/sprint_defense.md). The verified
-finalist package remains the frozen baseline.
+finalist package remains a frozen baseline layer beneath the Sparsh study.
 
-## Finalist experiment
+## Finalist experiment (historical)
 
 The finalist workflow evaluates held-out RCT catalog IDs, compares contact-frame
 representations, assesses calibration, and replays cost-aware routing on recorded
@@ -45,24 +85,31 @@ Its independent recomputation uses the original frozen model, gates and cohort.
 The included compact historical artifact records the original selection status.
 The finalist runner requires a fresh output directory and saves split hashes,
 validation selection, environment, metrics, probabilities and routing decisions.
-No GPU is required. Keep raw data, trained binaries, and private submission
-files local.
+No GPU is required for the CPU `frame_mean` path. Keep raw data, trained
+binaries, and private submission files local. Sparsh research reproduction
+needs the owner-local encoder stack documented in the competitive-upgrade
+reproduce notes.
 
-Offline software feasibility prototype for tactile **predict / abstain / reacquire**.
+Given a contact-sequence of vision-based tactile frames, the software pipeline
+either returns a class prediction or abstains and recommends reacquisition when
+a conservative image-quality check fails or classifier confidence is below a
+validation-frozen threshold.
 
-Given a contact-sequence of vision-based tactile frames, the pipeline either returns a class prediction or abstains and recommends reacquisition when a conservative image-quality check fails or classifier confidence is below a validation-frozen threshold.
-
-There is **no robot**, no industrial partner, and no deployment validation in this repository.
+There is **no robot**, no industrial partner deployment validation, and no
+claim that TouchGuard is a production-line Goertek system. Industrial sample
+screening with human review is a **proposed application scenario** only.
 
 ## Read these first
 
 | Document | What it is |
 |---|---|
+| [`docs/final_research_results.md`](docs/final_research_results.md) | **Current** catalog-blocked Sparsh research results and caveats. |
+| [`docs/defense/approved_claims.md`](docs/defense/approved_claims.md) | Owner-reviewed claims, demo evidence modes, exclusions. |
 | [`docs/data_audit.md`](docs/data_audit.md) | What was actually inspected in RCT sources. |
-| [`docs/feasibility_report.md`](docs/feasibility_report.md) | **Demo-only** experiment: contact-position classification on one public material. |
-| [`docs/category_feasibility_report.md`](docs/category_feasibility_report.md) | Real material-category run (duplicate-connected splits; A/B/C measured). |
+| [`docs/feasibility_report.md`](docs/feasibility_report.md) | **Historical demo-only** experiment: contact-position classification on one public material. |
+| [`docs/category_feasibility_report.md`](docs/category_feasibility_report.md) | Early material-category run (duplicate-connected splits; A/B/C measured). Treat as historical baseline relative to the catalog-blocked Sparsh study. |
 | [`docs/proposal_outline_en.md`](docs/proposal_outline_en.md) | English proposal draft (not an official template; no advisor consent claimed). |
-| [`docs/claims_evidence_matrix.md`](docs/claims_evidence_matrix.md) | What may and may not be claimed. |
+| [`docs/claims_evidence_matrix.md`](docs/claims_evidence_matrix.md) | What may and may not be claimed (earlier matrix; prefer approved_claims for defense wording). |
 | [`docs/demo_plan.md`](docs/demo_plan.md) | 2–3 minute walkthrough of the local sequence demonstrator. |
 | [`docs/replay_protocol.md`](docs/replay_protocol.md) | Frozen two-contact offline replay protocol. |
 | [`docs/replay_report.md`](docs/replay_report.md) | Replay results: no demonstrated adaptive benefit at the existing threshold. |
@@ -72,17 +119,28 @@ There is **no robot**, no industrial partner, and no deployment validation in th
 | [`reports/sensor_holdout/tables.md`](reports/sensor_holdout/tables.md) | Demo sensor-held-out table (corruptions not run on that protocol). |
 | [`reports/category/archive_verify.json`](reports/category/archive_verify.json) | Category-stage checksum (matched). |
 
-Demo-stage files live under `reports/` (not `reports/category/`). Category-stage files live only under `reports/category/` and `docs/category_feasibility_report.md`. Do not treat demo numbers as category results.
+Demo-stage files live under `reports/` (not `reports/category/`). Category-stage files live only under `reports/category/` and `docs/category_feasibility_report.md`. Do not treat demo numbers as category results. Do not treat CPU `frame_mean` numbers as Sparsh research numbers.
 
-## What this is not
+## Boundaries and non-claims
 
-- Not a claim that material-category recognition works.
-- Not evidence that the abstention gate is an effective reliability method.
-- Demo performance was chance-level or worse on a 6-way **contact-position** task with one material. That does **not** establish category recognition or industrial reliability.
-- Passing tests check implementation behavior (splits, metrics, quality checks, CLI wiring). They are **not** scientific effectiveness results.
-- RCT ([He, Färber, Calandra 2026](https://arxiv.org/abs/2606.31694)) already studied contact-sequence leakage and sensor/material generalization. TouchGuard does **not** claim those findings as its own. The candidate question here is only whether an auditable predict/abstain/reacquire workflow is feasible on public RCT files.
-- Quality checks in gate C are ordinary input validation (unreadable / near-black / extremely blurred frames), not a novel tactile reliability method.
-- Raw RCT frames and the 9.23 GB archive are **not** included.
+- Catalog-blocked Sparsh accuracy is a **measured research result** with an
+  interval that **does not** establish superiority over the matched majority.
+- Early public-subset **contact-position** demo performance was chance-level or
+  worse and does **not** establish category recognition or industrial reliability.
+- The earlier sequence-overlapping category figure (~51.7%) is a **historical
+  baseline** under a different split protocol; it is not interchangeable with
+  the 332-contact catalog-blocked Sparsh or CPU figures.
+- Abstention / quality gates are software feasibility tools; they are **not**
+  proven industrial reliability methods.
+- Passing tests check implementation behavior (splits, metrics, quality checks,
+  CLI wiring). They are **not** scientific effectiveness results.
+- RCT ([He, Färber, Calandra 2026](https://arxiv.org/abs/2606.31694)) already
+  studied contact-sequence leakage and sensor/material generalization.
+  TouchGuard does **not** claim those findings as its own.
+- Quality checks in gate C are ordinary input validation (unreadable /
+  near-black / extremely blurred frames), not a novel tactile reliability method.
+- Raw RCT frames and the 9.23 GB archive are **not** included in Git.
+- Model checkpoints required for live inference remain **local** (gitignored).
 
 ## Data provenance
 
@@ -122,11 +180,11 @@ Held-out test (6 sequences): ungated accuracy 0, macro-F1 0, coverage 1.0 for A/
 
 See `docs/feasibility_report.md`.
 
-## Category experiment
+## Category experiment (historical baseline)
 
 The official zip is checksum-matched. Duplicate-connected sequence components (seed 42) are the split unit so exact-file MD5 copies stay together. The earlier sequence-only split that leaked across splits is archived in `reports/category/blocked_sequence_split/`.
 
-Held-out 7-class results: ungated accuracy 0.517 / macro-F1 0.472 versus majority 0.340. Gate C matched B on clean data (no incremental benefit). This is **not** unseen-material generalization and does not establish reliability. See `docs/category_feasibility_report.md`.
+Held-out 7-class results under that early protocol: ungated accuracy 0.517 / macro-F1 0.472 versus majority 0.340. Gate C matched B on clean data (no incremental benefit). This is **not** unseen-material generalization, does not establish reliability, and is **not** interchangeable with the later catalog-blocked Sparsh / CPU figures on the 332-contact holdout. See `docs/category_feasibility_report.md` and the current status section above.
 
 ## Setup (Windows PowerShell)
 

@@ -16,7 +16,7 @@ The owner reviewed the WP1 claims matrix. The [reviewed matrix](approved_claims.
 | TG-10 | APPROVE | NO_CANDIDATE describes the historical validation policy screen. |
 | TG-11 | APPENDIX ONLY | Report the two real-data integration checks separately. |
 | TG-12 | APPENDIX ONLY | Retain both pilot labels with their separate sources. |
-| TG-13 | APPROVE WITH CAVEAT | Identify all three demo modes. Defense runtime readiness remains unverified. |
+| TG-13 | APPROVE WITH CAVEAT | Identify all three demo modes. Local Windows software verification passed. Defense-laptop and projector verification remains pending. |
 
 ## Main slides
 
@@ -40,6 +40,6 @@ The [matrix exclusions](approved_claims.md#exclusions-pending-any-new-authorizat
 
 ## Remaining verification gates
 
-- Build and cross-check the WP4 evidence index before WP4B uses these claims. Map the claims to the actual slides and verify them when the full deck exists.
-- Test fresh-process CPU inference with network access disabled where practical. Verify separately labeled fallback playback and trace each displayed rescue and harm to its named model and ledger. Fresh-process offline inference and fallback playback remain **NOT TESTED**.
-- Validate the assembled package in WP5. Technical proposal alignment remains **OWNER_CONFIRMED**. Exact filed-document provenance remains **UNVERIFIED**.
+- The [WP4 evidence index](evidence_index.md) is available for WP4B and WP8. Map claims to the actual slides and verify them when the full deck exists.
+- [WP3](demo_verification_wp3.md#verification-runs) and [WP5](release_audit_wp5.md#demo-recovery-and-local-release-files) verified fresh CPU inference with external networking blocked and server-stopped fallback on the preparation Windows host. [Receipt acceptance](operator_decision_receipt_implementation.md#executed-checks) repeated the local software checks for the updated UI. The Sparsh rescue and harm are traced to their named ledger.
+- The [WP6 hardware and spoken rehearsal checklist](wp6_hardware_validation.md) remains pending on the actual defense setup. Technical proposal alignment remains **OWNER_CONFIRMED**. Exact filed-document provenance remains **UNVERIFIED**.
