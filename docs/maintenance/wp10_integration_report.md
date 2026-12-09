@@ -1,14 +1,15 @@
 # WP10 · Integration report
 
-**Status at authoring:** pre-merge draft on `codex/touchguard-defense-prep`. Final HEADs filled after merge verification.
+**Status:** merge completed and verified on 2026-12-09.
 
 ## Starting state
 
 | Item | Value |
 |---|---|
-| Starting defense HEAD | `5d995cd17d5b823e914590a33e6405d37d900b94` |
+| Starting defense HEAD (pre-WP10 package commit) | `5d995cd17d5b823e914590a33e6405d37d900b94` |
+| Defense HEAD merged into `main` | `83be27326847ff50f819d23ae3c705204b52e450` |
 | Starting `main` | `35d71173ec5408fecc4b3dcc0e797eb8e3f77ebf` |
-| PR | [#1](https://github.com/thtcsec/touchguard/pull/1) (draft → ready, then merge) |
+| PR | [#1](https://github.com/thtcsec/touchguard/pull/1) (draft → ready → **MERGED**) |
 | Strategy | Non-destructive **merge commit** into `main`; no squash; no rebase of project history; no force-push; defense branch retained |
 
 ## Branch topology
@@ -70,10 +71,13 @@ Raw RCT archive, joblib models, Sparsh checkpoints remain gitignored and local. 
 
 ## Merge result
 
-_Pending push and GitHub merge. This section will be updated immediately after merge verification._
-
 | Field | Value |
 |---|---|
-| Merge occurred | **pending** |
-| Resulting `main` HEAD | _TBD_ |
-| Defense branch deleted | **no** (must remain) |
+| Merge occurred | **yes** |
+| Merged at (UTC) | `2026-12-09T15:38:03Z` |
+| Merge commit / resulting `main` HEAD | `f8af394a0c37251a963bcbbbd891f8c0dfa97405` |
+| Second parent (defense tip) | `83be27326847ff50f819d23ae3c705204b52e450` |
+| Verified on `main` | `README.zh-CN.md`, `docs/defense/TouchGuard-Final-Defense.pptx`, maintenance audits present |
+| Defense branch deleted | **no** (`origin/codex/touchguard-defense-prep` retained at `83be273`) |
+| Force-push | **not used** |
+| History rewrite | **not performed** |
