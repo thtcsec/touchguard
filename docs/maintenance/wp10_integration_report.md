@@ -75,9 +75,10 @@ Raw RCT archive, joblib models, Sparsh checkpoints remain gitignored and local. 
 |---|---|
 | Merge occurred | **yes** |
 | Merged at (UTC) | `2026-12-09T15:38:03Z` |
-| Merge commit / resulting `main` HEAD | `f8af394a0c37251a963bcbbbd891f8c0dfa97405` |
-| Second parent (defense tip) | `83be27326847ff50f819d23ae3c705204b52e450` |
+| Merge commit (PR #1 into `main`) | `f8af394a0c37251a963bcbbbd891f8c0dfa97405` |
+| Second parent (package tip) | `83be27326847ff50f819d23ae3c705204b52e450` |
+| Follow-up docs merge (PR #2) | `25d89c5ded0956810ec78c6b5ee02da6c461b830` |
 | Verified on `main` | `README.zh-CN.md`, `docs/defense/TouchGuard-Final-Defense.pptx`, maintenance audits present |
-| Defense branch deleted | **no** (`origin/codex/touchguard-defense-prep` retained at `83be273`) |
+| Defense branch deleted | **no** (`origin/codex/touchguard-defense-prep` retained) |
 | Force-push | **not used** |
 | History rewrite | **not performed** |
