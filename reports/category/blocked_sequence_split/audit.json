@@ -1,0 +1,1061 @@
+{
+  "seed": 42,
+  "unit": "contact_sequence",
+  "overlap": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+  },
+  "train": {
+    "n_frames": 17412,
+    "n_sequences": 1091,
+    "n_materials": 121,
+    "n_sensors": 3,
+    "n_labels": 7,
+    "frames_per_label": {
+      "Crafts": 593,
+      "Metal": 3557,
+      "Paper_Cardboard": 5882,
+      "Plastic_Rubber": 4523,
+      "Small_Items": 417,
+      "Textiles_Leather": 1427,
+      "Wood_Bamboo_Cork": 1013
+    },
+    "sequences_per_label": {
+      "Crafts": 37,
+      "Metal": 226,
+      "Paper_Cardboard": 367,
+      "Plastic_Rubber": 283,
+      "Small_Items": 26,
+      "Textiles_Leather": 89,
+      "Wood_Bamboo_Cork": 63
+    },
+    "sensors": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "val": {
+    "n_frames": 5816,
+    "n_sequences": 363,
+    "n_materials": 115,
+    "n_sensors": 3,
+    "n_labels": 7,
+    "frames_per_label": {
+      "Crafts": 208,
+      "Metal": 1193,
+      "Paper_Cardboard": 1975,
+      "Plastic_Rubber": 1508,
+      "Small_Items": 128,
+      "Textiles_Leather": 465,
+      "Wood_Bamboo_Cork": 339
+    },
+    "sequences_per_label": {
+      "Crafts": 13,
+      "Metal": 75,
+      "Paper_Cardboard": 123,
+      "Plastic_Rubber": 94,
+      "Small_Items": 8,
+      "Textiles_Leather": 29,
+      "Wood_Bamboo_Cork": 21
+    },
+    "sensors": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "test": {
+    "n_frames": 5811,
+    "n_sequences": 363,
+    "n_materials": 116,
+    "n_sensors": 3,
+    "n_labels": 7,
+    "frames_per_label": {
+      "Crafts": 210,
+      "Metal": 1186,
+      "Paper_Cardboard": 1973,
+      "Plastic_Rubber": 1513,
+      "Small_Items": 128,
+      "Textiles_Leather": 465,
+      "Wood_Bamboo_Cork": 336
+    },
+    "sequences_per_label": {
+      "Crafts": 13,
+      "Metal": 75,
+      "Paper_Cardboard": 123,
+      "Plastic_Rubber": 94,
+      "Small_Items": 8,
+      "Textiles_Leather": 29,
+      "Wood_Bamboo_Cork": 21
+    },
+    "sensors": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "cross_split_md5_duplicates": [
+    {
+      "md5": "041f06989493fbb8bb2d97b4f018653f",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.4.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.4.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "05236ffefde482d916d2110940d69915",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.2.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.2.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "052cf349bdac673ed5a3a52fe49c60fd",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.7.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.7.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "0e1e04d048262a8f8b7f340ee773aba9",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.2.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.2.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "164a15f0735bce2657891ef554c88ffd",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_107.5.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_107.5.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "1eb8098e65a7577a888a96d6170159a2",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_107.4.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_107.4.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "22acf7c8cccc4e648d84136415e26c5d",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_107.3.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_107.3.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "27969ed6f13f2bf2ff34e1865eaf46cd",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.0.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.0.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "29fa20acd129e21db23b976bebf28dc0",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.1.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.1.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "2d4241f452a374f99ed8c152f9ae8707",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_107.4.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_107.4.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "2ec3001a10da7b13c77ad356870f92a9",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.0.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.0.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "2f1c34fe8ed97eb568b326d852ff80fc",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.4.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.4.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "3d79dd83473a8daf02954a8469223dd9",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_107.2.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_107.2.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "41a54d0f0e5e8fb58324caee45d81c30",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.8.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.8.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "4b6623e955ea5b63f60b39bfd4405143",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.9.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.9.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "56b1a2797112735cd9bde58ddfc914b9",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.3.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.3.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "575892e4d741015ceb7c85f82293d1f7",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.5.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.5.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "5a14ec906abc2a11d8492af116186e8d",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.9.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.9.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "5e01c3179ba0e79f42a115a3f746d35c",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_107.2.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_107.2.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "5fd7214adbad80d9187571f263eea3fa",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.5.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.5.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "5fe57e4869efaba9ebac53d3f75f760d",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_107.1.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_107.1.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "71b8fe7ad724b87de64f2eb6168790c7",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_10/sensor_1/contact_frames/depth_105.2.png",
+        "materials/material_701440/tactile_data/position_10/sensor_2/contact_frames/depth_105.2.png"
+      ],
+      "sequences": [
+        "701440__p10__s1",
+        "701440__p10__s2"
+      ]
+    },
+    {
+      "md5": "9dae74d834fd46bd31a6716591dd2ddf",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_107.0.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_107.0.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "a00b6649280d4dce8851196201fe915b",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.1.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.1.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "a0fc52ef6ae3f3bc06753b9553ea36c7",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_107.5.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_107.5.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "b0c18f33945d05dbc8268b347bdee507",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.6.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.6.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "b149864153b6935f2f4eb3b48a69fafe",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_107.3.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_107.3.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "ba121e4f33c66cf9ea6dcfd25d5fb3c0",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.7.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.7.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "bf16036b443080ddf99f21bb3be635b3",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.6.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.6.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "d311ce14d27dd4f2e3d3c0d8f2f58506",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_106.8.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_106.8.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "d3c56f457385134da3add003baa4c5f5",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_106.3.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_106.3.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    },
+    {
+      "md5": "efe833c69bfcd137f04fd3d8d12371e7",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "paths": [
+        "materials/material_701440/tactile_data/position_3/sensor_1/contact_frames/depth_107.0.png",
+        "materials/material_701440/tactile_data/position_3/sensor_3/contact_frames/depth_107.0.png"
+      ],
+      "sequences": [
+        "701440__p3__s1",
+        "701440__p3__s3"
+      ]
+    },
+    {
+      "md5": "fa19930220b3fc95ce367fa601044f1f",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "paths": [
+        "materials/material_0710340/tactile_data/position_3/sensor_1/contact_frames/depth_107.1.png",
+        "materials/material_0710340/tactile_data/position_3/sensor_3/contact_frames/depth_107.1.png"
+      ],
+      "sequences": [
+        "0710340__p3__s1",
+        "0710340__p3__s3"
+      ]
+    }
+  ],
+  "blocked_for_duplicate_leakage": true,
+  "materials_shared_across_splits": {
+    "train_val": [
+      "0700000",
+      "0700030",
+      "0700050",
+      "0700060",
+      "0700070",
+      "0700080",
+      "0700090",
+      "0700100",
+      "0700120",
+      "0700140",
+      "0700160",
+      "0700180",
+      "0700210",
+      "0700220",
+      "0700270",
+      "0700290",
+      "0700300",
+      "0700320",
+      "0700330",
+      "0700340",
+      "0700470",
+      "0700490",
+      "0700500",
+      "0700510",
+      "0700520",
+      "0700600",
+      "0700610",
+      "0700640",
+      "0700650",
+      "0700680",
+      "0700690",
+      "0700700",
+      "0700720",
+      "0700730",
+      "0700750",
+      "0700780",
+      "0700790",
+      "0700800",
+      "0700810",
+      "0700830",
+      "0700940",
+      "0700950",
+      "0700960",
+      "0700970",
+      "0701010",
+      "0701060",
+      "0701110",
+      "0701150",
+      "0701180",
+      "0701200",
+      "0701210",
+      "0701220",
+      "0701240",
+      "0701250",
+      "0701260",
+      "0701280",
+      "0701290",
+      "0701300",
+      "0701320",
+      "0701330",
+      "0701340",
+      "0701350",
+      "0701360",
+      "0701370",
+      "0701380",
+      "0701400",
+      "0701420",
+      "0701430",
+      "0701460",
+      "0701490",
+      "0701500",
+      "0701610",
+      "0701650",
+      "0701710",
+      "0701720",
+      "0701840",
+      "0701850",
+      "0701890",
+      "0701990",
+      "0702130",
+      "0710010",
+      "0710020",
+      "0710050",
+      "0710070",
+      "0710080",
+      "0710100",
+      "0710140",
+      "0710180",
+      "0710190",
+      "0710200",
+      "0710210",
+      "0710220",
+      "0710240",
+      "0710280",
+      "0710300",
+      "0710310",
+      "0710330",
+      "0710340",
+      "0710360",
+      "0710380",
+      "0710390",
+      "0710510",
+      "0710520",
+      "0710530",
+      "0710550",
+      "0710570",
+      "0710580",
+      "0710590",
+      "700860",
+      "700870",
+      "700920",
+      "701440",
+      "701450",
+      "701880",
+      "710320"
+    ],
+    "train_test": [
+      "0700000",
+      "0700010",
+      "0700030",
+      "0700050",
+      "0700060",
+      "0700070",
+      "0700080",
+      "0700090",
+      "0700100",
+      "0700120",
+      "0700140",
+      "0700160",
+      "0700170",
+      "0700180",
+      "0700210",
+      "0700220",
+      "0700270",
+      "0700290",
+      "0700300",
+      "0700320",
+      "0700330",
+      "0700340",
+      "0700470",
+      "0700490",
+      "0700500",
+      "0700510",
+      "0700520",
+      "0700600",
+      "0700610",
+      "0700640",
+      "0700650",
+      "0700660",
+      "0700680",
+      "0700690",
+      "0700700",
+      "0700720",
+      "0700730",
+      "0700750",
+      "0700770",
+      "0700780",
+      "0700800",
+      "0700810",
+      "0700830",
+      "0700840",
+      "0700940",
+      "0700950",
+      "0700960",
+      "0700970",
+      "0701010",
+      "0701060",
+      "0701110",
+      "0701150",
+      "0701180",
+      "0701200",
+      "0701210",
+      "0701240",
+      "0701250",
+      "0701260",
+      "0701280",
+      "0701290",
+      "0701300",
+      "0701320",
+      "0701330",
+      "0701340",
+      "0701350",
+      "0701370",
+      "0701380",
+      "0701400",
+      "0701420",
+      "0701430",
+      "0701460",
+      "0701490",
+      "0701500",
+      "0701610",
+      "0701650",
+      "0701710",
+      "0701720",
+      "0701840",
+      "0701850",
+      "0701990",
+      "0702130",
+      "0710010",
+      "0710020",
+      "0710050",
+      "0710070",
+      "0710080",
+      "0710100",
+      "0710140",
+      "0710150",
+      "0710180",
+      "0710190",
+      "0710200",
+      "0710210",
+      "0710220",
+      "0710240",
+      "0710280",
+      "0710300",
+      "0710310",
+      "0710330",
+      "0710340",
+      "0710360",
+      "0710380",
+      "0710390",
+      "0710510",
+      "0710520",
+      "0710530",
+      "0710550",
+      "0710570",
+      "0710590",
+      "700860",
+      "700870",
+      "700920",
+      "701440",
+      "701450",
+      "701880",
+      "710320"
+    ],
+    "val_test": [
+      "0700000",
+      "0700030",
+      "0700050",
+      "0700060",
+      "0700070",
+      "0700080",
+      "0700090",
+      "0700100",
+      "0700120",
+      "0700140",
+      "0700160",
+      "0700180",
+      "0700210",
+      "0700220",
+      "0700270",
+      "0700290",
+      "0700300",
+      "0700320",
+      "0700330",
+      "0700340",
+      "0700470",
+      "0700490",
+      "0700500",
+      "0700510",
+      "0700520",
+      "0700600",
+      "0700610",
+      "0700640",
+      "0700650",
+      "0700680",
+      "0700690",
+      "0700700",
+      "0700720",
+      "0700730",
+      "0700750",
+      "0700780",
+      "0700800",
+      "0700810",
+      "0700830",
+      "0700940",
+      "0700950",
+      "0700960",
+      "0700970",
+      "0701010",
+      "0701060",
+      "0701110",
+      "0701150",
+      "0701180",
+      "0701200",
+      "0701210",
+      "0701240",
+      "0701250",
+      "0701260",
+      "0701280",
+      "0701290",
+      "0701300",
+      "0701320",
+      "0701330",
+      "0701340",
+      "0701350",
+      "0701370",
+      "0701380",
+      "0701400",
+      "0701420",
+      "0701430",
+      "0701460",
+      "0701490",
+      "0701500",
+      "0701610",
+      "0701650",
+      "0701710",
+      "0701720",
+      "0701840",
+      "0701850",
+      "0701990",
+      "0702130",
+      "0710010",
+      "0710020",
+      "0710050",
+      "0710070",
+      "0710080",
+      "0710100",
+      "0710140",
+      "0710180",
+      "0710190",
+      "0710200",
+      "0710210",
+      "0710220",
+      "0710240",
+      "0710280",
+      "0710300",
+      "0710310",
+      "0710330",
+      "0710340",
+      "0710360",
+      "0710380",
+      "0710390",
+      "0710510",
+      "0710520",
+      "0710530",
+      "0710550",
+      "0710570",
+      "0710590",
+      "700860",
+      "700870",
+      "700920",
+      "701440",
+      "701450",
+      "701880",
+      "710320"
+    ],
+    "all_three": [
+      "0700000",
+      "0700030",
+      "0700050",
+      "0700060",
+      "0700070",
+      "0700080",
+      "0700090",
+      "0700100",
+      "0700120",
+      "0700140",
+      "0700160",
+      "0700180",
+      "0700210",
+      "0700220",
+      "0700270",
+      "0700290",
+      "0700300",
+      "0700320",
+      "0700330",
+      "0700340",
+      "0700470",
+      "0700490",
+      "0700500",
+      "0700510",
+      "0700520",
+      "0700600",
+      "0700610",
+      "0700640",
+      "0700650",
+      "0700680",
+      "0700690",
+      "0700700",
+      "0700720",
+      "0700730",
+      "0700750",
+      "0700780",
+      "0700800",
+      "0700810",
+      "0700830",
+      "0700940",
+      "0700950",
+      "0700960",
+      "0700970",
+      "0701010",
+      "0701060",
+      "0701110",
+      "0701150",
+      "0701180",
+      "0701200",
+      "0701210",
+      "0701240",
+      "0701250",
+      "0701260",
+      "0701280",
+      "0701290",
+      "0701300",
+      "0701320",
+      "0701330",
+      "0701340",
+      "0701350",
+      "0701370",
+      "0701380",
+      "0701400",
+      "0701420",
+      "0701430",
+      "0701460",
+      "0701490",
+      "0701500",
+      "0701610",
+      "0701650",
+      "0701710",
+      "0701720",
+      "0701840",
+      "0701850",
+      "0701990",
+      "0702130",
+      "0710010",
+      "0710020",
+      "0710050",
+      "0710070",
+      "0710080",
+      "0710100",
+      "0710140",
+      "0710180",
+      "0710190",
+      "0710200",
+      "0710210",
+      "0710220",
+      "0710240",
+      "0710280",
+      "0710300",
+      "0710310",
+      "0710330",
+      "0710340",
+      "0710360",
+      "0710380",
+      "0710390",
+      "0710510",
+      "0710520",
+      "0710530",
+      "0710550",
+      "0710570",
+      "0710590",
+      "700860",
+      "700870",
+      "700920",
+      "701440",
+      "701450",
+      "701880",
+      "710320"
+    ]
+  },
+  "n_materials_in_more_than_one_split": 121,
+  "unseen_material_generalization": false,
+  "unseen_material_note": "Sequence-disjoint splits may place the same material in train, val, and test. This experiment does not test unseen-material generalization."
+}

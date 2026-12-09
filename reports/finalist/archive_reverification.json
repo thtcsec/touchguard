@@ -1,0 +1,13 @@
+{
+  "status": "OK",
+  "path": "D:\\tu_projects\\touchguard\\data\\raw\\rct_dataset.zip",
+  "size_bytes": 9905561734,
+  "size_gib": 9.2253,
+  "local_md5": "96ea9966d9e203fd8f1acbbf029985f6",
+  "published_md5": "96ea9966d9e203fd8f1acbbf029985f6",
+  "published_md5_matched": true,
+  "reason": "Local MD5 matches the Figshare-published MD5.",
+  "figshare_url": "https://figshare.com/ndownloader/files/65037834",
+  "figshare_share": "https://figshare.com/s/a5ed417ba6602ccad0f6",
+  "figshare_file_id": "65037834"
+}

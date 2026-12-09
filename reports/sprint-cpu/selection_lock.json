@@ -1,0 +1,354 @@
+{
+  "selected": "frame_mean",
+  "classes": [
+    "Crafts",
+    "Metal",
+    "Paper_Cardboard",
+    "Plastic_Rubber",
+    "Small_Items",
+    "Textiles_Leather",
+    "Wood_Bamboo_Cork"
+  ],
+  "temperature": 4.966562788199392,
+  "policy": {
+    "comparators": {
+      "utility": {
+        "edges": [
+          0.3694532148073716,
+          0.5281167893802935
+        ],
+        "bins": [
+          {
+            "bin": 0,
+            "episodes": 53,
+            "catalogs": 19,
+            "clusters": 19,
+            "rescues": 2,
+            "harms": 1,
+            "expected_gain": 0.015873015873015872,
+            "net_score": -0.03412698412698413,
+            "lower_bound": -0.037037037037037035,
+            "eligible": false
+          },
+          {
+            "bin": 1,
+            "episodes": 53,
+            "catalogs": 22,
+            "clusters": 22,
+            "rescues": 4,
+            "harms": 0,
+            "expected_gain": 0.06349206349206349,
+            "net_score": 0.013492063492063486,
+            "lower_bound": 0.019230769230769232,
+            "eligible": false
+          },
+          {
+            "bin": 2,
+            "episodes": 53,
+            "catalogs": 22,
+            "clusters": 22,
+            "rescues": 6,
+            "harms": 9,
+            "expected_gain": -0.047619047619047616,
+            "net_score": -0.09761904761904762,
+            "lower_bound": -0.17781746031746032,
+            "eligible": false
+          }
+        ],
+        "contact_cost": 0.05
+      },
+      "thresholds": {
+        "0.25": {
+          "confidence": 0.5617751813866182,
+          "margin": 0.856864228183496,
+          "entropy": 1.2880843829322015,
+          "quality": 0.6742811445576152,
+          "combined": 0.67937570648145
+        },
+        "0.5": {
+          "confidence": 0.46994004051605265,
+          "margin": 0.7453565556004051,
+          "entropy": 1.097920476392792,
+          "quality": 0.6405664872402865,
+          "combined": 0.6487984111572711
+        },
+        "0.75": {
+          "confidence": 0.301518050897437,
+          "margin": 0.48300936430359054,
+          "entropy": 0.8440114121394411,
+          "quality": 0.6223022607741536,
+          "combined": 0.6173652611274468
+        }
+      },
+      "utility_status": {
+        "0.25": "NO_CANDIDATE",
+        "0.5": "NO_CANDIDATE",
+        "0.75": "NO_CANDIDATE"
+      },
+      "val_signal_quantiles": {
+        "confidence": {
+          "0": 0.010419928202873185,
+          "0.25": 0.30284401868235106,
+          "0.5": 0.46994004051605265,
+          "0.75": 0.5616046043374241,
+          "1": 0.7088343168393453
+        },
+        "margin": {
+          "0": 0.018205086805807125,
+          "0.25": 0.49068138579376425,
+          "0.5": 0.7453565556004051,
+          "0.75": 0.8565167600254682,
+          "1": 0.9998467724728568
+        },
+        "entropy": {
+          "0": 0.06582064830818543,
+          "0.25": 0.8563001791685947,
+          "0.5": 1.097920476392792,
+          "0.75": 1.2865157676096604,
+          "1": 1.6842883892245792
+        },
+        "quality": {
+          "0": 0.5748364523755434,
+          "0.25": 0.6223473441952672,
+          "0.5": 0.6405664872402865,
+          "0.75": 0.6742105327374281,
+          "1": 0.9227809354729681
+        },
+        "combined": {
+          "0": 0.4974334940470499,
+          "0.25": 0.617581898851068,
+          "0.5": 0.6487984111572711,
+          "0.75": 0.6787382623579012,
+          "1": 0.9324980894300792
+        }
+      }
+    },
+    "policy_config": {
+      "seed": 42,
+      "bootstrap_replicates": 1000,
+      "contact_cost": 0.05,
+      "cost_sensitivity": [
+        0,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "budgets": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    },
+    "candidates": {
+      "confidence": {
+        "fit": {
+          "edges": [
+            0.3694532148073716,
+            0.5281167893802935
+          ],
+          "bins": [
+            {
+              "bin": 0,
+              "episodes": 53,
+              "catalogs": 19,
+              "clusters": 19,
+              "rescues": 2,
+              "harms": 1,
+              "expected_gain": 0.015873015873015872,
+              "net_score": -0.03412698412698413,
+              "lower_bound": -0.037037037037037035,
+              "eligible": false
+            },
+            {
+              "bin": 1,
+              "episodes": 53,
+              "catalogs": 22,
+              "clusters": 22,
+              "rescues": 4,
+              "harms": 0,
+              "expected_gain": 0.06349206349206349,
+              "net_score": 0.013492063492063486,
+              "lower_bound": 0.019230769230769232,
+              "eligible": false
+            },
+            {
+              "bin": 2,
+              "episodes": 53,
+              "catalogs": 22,
+              "clusters": 22,
+              "rescues": 6,
+              "harms": 9,
+              "expected_gain": -0.047619047619047616,
+              "net_score": -0.09761904761904762,
+              "lower_bound": -0.17781746031746032,
+              "eligible": false
+            }
+          ],
+          "contact_cost": 0.05
+        },
+        "budgets": {
+          "0.25": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          },
+          "0.5": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          },
+          "0.75": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          }
+        }
+      },
+      "margin": {
+        "fit": {
+          "edges": [
+            0.5734285301445557,
+            0.8063461221590895
+          ],
+          "bins": [
+            {
+              "bin": 0,
+              "episodes": 53,
+              "catalogs": 19,
+              "clusters": 19,
+              "rescues": 3,
+              "harms": 1,
+              "expected_gain": 0.031746031746031744,
+              "net_score": -0.01825396825396826,
+              "lower_bound": -0.022222222222222223,
+              "eligible": false
+            },
+            {
+              "bin": 1,
+              "episodes": 53,
+              "catalogs": 22,
+              "clusters": 22,
+              "rescues": 3,
+              "harms": 2,
+              "expected_gain": 0.015873015873015872,
+              "net_score": -0.03412698412698413,
+              "lower_bound": -0.05,
+              "eligible": false
+            },
+            {
+              "bin": 2,
+              "episodes": 53,
+              "catalogs": 23,
+              "clusters": 23,
+              "rescues": 6,
+              "harms": 7,
+              "expected_gain": -0.015873015873015872,
+              "net_score": -0.06587301587301587,
+              "lower_bound": -0.14285714285714285,
+              "eligible": false
+            }
+          ],
+          "contact_cost": 0.05
+        },
+        "budgets": {
+          "0.25": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          },
+          "0.5": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          },
+          "0.75": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          }
+        }
+      },
+      "calibrated_error": {
+        "fit": {
+          "edges": [
+            0.7282763187652131,
+            0.7643515284217093
+          ],
+          "bins": [
+            {
+              "bin": 0,
+              "episodes": 53,
+              "catalogs": 17,
+              "clusters": 17,
+              "rescues": 2,
+              "harms": 1,
+              "expected_gain": 0.015873015873015872,
+              "net_score": -0.03412698412698413,
+              "lower_bound": 0.0,
+              "eligible": false
+            },
+            {
+              "bin": 1,
+              "episodes": 53,
+              "catalogs": 22,
+              "clusters": 22,
+              "rescues": 4,
+              "harms": 2,
+              "expected_gain": 0.031746031746031744,
+              "net_score": -0.01825396825396826,
+              "lower_bound": -0.05093666369313113,
+              "eligible": false
+            },
+            {
+              "bin": 2,
+              "episodes": 53,
+              "catalogs": 20,
+              "clusters": 20,
+              "rescues": 6,
+              "harms": 7,
+              "expected_gain": -0.015873015873015872,
+              "net_score": -0.06587301587301587,
+              "lower_bound": -0.12903225806451613,
+              "eligible": false
+            }
+          ],
+          "contact_cost": 0.05
+        },
+        "budgets": {
+          "0.25": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          },
+          "0.5": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          },
+          "0.75": {
+            "requested": 0,
+            "mean_utility": 0.0,
+            "lower_95_one_sided": 0.0
+          }
+        }
+      }
+    },
+    "selected_by_budget": {
+      "0.25": null,
+      "0.5": null,
+      "0.75": null
+    },
+    "abstain_cost": 0.6
+  },
+  "model_sha256": "d9c80ab6a9b2bcb4436882802aecf1b3619a64a69017be2de7522edc06516739",
+  "validation_macro_f1": {
+    "frame_mean": 0.24696958682218326,
+    "moments_balanced": 0.24590427494238745,
+    "moments_unweighted": 0.2261020436689348,
+    "moments_catalog_regularized": 0.22444017652296383,
+    "rest_texture": 0.2335381147765482,
+    "rest_texture_catalog": 0.2290144153177153,
+    "rest_texture_unweighted": 0.20336007133537579,
+    "rest_texture_rbf": 0.14683264410759703
+  }
+}

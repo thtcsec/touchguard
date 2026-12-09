@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TouchGuard | Recorded contact replay</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#19283b;background:#f0f4f7;margin:0}
+main{max-width:1040px;margin:auto;padding:clamp(16px,4vw,48px)}h1{font-size:clamp(34px,6vw,68px);letter-spacing:-.05em;line-height:1;margin:.25em 0}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0}p{margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:20px 0}
+article{padding:20px;border:1px solid #d4dfe7;background:white;border-radius:12px}strong{font-size:24px}
+small{display:block;color:#46586c}select,button{max-width:100%;padding:8px 12px;font:inherit;color:inherit}
+button{border:1px solid #0b6f66;border-radius:6px;background:#0b6f66;color:#fff;cursor:pointer}
+label{display:block;margin:12px 0 4px}.secondary{color:#43586a}.tag{font-weight:700;color:#0b6f66}
+</style><main>
+<div class="tag">TEAM 71 · OFFLINE REPLAY</div>
+<h1>TouchGuard</h1><p>触觉材料识别与复采决策</p>
+<p>Saved model outputs from recorded paired RCT contacts on held-out catalog IDs. Each replay example was selected by transition type for illustration.</p>
+<section class="grid" aria-label="Aggregate replay results">
+<article><h3>One contact</h3><strong>34.7%</strong><small>Accuracy on 147 eligible pairs</small></article>
+<article><h3>Always two contacts</h3><strong>35.4%</strong><small>7 rescues · 6 harms</small></article>
+<article><h3>Utility policy · 50% cap</h3><strong>NO_CANDIDATE</strong><small>Cost 0.05 accuracy-equivalent units per contact</small></article>
+</section>
+<label for="episode">Recorded example</label><select id="episode"><option value="0">Harm · 0700000__p2__s1</option><option value="1">Neutral · 0700000__p4__s1</option><option value="2">Unresolved · 0700000__p1__s2</option><option value="3">Rescue · 0700720__p2__s3</option></select>
+<section class="grid" aria-label="First contact and routing">
+<article><h2>First contact</h2><div id="initial"></div></article>
+<article><h2>Image quality</h2><div id="quality"></div></article>
+<article><h2>Reacquisition decision</h2><div id="route"></div></article>
+</section>
+<button id="show" type="button">Show recorded second contact</button>
+<article id="second" hidden aria-live="polite"></article>
+<p class="secondary">Episode-level utility estimates come from validation score bins. The second-contact illustration is available for counterfactual inspection even when no request was scheduled.</p>
+</main>
+<script type="application/json" id="evidence">[{"episode_id": "test__0700000__s1__0700000__p2__s1__0700000__p3__s1", "split": "test", "material_id": 700000, "sensor_id": 1, "label": "Plastic_Rubber", "contact1_sequence_id": "0700000__p2__s1", "contact2_sequence_id": "0700000__p3__s1", "contact1_component_id": "0700000__p2__s1", "contact2_component_id": "0700000__p3__s1", "contact1_position_id": 2, "contact2_position_id": 3, "n_frames_1": 16, "n_frames_2": 16, "cluster": 700000, "first_pred": "Plastic_Rubber", "second_pred": "Paper_Cardboard", "fused_pred": "Paper_Cardboard", "first_confidence": 0.38081608345872525, "second_confidence": 0.5229223826418037, "fused_confidence": 0.4147385064263651, "first_quality_failed_frames": 0, "first_correct": true, "second_correct": false, "fused_correct": false, "gain": -1, "transition": "harm", "prediction_changed": true, "confidence": 0.6191839165412747, "margin": 0.9257385467522014, "entropy": 1.2819092673543548, "quality": 0.6657734406914217, "combined": 0.7027950003302254, "requested": false, "expected_gain": -0.047619047619047616, "support_passed": false}, {"episode_id": "test__0700000__s1__0700000__p4__s1__0700000__p1__s1", "split": "test", "material_id": 700000, "sensor_id": 1, "label": "Plastic_Rubber", "contact1_sequence_id": "0700000__p4__s1", "contact2_sequence_id": "0700000__p1__s1", "contact1_component_id": "0700000__p4__s1", "contact2_component_id": "0700000__p1__s1", "contact1_position_id": 4, "contact2_position_id": 1, "n_frames_1": 16, "n_frames_2": 17, "cluster": 700000, "first_pred": "Plastic_Rubber", "second_pred": "Plastic_Rubber", "fused_pred": "Plastic_Rubber", "first_confidence": 0.48334127653023284, "second_confidence": 0.4623983367555795, "fused_confidence": 0.4728698066429062, "first_quality_failed_frames": 0, "first_correct": true, "second_correct": true, "fused_correct": true, "gain": 0, "transition": "neutral", "prediction_changed": false, "confidence": 0.5166587234697672, "margin": 0.8878739030926095, "entropy": 1.050490124758343, "quality": 0.6819247488130568, "combined": 0.7000263810107831, "requested": false, "expected_gain": 0.06349206349206349, "support_passed": false}, {"episode_id": "test__0700000__s2__0700000__p1__s2__0700000__p3__s2", "split": "test", "material_id": 700000, "sensor_id": 2, "label": "Plastic_Rubber", "contact1_sequence_id": "0700000__p1__s2", "contact2_sequence_id": "0700000__p3__s2", "contact1_component_id": "0700000__p1__s2", "contact2_component_id": "0700000__p3__s2", "contact1_position_id": 1, "contact2_position_id": 3, "n_frames_1": 16, "n_frames_2": 16, "cluster": 700000, "first_pred": "Paper_Cardboard", "second_pred": "Paper_Cardboard", "fused_pred": "Paper_Cardboard", "first_confidence": 0.5279941475963386, "second_confidence": 0.6256283008639505, "fused_confidence": 0.5768112242301445, "first_quality_failed_frames": 0, "first_correct": false, "second_correct": false, "fused_correct": false, "gain": 0, "transition": "unresolved", "prediction_changed": false, "confidence": 0.47200585240366144, "margin": 0.8060180035983744, "entropy": 1.095710374332934, "quality": 0.6059224110704268, "combined": 0.6140444340171817, "requested": false, "expected_gain": 0.06349206349206349, "support_passed": false}, {"episode_id": "test__0700720__s3__0700720__p2__s3__0700720__p3__s3", "split": "test", "material_id": 700720, "sensor_id": 3, "label": "Paper_Cardboard", "contact1_sequence_id": "0700720__p2__s3", "contact2_sequence_id": "0700720__p3__s3", "contact1_component_id": "0700720__p2__s3", "contact2_component_id": "0700720__p3__s3", "contact1_position_id": 2, "contact2_position_id": 3, "n_frames_1": 16, "n_frames_2": 16, "cluster": 700720, "first_pred": "Wood_Bamboo_Cork", "second_pred": "Paper_Cardboard", "fused_pred": "Paper_Cardboard", "first_confidence": 0.440154314137575, "second_confidence": 0.5323099472729238, "fused_confidence": 0.47521164233518604, "first_quality_failed_frames": 0, "first_correct": false, "second_correct": true, "fused_correct": true, "gain": 1, "transition": "rescue", "prediction_changed": true, "confidence": 0.559845685862425, "margin": 0.9779590232598733, "entropy": 1.112160345612442, "quality": 0.6784288546702543, "combined": 0.705092039918749, "requested": false, "expected_gain": -0.047619047619047616, "support_passed": false}]</script>
+<script>
+const episodes=JSON.parse(document.getElementById("evidence").textContent);
+const byId=id=>document.getElementById(id);
+const fmt=(value,digits=2)=>Number(value).toFixed(digits);
+function showFirst() {
+ const e=episodes[byId("episode").value];
+ byId("initial").textContent=e.first_pred+" · raw confidence "+fmt(e.first_confidence*100,1)+"% · entropy "+fmt(e.entropy)+" nats";
+ byId("quality").textContent=e.first_quality_failed_frames+" of "+e.n_frames_1+" frames flagged by the extreme image screen";
+ const decision=e.requested ? "REACQUIRE" : e.first_confidence >= 0.37112291570034905 ? "ACCEPT" : "ABSTAIN";
+ const routing=e.requested ? "Validation screen and replay budget permit a request."
+    : !e.support_passed ? "Validation support is below the routing criterion."
+    : "No request allocated under the frozen policy and cap.";
+ byId("route").textContent=decision+" · "+routing+" Estimated gain "+fmt(e.expected_gain*100,1)+" pp.";
+ byId("second").hidden=true;
+}
+byId("episode").addEventListener("change",showFirst);
+byId("show").addEventListener("click",()=>{
+ const e=episodes[byId("episode").value];
+ byId("second").textContent="Recorded contact two: "+e.second_pred+" · fused: "+e.fused_pred+" · reference: "+e.label+" · "+e.transition;
+ byId("second").hidden=false;
+});
+showFirst();
+</script></html>

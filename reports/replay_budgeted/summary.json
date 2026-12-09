@@ -1,0 +1,441 @@
+{
+  "validation": [
+    {
+      "target": 0.25,
+      "request_threshold": 0.45870097074657684,
+      "metrics": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 86,
+        "n_rejected": 11,
+        "coverage": 0.8865979381443299,
+        "selective_risk": 0.5,
+        "selective_risk_note": "",
+        "n_correct_accepted": 43,
+        "n_wrong_accepted": 43,
+        "correct_accepted_over_episodes": 0.44329896907216493,
+        "wrong_accepted_over_episodes": 0.44329896907216493,
+        "mean_contacts": 1.2577319587628866,
+        "fraction_request_second": 0.25773195876288657,
+        "n_request_second": 25,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 86,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 3,
+          "harm_first_correct_final_wrong": 2,
+          "final_abstain": 11,
+          "confident_wrong_no_request": 39
+        }
+      },
+      "ungated": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.5154639175257731,
+        "selective_risk_note": "",
+        "n_correct_accepted": 47,
+        "n_wrong_accepted": 50,
+        "correct_accepted_over_episodes": 0.4845360824742268,
+        "wrong_accepted_over_episodes": 0.5154639175257731,
+        "mean_contacts": 1.2577319587628866,
+        "fraction_request_second": 0.25773195876288657,
+        "n_request_second": 25,
+        "ungated_accuracy": 0.4845360824742268,
+        "ungated_macro_f1": 0.43117644609863526,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 6,
+          "harm_first_correct_final_wrong": 5,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 39
+        }
+      }
+    },
+    {
+      "target": 0.5,
+      "request_threshold": 0.5430169189348818,
+      "metrics": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 81,
+        "n_rejected": 16,
+        "coverage": 0.8350515463917526,
+        "selective_risk": 0.4814814814814815,
+        "selective_risk_note": "",
+        "n_correct_accepted": 42,
+        "n_wrong_accepted": 39,
+        "correct_accepted_over_episodes": 0.4329896907216495,
+        "wrong_accepted_over_episodes": 0.4020618556701031,
+        "mean_contacts": 1.5051546391752577,
+        "fraction_request_second": 0.5051546391752577,
+        "n_request_second": 49,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 81,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 6,
+          "harm_first_correct_final_wrong": 5,
+          "final_abstain": 16,
+          "confident_wrong_no_request": 24
+        }
+      },
+      "ungated": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.5051546391752577,
+        "selective_risk_note": "",
+        "n_correct_accepted": 48,
+        "n_wrong_accepted": 49,
+        "correct_accepted_over_episodes": 0.4948453608247423,
+        "wrong_accepted_over_episodes": 0.5051546391752577,
+        "mean_contacts": 1.5051546391752577,
+        "fraction_request_second": 0.5051546391752577,
+        "n_request_second": 49,
+        "ungated_accuracy": 0.4948453608247423,
+        "ungated_macro_f1": 0.44254555209343593,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 11,
+          "harm_first_correct_final_wrong": 9,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 24
+        }
+      }
+    },
+    {
+      "target": 0.75,
+      "request_threshold": 0.6862352751195432,
+      "metrics": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 79,
+        "n_rejected": 18,
+        "coverage": 0.8144329896907216,
+        "selective_risk": 0.44303797468354433,
+        "selective_risk_note": "",
+        "n_correct_accepted": 44,
+        "n_wrong_accepted": 35,
+        "correct_accepted_over_episodes": 0.4536082474226804,
+        "wrong_accepted_over_episodes": 0.36082474226804123,
+        "mean_contacts": 1.7525773195876289,
+        "fraction_request_second": 0.7525773195876289,
+        "n_request_second": 73,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 79,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 9,
+          "harm_first_correct_final_wrong": 5,
+          "final_abstain": 18,
+          "confident_wrong_no_request": 11
+        }
+      },
+      "ungated": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.4639175257731959,
+        "selective_risk_note": "",
+        "n_correct_accepted": 52,
+        "n_wrong_accepted": 45,
+        "correct_accepted_over_episodes": 0.5360824742268041,
+        "wrong_accepted_over_episodes": 0.4639175257731959,
+        "mean_contacts": 1.7525773195876289,
+        "fraction_request_second": 0.7525773195876289,
+        "n_request_second": 73,
+        "ungated_accuracy": 0.5360824742268041,
+        "ungated_macro_f1": 0.4661452237784372,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 15,
+          "harm_first_correct_final_wrong": 9,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 11
+        }
+      }
+    }
+  ],
+  "selection": "NO_CANDIDATE",
+  "config_sha256": "ee90e9b4315ebfe79c3ee413da2e02ad20b89dff9618f2e758e11dbaf0cc8582",
+  "limitations": [
+    "Exploratory test reuse motivated by historical findings",
+    "Material overlap across splits",
+    "Catalog IDs are not specimen UUIDs",
+    "Sparse classes",
+    "Uncalibrated routing score",
+    "Recorded replay only"
+  ],
+  "provenance": {
+    "model_sha256": "806b91238ed9f81c136df54f488606916494f8a74b50afda0bc1aa96d6af32b0",
+    "gate_sha256": "77f7a397c657357fa6a43a9831fece1280b9bdab37f57ac84bb8c328d79e42ab",
+    "classes": [
+      "Crafts",
+      "Metal",
+      "Paper_Cardboard",
+      "Plastic_Rubber",
+      "Small_Items",
+      "Textiles_Leather",
+      "Wood_Bamboo_Cork"
+    ],
+    "image_size": 24,
+    "confidence_threshold": 0.360006186645478,
+    "fitted_on_split": "val",
+    "matches_demo_freeze": true,
+    "notes": [],
+    "no_fitting": true
+  },
+  "validation_references": {
+    "one_contact": {
+      "selective": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 88,
+        "n_rejected": 9,
+        "coverage": 0.9072164948453608,
+        "selective_risk": 0.5227272727272727,
+        "selective_risk_note": "",
+        "n_correct_accepted": 42,
+        "n_wrong_accepted": 46,
+        "correct_accepted_over_episodes": 0.4329896907216495,
+        "wrong_accepted_over_episodes": 0.4742268041237113,
+        "mean_contacts": 1.0,
+        "fraction_request_second": 0.0,
+        "n_request_second": 0,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 88,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 0,
+          "harm_first_correct_final_wrong": 0,
+          "final_abstain": 9,
+          "confident_wrong_no_request": 46
+        }
+      },
+      "without_final_abstention": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.5257731958762887,
+        "selective_risk_note": "",
+        "n_correct_accepted": 46,
+        "n_wrong_accepted": 51,
+        "correct_accepted_over_episodes": 0.4742268041237113,
+        "wrong_accepted_over_episodes": 0.5257731958762887,
+        "mean_contacts": 1.0,
+        "fraction_request_second": 0.0,
+        "n_request_second": 0,
+        "ungated_accuracy": 0.4742268041237113,
+        "ungated_macro_f1": 0.4176856977608857,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 0,
+          "harm_first_correct_final_wrong": 0,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 51
+        }
+      }
+    },
+    "original": {
+      "selective": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 89,
+        "n_rejected": 8,
+        "coverage": 0.9175257731958762,
+        "selective_risk": 0.5168539325842696,
+        "selective_risk_note": "",
+        "n_correct_accepted": 43,
+        "n_wrong_accepted": 46,
+        "correct_accepted_over_episodes": 0.44329896907216493,
+        "wrong_accepted_over_episodes": 0.4742268041237113,
+        "mean_contacts": 1.092783505154639,
+        "fraction_request_second": 0.09278350515463918,
+        "n_request_second": 9,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 89,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 0,
+          "harm_first_correct_final_wrong": 0,
+          "final_abstain": 8,
+          "confident_wrong_no_request": 46
+        }
+      },
+      "without_final_abstention": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.5257731958762887,
+        "selective_risk_note": "",
+        "n_correct_accepted": 46,
+        "n_wrong_accepted": 51,
+        "correct_accepted_over_episodes": 0.4742268041237113,
+        "wrong_accepted_over_episodes": 0.5257731958762887,
+        "mean_contacts": 1.092783505154639,
+        "fraction_request_second": 0.09278350515463918,
+        "n_request_second": 9,
+        "ungated_accuracy": 0.4742268041237113,
+        "ungated_macro_f1": 0.42473688325905073,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 2,
+          "harm_first_correct_final_wrong": 2,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 46
+        }
+      }
+    },
+    "always_two": {
+      "selective": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 79,
+        "n_rejected": 18,
+        "coverage": 0.8144329896907216,
+        "selective_risk": 0.45569620253164556,
+        "selective_risk_note": "",
+        "n_correct_accepted": 43,
+        "n_wrong_accepted": 36,
+        "correct_accepted_over_episodes": 0.44329896907216493,
+        "wrong_accepted_over_episodes": 0.3711340206185567,
+        "mean_contacts": 2.0,
+        "fraction_request_second": 1.0,
+        "n_request_second": 97,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 79,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 9,
+          "harm_first_correct_final_wrong": 6,
+          "final_abstain": 18,
+          "confident_wrong_no_request": 0
+        }
+      },
+      "without_final_abstention": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.4742268041237113,
+        "selective_risk_note": "",
+        "n_correct_accepted": 51,
+        "n_wrong_accepted": 46,
+        "correct_accepted_over_episodes": 0.5257731958762887,
+        "wrong_accepted_over_episodes": 0.4742268041237113,
+        "mean_contacts": 2.0,
+        "fraction_request_second": 1.0,
+        "n_request_second": 97,
+        "ungated_accuracy": 0.5257731958762887,
+        "ungated_macro_f1": 0.45999196688204347,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 15,
+          "harm_first_correct_final_wrong": 10,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 0
+        }
+      }
+    }
+  },
+  "initial_score_reconstruction_and_validation_seconds": 101.85168339998927,
+  "cached_reporting_execution_seconds": 2.9888917000207584,
+  "test_status": "NOT RUN: NO_CANDIDATE",
+  "random_control_status": "NOT RUN: no selected policy"
+}

@@ -1,0 +1,27 @@
+{
+  "n_train_frames": 17444,
+  "n_train_sequences": 1092,
+  "feature_seconds": 176.28872189999674,
+  "fit_seconds": 17.02983069999027,
+  "train_seconds": 193.31855259998702,
+  "classes": [
+    "Crafts",
+    "Metal",
+    "Paper_Cardboard",
+    "Plastic_Rubber",
+    "Small_Items",
+    "Textiles_Leather",
+    "Wood_Bamboo_Cork"
+  ],
+  "image_size": 24,
+  "features": "24x24_grayscale_pixels_plus_16bin_histogram",
+  "model": "StandardScaler + LogisticRegression",
+  "seed": 42,
+  "forbidden_predictive_fields": [
+    "material_id",
+    "relative_image_path",
+    "sequence_id",
+    "category_filename",
+    "label_shortcuts"
+  ]
+}

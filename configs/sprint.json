@@ -1,0 +1,22 @@
+{
+  "id": "touchguard-sprint-v1",
+  "baseline_commit": "ac8937b",
+  "seed": 42,
+  "bootstrap": 1000,
+  "contact_cost": 0.05,
+  "abstain_cost": 0.60,
+  "budgets": [0.25, 0.5, 0.75],
+  "cost_sensitivity": [0, 0.05, 0.10, 0.20],
+  "models": [
+    ["frame_mean", "frame_mean", "balanced", 1.0],
+    ["moments_balanced", "mean_std", "balanced", 1.0],
+    ["moments_unweighted", "mean_std", "none", 1.0],
+    ["moments_catalog_regularized", "mean_std", "catalog", 0.05],
+    ["rest_texture", "rest_texture", "balanced", 0.05],
+    ["rest_texture_catalog", "rest_texture", "catalog", 0.05],
+    ["rest_texture_unweighted", "rest_texture", "none", 0.05],
+    ["rest_texture_rbf", "rest_texture", "balanced", 0.05]
+  ],
+  "frozens": [["sparsh_linear", "sparsh", "catalog", 0.05]],
+  "utility_contexts": ["confidence", "margin", "calibrated_error"]
+}

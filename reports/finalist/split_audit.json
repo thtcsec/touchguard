@@ -1,0 +1,736 @@
+{
+  "exact_sequence_edges": [
+    [
+      "0700070__p1__s2",
+      "0700070__p1__s3"
+    ],
+    [
+      "0701490__p4__s2",
+      "0701490__p4__s3"
+    ],
+    [
+      "0701490__p8__s1",
+      "0701490__p8__s3"
+    ],
+    [
+      "0710340__p3__s1",
+      "0710340__p3__s3"
+    ],
+    [
+      "701440__p10__s1",
+      "701440__p10__s2"
+    ],
+    [
+      "701440__p10__s1",
+      "701440__p10__s3"
+    ],
+    [
+      "701440__p2__s1",
+      "701440__p2__s3"
+    ],
+    [
+      "701440__p3__s1",
+      "701440__p3__s3"
+    ]
+  ],
+  "near_sequence_edges": [
+    [
+      "0710340__p3__s1",
+      "0710340__p3__s3"
+    ],
+    [
+      "701440__p2__s1",
+      "701440__p2__s3"
+    ],
+    [
+      "701440__p3__s1",
+      "701440__p3__s3"
+    ]
+  ],
+  "cross_catalog_pairs": [],
+  "catalog_only_copy_components_across_splits": 0,
+  "historical_copy_components_across_splits": 0,
+  "catalog_assignments_identical": true,
+  "inventory": {
+    "historical": [
+      {
+        "split": "test",
+        "label": "Crafts",
+        "sequences": 13,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 208
+      },
+      {
+        "split": "test",
+        "label": "Metal",
+        "sequences": 74,
+        "catalogs": 19,
+        "independent_groups": 19,
+        "frames": 1171
+      },
+      {
+        "split": "test",
+        "label": "Paper_Cardboard",
+        "sequences": 123,
+        "catalogs": 42,
+        "independent_groups": 42,
+        "frames": 1973
+      },
+      {
+        "split": "test",
+        "label": "Plastic_Rubber",
+        "sequences": 94,
+        "catalogs": 32,
+        "independent_groups": 32,
+        "frames": 1508
+      },
+      {
+        "split": "test",
+        "label": "Small_Items",
+        "sequences": 8,
+        "catalogs": 3,
+        "independent_groups": 3,
+        "frames": 128
+      },
+      {
+        "split": "test",
+        "label": "Textiles_Leather",
+        "sequences": 29,
+        "catalogs": 10,
+        "independent_groups": 10,
+        "frames": 466
+      },
+      {
+        "split": "test",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 21,
+        "catalogs": 7,
+        "independent_groups": 7,
+        "frames": 336
+      },
+      {
+        "split": "train",
+        "label": "Crafts",
+        "sequences": 37,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 593
+      },
+      {
+        "split": "train",
+        "label": "Metal",
+        "sequences": 227,
+        "catalogs": 20,
+        "independent_groups": 20,
+        "frames": 3587
+      },
+      {
+        "split": "train",
+        "label": "Paper_Cardboard",
+        "sequences": 367,
+        "catalogs": 45,
+        "independent_groups": 45,
+        "frames": 5882
+      },
+      {
+        "split": "train",
+        "label": "Plastic_Rubber",
+        "sequences": 283,
+        "catalogs": 32,
+        "independent_groups": 32,
+        "frames": 4525
+      },
+      {
+        "split": "train",
+        "label": "Small_Items",
+        "sequences": 26,
+        "catalogs": 3,
+        "independent_groups": 3,
+        "frames": 417
+      },
+      {
+        "split": "train",
+        "label": "Textiles_Leather",
+        "sequences": 89,
+        "catalogs": 10,
+        "independent_groups": 10,
+        "frames": 1427
+      },
+      {
+        "split": "train",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 63,
+        "catalogs": 7,
+        "independent_groups": 7,
+        "frames": 1013
+      },
+      {
+        "split": "val",
+        "label": "Crafts",
+        "sequences": 13,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 210
+      },
+      {
+        "split": "val",
+        "label": "Metal",
+        "sequences": 75,
+        "catalogs": 20,
+        "independent_groups": 20,
+        "frames": 1178
+      },
+      {
+        "split": "val",
+        "label": "Paper_Cardboard",
+        "sequences": 123,
+        "catalogs": 42,
+        "independent_groups": 42,
+        "frames": 1975
+      },
+      {
+        "split": "val",
+        "label": "Plastic_Rubber",
+        "sequences": 94,
+        "catalogs": 30,
+        "independent_groups": 30,
+        "frames": 1511
+      },
+      {
+        "split": "val",
+        "label": "Small_Items",
+        "sequences": 8,
+        "catalogs": 3,
+        "independent_groups": 3,
+        "frames": 128
+      },
+      {
+        "split": "val",
+        "label": "Textiles_Leather",
+        "sequences": 29,
+        "catalogs": 9,
+        "independent_groups": 9,
+        "frames": 464
+      },
+      {
+        "split": "val",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 21,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 339
+      }
+    ],
+    "duplicate_aware": [
+      {
+        "split": "test",
+        "label": "Crafts",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "test",
+        "label": "Metal",
+        "sequences": 60,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 961
+      },
+      {
+        "split": "test",
+        "label": "Paper_Cardboard",
+        "sequences": 125,
+        "catalogs": 9,
+        "independent_groups": 9,
+        "frames": 2002
+      },
+      {
+        "split": "test",
+        "label": "Plastic_Rubber",
+        "sequences": 81,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1300
+      },
+      {
+        "split": "test",
+        "label": "Small_Items",
+        "sequences": 12,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 193
+      },
+      {
+        "split": "test",
+        "label": "Textiles_Leather",
+        "sequences": 27,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 433
+      },
+      {
+        "split": "test",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 12,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 193
+      },
+      {
+        "split": "train",
+        "label": "Crafts",
+        "sequences": 36,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 579
+      },
+      {
+        "split": "train",
+        "label": "Metal",
+        "sequences": 262,
+        "catalogs": 12,
+        "independent_groups": 12,
+        "frames": 4108
+      },
+      {
+        "split": "train",
+        "label": "Paper_Cardboard",
+        "sequences": 362,
+        "catalogs": 27,
+        "independent_groups": 27,
+        "frames": 5805
+      },
+      {
+        "split": "train",
+        "label": "Plastic_Rubber",
+        "sequences": 285,
+        "catalogs": 20,
+        "independent_groups": 20,
+        "frames": 4571
+      },
+      {
+        "split": "train",
+        "label": "Small_Items",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "train",
+        "label": "Textiles_Leather",
+        "sequences": 96,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1539
+      },
+      {
+        "split": "train",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 78,
+        "catalogs": 5,
+        "independent_groups": 5,
+        "frames": 1254
+      },
+      {
+        "split": "val",
+        "label": "Crafts",
+        "sequences": 12,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 192
+      },
+      {
+        "split": "val",
+        "label": "Metal",
+        "sequences": 54,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 867
+      },
+      {
+        "split": "val",
+        "label": "Paper_Cardboard",
+        "sequences": 126,
+        "catalogs": 9,
+        "independent_groups": 9,
+        "frames": 2023
+      },
+      {
+        "split": "val",
+        "label": "Plastic_Rubber",
+        "sequences": 105,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1673
+      },
+      {
+        "split": "val",
+        "label": "Small_Items",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "val",
+        "label": "Textiles_Leather",
+        "sequences": 24,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 385
+      },
+      {
+        "split": "val",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 241
+      }
+    ],
+    "sensitivity": [
+      {
+        "split": "test",
+        "label": "Crafts",
+        "sequences": 21,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 338
+      },
+      {
+        "split": "test",
+        "label": "Metal",
+        "sequences": 66,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 1060
+      },
+      {
+        "split": "test",
+        "label": "Paper_Cardboard",
+        "sequences": 117,
+        "catalogs": 9,
+        "independent_groups": 9,
+        "frames": 1875
+      },
+      {
+        "split": "test",
+        "label": "Plastic_Rubber",
+        "sequences": 90,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1432
+      },
+      {
+        "split": "test",
+        "label": "Small_Items",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "test",
+        "label": "Textiles_Leather",
+        "sequences": 30,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 481
+      },
+      {
+        "split": "test",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "train",
+        "label": "Crafts",
+        "sequences": 27,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 432
+      },
+      {
+        "split": "train",
+        "label": "Metal",
+        "sequences": 178,
+        "catalogs": 12,
+        "independent_groups": 12,
+        "frames": 2839
+      },
+      {
+        "split": "train",
+        "label": "Paper_Cardboard",
+        "sequences": 373,
+        "catalogs": 27,
+        "independent_groups": 27,
+        "frames": 5983
+      },
+      {
+        "split": "train",
+        "label": "Plastic_Rubber",
+        "sequences": 291,
+        "catalogs": 20,
+        "independent_groups": 20,
+        "frames": 4669
+      },
+      {
+        "split": "train",
+        "label": "Small_Items",
+        "sequences": 12,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 193
+      },
+      {
+        "split": "train",
+        "label": "Textiles_Leather",
+        "sequences": 93,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1491
+      },
+      {
+        "split": "train",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 75,
+        "catalogs": 5,
+        "independent_groups": 5,
+        "frames": 1207
+      },
+      {
+        "split": "val",
+        "label": "Crafts",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 241
+      },
+      {
+        "split": "val",
+        "label": "Metal",
+        "sequences": 132,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 2037
+      },
+      {
+        "split": "val",
+        "label": "Paper_Cardboard",
+        "sequences": 123,
+        "catalogs": 9,
+        "independent_groups": 9,
+        "frames": 1972
+      },
+      {
+        "split": "val",
+        "label": "Plastic_Rubber",
+        "sequences": 90,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1443
+      },
+      {
+        "split": "val",
+        "label": "Small_Items",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "val",
+        "label": "Textiles_Leather",
+        "sequences": 24,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 385
+      },
+      {
+        "split": "val",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 241
+      }
+    ],
+    "catalog_only": [
+      {
+        "split": "test",
+        "label": "Crafts",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "test",
+        "label": "Metal",
+        "sequences": 60,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 961
+      },
+      {
+        "split": "test",
+        "label": "Paper_Cardboard",
+        "sequences": 125,
+        "catalogs": 9,
+        "independent_groups": 9,
+        "frames": 2002
+      },
+      {
+        "split": "test",
+        "label": "Plastic_Rubber",
+        "sequences": 81,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1300
+      },
+      {
+        "split": "test",
+        "label": "Small_Items",
+        "sequences": 12,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 193
+      },
+      {
+        "split": "test",
+        "label": "Textiles_Leather",
+        "sequences": 27,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 433
+      },
+      {
+        "split": "test",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 12,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 193
+      },
+      {
+        "split": "train",
+        "label": "Crafts",
+        "sequences": 36,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 579
+      },
+      {
+        "split": "train",
+        "label": "Metal",
+        "sequences": 262,
+        "catalogs": 12,
+        "independent_groups": 12,
+        "frames": 4108
+      },
+      {
+        "split": "train",
+        "label": "Paper_Cardboard",
+        "sequences": 362,
+        "catalogs": 27,
+        "independent_groups": 27,
+        "frames": 5805
+      },
+      {
+        "split": "train",
+        "label": "Plastic_Rubber",
+        "sequences": 285,
+        "catalogs": 20,
+        "independent_groups": 20,
+        "frames": 4571
+      },
+      {
+        "split": "train",
+        "label": "Small_Items",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "train",
+        "label": "Textiles_Leather",
+        "sequences": 96,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1539
+      },
+      {
+        "split": "train",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 78,
+        "catalogs": 5,
+        "independent_groups": 5,
+        "frames": 1254
+      },
+      {
+        "split": "val",
+        "label": "Crafts",
+        "sequences": 12,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 192
+      },
+      {
+        "split": "val",
+        "label": "Metal",
+        "sequences": 54,
+        "catalogs": 4,
+        "independent_groups": 4,
+        "frames": 867
+      },
+      {
+        "split": "val",
+        "label": "Paper_Cardboard",
+        "sequences": 126,
+        "catalogs": 9,
+        "independent_groups": 9,
+        "frames": 2023
+      },
+      {
+        "split": "val",
+        "label": "Plastic_Rubber",
+        "sequences": 105,
+        "catalogs": 6,
+        "independent_groups": 6,
+        "frames": 1673
+      },
+      {
+        "split": "val",
+        "label": "Small_Items",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 240
+      },
+      {
+        "split": "val",
+        "label": "Textiles_Leather",
+        "sequences": 24,
+        "catalogs": 2,
+        "independent_groups": 2,
+        "frames": 385
+      },
+      {
+        "split": "val",
+        "label": "Wood_Bamboo_Cork",
+        "sequences": 15,
+        "catalogs": 1,
+        "independent_groups": 1,
+        "frames": 241
+      }
+    ]
+  }
+}

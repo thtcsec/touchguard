@@ -1,6 +1,8 @@
 {
-  "python": "3.11.9",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
   "platform": "Windows-10-10.0.26200-SP0",
+  "executable": "D:\\tu_projects\\touchguard\\.venv\\Scripts\\python.exe",
+  "cwd": "D:\\tu_projects\\touchguard",
   "packages": {
     "numpy": "2.4.6",
     "pillow": "13.0.0",
@@ -9,9 +11,8 @@
     "matplotlib": "3.11.2",
     "pyyaml": "6.0.3"
   },
-  "utc_time": "2026-11-01T09:26:51+00:00",
-  "figshare_item": "https://figshare.com/s/a5ed417ba6602ccad0f6",
-  "figshare_file_id": "65037834",
-  "published_md5": "96ea9966d9e203fd8f1acbbf029985f6",
-  "published_size_gb": 9.23
+  "utc_time": "2026-11-01T11:13:41.027085+00:00",
+  "disk_free_bytes_work": 97312313344,
+  "disk_free_bytes_extract": 97312313344,
+  "figshare_url": "https://figshare.com/ndownloader/files/65037834"
 }

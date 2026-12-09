@@ -1,0 +1,209 @@
+{
+  "candidates": [
+    {
+      "target": 0.25,
+      "request_threshold": 0.45870097074657684,
+      "metrics": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 86,
+        "n_rejected": 11,
+        "coverage": 0.8865979381443299,
+        "selective_risk": 0.5,
+        "selective_risk_note": "",
+        "n_correct_accepted": 43,
+        "n_wrong_accepted": 43,
+        "correct_accepted_over_episodes": 0.44329896907216493,
+        "wrong_accepted_over_episodes": 0.44329896907216493,
+        "mean_contacts": 1.2577319587628866,
+        "fraction_request_second": 0.25773195876288657,
+        "n_request_second": 25,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 86,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 3,
+          "harm_first_correct_final_wrong": 2,
+          "final_abstain": 11,
+          "confident_wrong_no_request": 39
+        }
+      },
+      "ungated": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.5154639175257731,
+        "selective_risk_note": "",
+        "n_correct_accepted": 47,
+        "n_wrong_accepted": 50,
+        "correct_accepted_over_episodes": 0.4845360824742268,
+        "wrong_accepted_over_episodes": 0.5154639175257731,
+        "mean_contacts": 1.2577319587628866,
+        "fraction_request_second": 0.25773195876288657,
+        "n_request_second": 25,
+        "ungated_accuracy": 0.4845360824742268,
+        "ungated_macro_f1": 0.43117644609863526,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 6,
+          "harm_first_correct_final_wrong": 5,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 39
+        }
+      }
+    },
+    {
+      "target": 0.5,
+      "request_threshold": 0.5430169189348818,
+      "metrics": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 81,
+        "n_rejected": 16,
+        "coverage": 0.8350515463917526,
+        "selective_risk": 0.4814814814814815,
+        "selective_risk_note": "",
+        "n_correct_accepted": 42,
+        "n_wrong_accepted": 39,
+        "correct_accepted_over_episodes": 0.4329896907216495,
+        "wrong_accepted_over_episodes": 0.4020618556701031,
+        "mean_contacts": 1.5051546391752577,
+        "fraction_request_second": 0.5051546391752577,
+        "n_request_second": 49,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 81,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 6,
+          "harm_first_correct_final_wrong": 5,
+          "final_abstain": 16,
+          "confident_wrong_no_request": 24
+        }
+      },
+      "ungated": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.5051546391752577,
+        "selective_risk_note": "",
+        "n_correct_accepted": 48,
+        "n_wrong_accepted": 49,
+        "correct_accepted_over_episodes": 0.4948453608247423,
+        "wrong_accepted_over_episodes": 0.5051546391752577,
+        "mean_contacts": 1.5051546391752577,
+        "fraction_request_second": 0.5051546391752577,
+        "n_request_second": 49,
+        "ungated_accuracy": 0.4948453608247423,
+        "ungated_macro_f1": 0.44254555209343593,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 11,
+          "harm_first_correct_final_wrong": 9,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 24
+        }
+      }
+    },
+    {
+      "target": 0.75,
+      "request_threshold": 0.6862352751195432,
+      "metrics": {
+        "policy_id": "F_E",
+        "n_episodes": 97,
+        "n_accepted": 79,
+        "n_rejected": 18,
+        "coverage": 0.8144329896907216,
+        "selective_risk": 0.44303797468354433,
+        "selective_risk_note": "",
+        "n_correct_accepted": 44,
+        "n_wrong_accepted": 35,
+        "correct_accepted_over_episodes": 0.4536082474226804,
+        "wrong_accepted_over_episodes": 0.36082474226804123,
+        "mean_contacts": 1.7525773195876289,
+        "fraction_request_second": 0.7525773195876289,
+        "n_request_second": 73,
+        "ungated_accuracy": null,
+        "ungated_macro_f1": null,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 79,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 9,
+          "harm_first_correct_final_wrong": 5,
+          "final_abstain": 18,
+          "confident_wrong_no_request": 11
+        }
+      },
+      "ungated": {
+        "policy_id": "A",
+        "n_episodes": 97,
+        "n_accepted": 97,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.4639175257731959,
+        "selective_risk_note": "",
+        "n_correct_accepted": 52,
+        "n_wrong_accepted": 45,
+        "correct_accepted_over_episodes": 0.5360824742268041,
+        "wrong_accepted_over_episodes": 0.4639175257731959,
+        "mean_contacts": 1.7525773195876289,
+        "fraction_request_second": 0.7525773195876289,
+        "n_request_second": 73,
+        "ungated_accuracy": 0.5360824742268041,
+        "ungated_macro_f1": 0.4661452237784372,
+        "denominators": {
+          "episodes": 97,
+          "accepted": 97,
+          "coverage": "accepted/episodes",
+          "selective_risk": "errors among accepted; undefined if accepted=0",
+          "correct_accepted_over_episodes": "correct accepted / episodes",
+          "wrong_accepted_over_episodes": "wrong accepted / episodes"
+        },
+        "transitions": {
+          "recovery_first_wrong_final_correct": 15,
+          "harm_first_correct_final_wrong": 9,
+          "final_abstain": 0,
+          "confident_wrong_no_request": 11
+        }
+      }
+    }
+  ],
+  "selection": "NO_CANDIDATE"
+}

@@ -1,0 +1,19 @@
+{
+  "unit": "ms per cached contact, local CPU, one thread",
+  "n_timed": 282,
+  "confidence_path_p50_p95": [
+    0.23545001749880612,
+    0.3548549997503868
+  ],
+  "additional_geometry_p50_p95": [
+    0.4190499894320965,
+    0.5977950131637043
+  ],
+  "excludes": [
+    "image decode",
+    "GPU encoder",
+    "acquisition",
+    "meta estimator inference"
+  ],
+  "embedding_sha256": "6cdd39476371cc3ad4d81af8b20bdcbca0781b5719a14dbded64b0248460cc14"
+}

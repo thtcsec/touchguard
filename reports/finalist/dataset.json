@@ -1,0 +1,19 @@
+{
+  "dataset": "RCT Figshare file 65037834",
+  "catalog_sha256": "1d525f3a01492e48507185ff7c6848e171eda39c7a6a0cab62b4150dfe445132",
+  "frame_manifest_sha256": "1fa929ecbba0a7bbe63a0cfacd866e3497d0f08f1a3dc5d3d9546acc5c33bf32",
+  "historical_manifest_sha256": "704e01c702be31a72b263ca86d39bf3debc06d480a7cd4024bd1ba7d293fe015",
+  "frame_manifest_rows": 29039,
+  "verified_labeled_frames": 29039,
+  "excluded_unlabeled_frames": 0,
+  "excluded_unlabeled_catalogs": [],
+  "force_channel": "abs_raw_force_z",
+  "force_status_counts": {
+    "matched": 1659,
+    "repeated_image_height": 83,
+    "ambiguous_height": 68,
+    "insufficient_heights": 7
+  },
+  "workers": 6,
+  "prepare_seconds": 268.2080983000051
+}

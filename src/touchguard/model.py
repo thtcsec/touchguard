@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 from touchguard.config import ExperimentConfig, QualityConfig
 from touchguard.features import extract_vector, image_stats
 from touchguard.gates import GateConfig, calibrate_confidence_threshold, quality_fail, sequence_quality_fail
-from touchguard.splits import assert_no_test_in_fit
+from touchguard.splits import assert_fit_split
 
 
 def build_pipeline(cfg: ExperimentConfig) -> Pipeline:
@@ -52,7 +52,7 @@ def train_baseline(
     cfg: ExperimentConfig,
     out_dir: Path,
 ) -> dict[str, Any]:
-    assert_no_test_in_fit({"train"})
+    assert_fit_split(train_df, "train")
     pipe = build_pipeline(cfg)
     t_feat = time.perf_counter()
     X, y, _ = _xy(train_df, root, cfg.image_size)
@@ -186,7 +186,7 @@ def apply_gates(seq_df: pd.DataFrame, gate: GateConfig) -> pd.DataFrame:
 
 
 def calibrate_from_val(val_seq: pd.DataFrame, cfg: ExperimentConfig) -> GateConfig:
-    assert_no_test_in_fit({"val"})
+    assert_fit_split(val_seq, "val")
     conf = val_seq.loc[val_seq["pred"].notna(), "confidence"].astype(float).tolist()
     threshold, achieved = calibrate_confidence_threshold(conf, cfg.target_clean_coverage)
     return GateConfig(

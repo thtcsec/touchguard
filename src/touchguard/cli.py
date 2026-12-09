@@ -26,8 +26,13 @@ from touchguard.download import (
     extract_experiment_subset,
     figshare_download_command,
     inspect_zip,
+    validate_extract_reuse,
     verify_archive,
+    write_extract_provenance,
 )
+from touchguard.demo_catalog import freeze_demo_manifest, paths_from_env
+from touchguard.infer import infer_sequence
+from touchguard.replay_run import audit_splits, run_replay
 from touchguard.model import (
     aggregate_sequences,
     apply_gates,
@@ -157,9 +162,28 @@ def cmd_split(args: argparse.Namespace) -> int:
         )
     out_dir = Path(args.out_dir)
     write_split_tables(split_df, out_dir, audit)
-    print(json.dumps({k: audit[k] for k in ("seed", "train", "val", "test", "blocked_for_duplicate_leakage")}, indent=2))
-    if audit["blocked_for_duplicate_leakage"]:
-        print("BLOCKED: exact image duplicates cross splits. See audit.json.", file=sys.stderr)
+    print(
+        json.dumps(
+            {
+                k: audit[k]
+                for k in (
+                    "seed",
+                    "n_components",
+                    "n_linked_components",
+                    "train",
+                    "val",
+                    "test",
+                    "blocked_for_duplicate_leakage",
+                    "blocked_for_component_overlap",
+                    "achieved_proportions",
+                )
+                if k in audit
+            },
+            indent=2,
+        )
+    )
+    if audit["blocked_for_duplicate_leakage"] or audit.get("blocked_for_component_overlap"):
+        print("BLOCKED: exact image duplicates or component overlap cross splits. See audit.json.", file=sys.stderr)
         return 2
     return 0
 
@@ -480,7 +504,10 @@ def cmd_extract_archive(args: argparse.Namespace) -> int:
         return 2
     listing = inspect_zip(path)
     extracted = extract_experiment_subset(path, Path(args.dest), listing)
-    payload = {"verify": verify, "zip_listing": listing, "extract": extracted}
+    provenance = None
+    if extracted.get("status") == "OK":
+        provenance = write_extract_provenance(Path(args.dest), verify, extracted)
+    payload = {"verify": verify, "zip_listing": listing, "extract": extracted, "provenance": provenance}
     if args.out:
         _json_dump(Path(args.out), payload)
     print(json.dumps({"verify": verify["status"], "extract": extracted["status"], "n_extracted": extracted.get("n_extracted")}, indent=2))
@@ -513,67 +540,84 @@ def cmd_run_category(args: argparse.Namespace) -> int:
         commands.append(cmd)
         (work / "commands.txt").write_text("\n".join(commands) + "\n", encoding="utf-8")
 
+    def block(reason: str, *, unverify: bool = False) -> int:
+        bundle["blocked"] = reason
+        if unverify or bundle.get("official") is not True:
+            bundle["official"] = False
+        write_category_feasibility_report(bundle, Path(args.report))
+        print("BLOCKED:", reason, file=sys.stderr)
+        return 2
+
     extract_dir = Path(args.extract_dir)
     zip_path = Path(args.zip) if args.zip else locate_archive_zip()
-    catalog_guess = list(extract_dir.rglob("material_categories.json")) if extract_dir.exists() else []
-    if not catalog_guess:
-        if zip_path is None:
-            bundle["blocked"] = "Complete rct_dataset.zip was not available."
-            write_category_feasibility_report(bundle, Path(args.report))
-            print("BLOCKED: archive missing", file=sys.stderr)
-            return 2
+    verify = None
+    if zip_path is not None:
         record(f"verify-archive --zip {zip_path}")
         verify = verify_archive(zip_path)
         bundle["archive"] = verify
+        bundle["official"] = False
         _json_dump(work / "archive_verify.json", verify)
-        if verify["status"] == "BLOCKED":
-            bundle["blocked"] = verify["reason"]
-            write_category_feasibility_report(bundle, Path(args.report))
-            print("BLOCKED:", verify["reason"], file=sys.stderr)
-            return 2
+        if verify.get("status") != "OK":
+            return block(verify.get("reason") or "Supplied archive failed verification.", unverify=True)
+
+    reuse = validate_extract_reuse(extract_dir, verify=verify)
+    bundle["extract_provenance"] = {k: v for k, v in reuse.items() if k != "files"}
+    _json_dump(work / "extract_provenance.json", bundle["extract_provenance"])
+    if reuse.get("status") == "OK":
+        archive_meta = dict(verify or reuse.get("archive") or {})
+        archive_meta.update(
+            {
+                "status": "REUSED_EXTRACT",
+                "reason": reuse.get("reason"),
+                "official": True,
+                "published_md5": archive_meta.get("published_md5") or FIGSHARE_PUBLISHED_MD5,
+            }
+        )
+        bundle["archive"] = archive_meta
+        bundle["official"] = True
+        _json_dump(work / "archive_verify.json", archive_meta)
+        listing_path = work / "zip_listing.json"
+        if listing_path.is_file():
+            bundle["zip_listing"] = json.loads(listing_path.read_text(encoding="utf-8"))
+        elif zip_path is not None:
+            bundle["zip_listing"] = inspect_zip(zip_path)
+            _json_dump(listing_path, bundle["zip_listing"])
+    elif zip_path is not None and verify is not None and verify.get("status") == "OK":
         record(f"inspect-zip --zip {zip_path}")
         listing = inspect_zip(zip_path)
         bundle["zip_listing"] = listing
         _json_dump(work / "zip_listing.json", listing)
         if listing.get("status") != "OK":
-            bundle["blocked"] = listing.get("reason")
-            write_category_feasibility_report(bundle, Path(args.report))
-            return 2
+            return block(listing.get("reason") or "Zip inspection failed.")
         record(f"extract-archive --zip {zip_path} --dest {extract_dir}")
         extracted = extract_experiment_subset(zip_path, extract_dir, listing)
-        bundle["extract"] = extracted
-        _json_dump(work / "extract.json", extracted)
+        extract_summary = {k: v for k, v in extracted.items() if k != "extracted_members"}
+        bundle["extract"] = extract_summary
+        _json_dump(work / "extract.json", extract_summary)
         if extracted.get("status") != "OK":
-            bundle["blocked"] = extracted.get("reason")
-            write_category_feasibility_report(bundle, Path(args.report))
-            return 2
+            return block(extracted.get("reason") or "Archive extract failed.", unverify=True)
+        provenance = write_extract_provenance(extract_dir, verify, extracted)
+        bundle["extract_provenance"] = {k: v for k, v in provenance.items() if k != "files"}
+        _json_dump(work / "extract_provenance.json", bundle["extract_provenance"])
+        if provenance.get("status") != "OK":
+            return block(provenance.get("reason") or "Could not record verified-archive provenance.")
+        bundle["official"] = True
+        bundle["archive"] = {**verify, "official": True}
     else:
-        bundle["archive"] = {
-            "status": "REUSED_EXTRACT",
-            "path": str(zip_path) if zip_path else None,
-            "reason": "material_categories.json already present under extract-dir; zip extract skipped.",
-            "published_md5": FIGSHARE_PUBLISHED_MD5,
-        }
-        if zip_path and zip_path.is_file():
-            verify = verify_archive(zip_path)
-            bundle["archive"] = verify
-            bundle["zip_listing"] = inspect_zip(zip_path)
-            _json_dump(work / "archive_verify.json", verify)
-            _json_dump(work / "zip_listing.json", bundle["zip_listing"])
+        return block(
+            reuse.get("reason")
+            or "Complete rct_dataset.zip was not available, and extracted data has no verified provenance.",
+            unverify=True,
+        )
 
     try:
         root = find_extracted_root(extract_dir)
     except FileNotFoundError as exc:
-        bundle["blocked"] = str(exc)
-        write_category_feasibility_report(bundle, Path(args.report))
-        print("BLOCKED:", exc, file=sys.stderr)
-        return 2
+        return block(str(exc))
 
     cats = _find_categories(root)
     if cats is None:
-        bundle["blocked"] = "Official material_categories.json was not found after extract."
-        write_category_feasibility_report(bundle, Path(args.report))
-        return 2
+        return block("Official material_categories.json was not found after extract.")
 
     cfg = load_config(Path(args.config) if args.config else None)
     record(f"inspect --root {root} --categories {cats}")
@@ -617,12 +661,25 @@ def cmd_run_category(args: argparse.Namespace) -> int:
 
     record(f"split --manifest {work / 'manifest.csv'} --out-dir {work / 'splits'}")
     rc = cmd_split(ns)
+    audit_path = work / "splits" / "audit.json"
+    if audit_path.is_file():
+        bundle["split_audit"] = json.loads(audit_path.read_text(encoding="utf-8"))
     if rc != 0:
-        bundle["blocked"] = "Split audit blocked (overlap or duplicate leakage)."
-        write_category_feasibility_report(bundle, Path(args.report))
-        return rc
-    audit = json.loads((work / "splits" / "audit.json").read_text(encoding="utf-8"))
-    bundle["split_audit"] = audit
+        audit = bundle.get("split_audit") or {}
+        n_dups = len(audit.get("cross_split_md5_duplicates") or [])
+        n_seq = len(
+            {
+                seq
+                for group in (audit.get("cross_split_md5_duplicates") or [])
+                for seq in group.get("sequences") or []
+            }
+        )
+        return block(
+            "Split audit blocked: "
+            f"{n_dups} exact-image MD5 groups cross splits ({n_seq} sequences). "
+            "Evaluation refused; this is not a clean held-out test."
+        )
+    audit = bundle["split_audit"]
 
     record(f"train --root {root} --splits {work / 'splits'} --out {work / 'model'}")
     rc = cmd_train(argparse.Namespace(**{**vars(ns), "out": str(work / "model")}))
@@ -696,6 +753,115 @@ def cmd_run_category(args: argparse.Namespace) -> int:
     write_category_feasibility_report(bundle, Path(args.report))
     _json_dump(work / "category_bundle.json", {k: v for k, v in bundle.items() if k != "eval"})
     print(f"wrote {args.report}")
+    return 0
+
+
+def cmd_infer_sequence(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config) if args.config else None)
+    eval_path = Path(args.eval) if args.eval else None
+    cats = Path(args.categories) if args.categories else None
+    if cats is None:
+        guessed = _find_categories(Path(args.input))
+        cats = guessed
+    try:
+        payload = infer_sequence(
+            Path(args.input),
+            Path(args.model),
+            Path(args.gates),
+            out_dir=Path(args.out),
+            sequence_id=args.sequence_id,
+            eval_path=eval_path,
+            categories_path=cats,
+            min_frames=cfg.min_frames_per_sequence,
+            embed_previews=bool(args.embed_previews),
+        )
+    except FileNotFoundError as exc:
+        print("BLOCKED:", exc, file=sys.stderr)
+        return 2
+    print(
+        json.dumps(
+            {
+                "decision": payload.get("decision"),
+                "prediction": payload.get("prediction"),
+                "confidence": payload.get("confidence"),
+                "frozen_threshold": payload.get("frozen_threshold"),
+                "reason_codes": payload.get("reason_codes"),
+                "sequence_id": payload.get("sequence_id"),
+                "out": args.out,
+            },
+            indent=2,
+        )
+    )
+    return 0 if payload.get("decision") != "INPUT_ERROR" else 2
+
+
+def cmd_serve_demo(args: argparse.Namespace) -> int:
+    from touchguard.demo_server import serve
+
+    serve(address=args.address, port=int(args.port))
+    return 0
+
+
+def cmd_freeze_demo(args: argparse.Namespace) -> int:
+    payload = freeze_demo_manifest(paths_from_env())
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(json.dumps({"out": str(out), "blocker": payload.get("blocker"), "model_present": payload["artifacts"]["model.joblib"]["present"]}, indent=2))
+    return 0 if not payload.get("blocker") else 2
+
+
+def cmd_audit_replay(args: argparse.Namespace) -> int:
+    bundle = audit_splits(Path(args.splits), Path(args.out))
+    compact = {
+        split: {
+            "n_episodes": payload["n_episodes"],
+            "n_sequences_in_split": payload["n_sequences_in_split"],
+            "exclusion_counts": payload.get("exclusion_counts"),
+            "episodes_per_label": payload.get("episodes_per_label"),
+            "sparse_labels": payload.get("sparse_labels"),
+        }
+        for split, payload in bundle["audit"]["splits"].items()
+    }
+    print(json.dumps({"out": args.out, "splits": compact}, indent=2))
+    return 0
+
+
+def cmd_run_replay(args: argparse.Namespace) -> int:
+    try:
+        summary = run_replay(
+            splits_dir=Path(args.splits),
+            root=Path(args.root),
+            model_dir=Path(args.model),
+            gates_dir=Path(args.gates),
+            eval_dir=Path(args.eval),
+            out_dir=Path(args.out),
+        )
+    except (FileNotFoundError, RuntimeError) as exc:
+        print("BLOCKED:", exc, file=sys.stderr)
+        return 2
+    print(
+        json.dumps(
+            {
+                "n_val_episodes": summary["n_val_episodes"],
+                "n_test_episodes": summary["n_test_episodes"],
+                "demonstrated_adaptive_benefit": summary["comparison"]["demonstrated_adaptive_benefit"],
+                "D": {
+                    k: summary["policies_test"]["D"][k]
+                    for k in (
+                        "n_accepted",
+                        "coverage",
+                        "selective_risk",
+                        "mean_contacts",
+                        "fraction_request_second",
+                        "transitions",
+                    )
+                },
+                "out": args.out,
+            },
+            indent=2,
+        )
+    )
     return 0
 
 
@@ -811,6 +977,41 @@ def build_parser() -> argparse.ArgumentParser:
     rc.add_argument("--skip-corruptions", action="store_true")
     rc.add_argument("--no-rerun", action="store_true")
     rc.set_defaults(func=cmd_run_category)
+
+    inf = sub.add_parser("infer-sequence", help="Run frozen category model/gate on one contact sequence")
+    inf.add_argument("--input", required=True, help="Single sequence folder, or RCT extract root with --sequence-id")
+    inf.add_argument("--model", default="reports/category/model")
+    inf.add_argument("--gates", default="reports/category/gates")
+    inf.add_argument("--out", required=True)
+    inf.add_argument("--sequence-id")
+    inf.add_argument("--eval", default="reports/category/eval/eval.json")
+    inf.add_argument("--categories")
+    inf.add_argument("--config", default="configs/default.yaml")
+    inf.add_argument("--embed-previews", action="store_true")
+    inf.set_defaults(func=cmd_infer_sequence)
+
+    sd = sub.add_parser("serve-demo", help="Launch the local 127.0.0.1 inspector")
+    sd.add_argument("--address", default="127.0.0.1")
+    sd.add_argument("--port", type=int, default=8501)
+    sd.set_defaults(func=cmd_serve_demo)
+
+    fd = sub.add_parser("freeze-demo", help="Write docs/demo_manifest.json from local category artifacts")
+    fd.add_argument("--out", default="docs/demo_manifest.json")
+    fd.set_defaults(func=cmd_freeze_demo)
+
+    ar = sub.add_parser("audit-replay", help="Build and audit two-contact replay episodes (no model fit)")
+    ar.add_argument("--splits", default="reports/category/splits")
+    ar.add_argument("--out", default="reports/replay")
+    ar.set_defaults(func=cmd_audit_replay)
+
+    rr = sub.add_parser("run-replay", help="Run frozen two-contact offline replay on val/test episodes")
+    rr.add_argument("--splits", default="reports/category/splits")
+    rr.add_argument("--root", default="data/rct/rct_dataset")
+    rr.add_argument("--model", default="reports/category/model")
+    rr.add_argument("--gates", default="reports/category/gates")
+    rr.add_argument("--eval", default="reports/category/eval")
+    rr.add_argument("--out", default="reports/replay")
+    rr.set_defaults(func=cmd_run_replay)
     return p
 
 

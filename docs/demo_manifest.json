@@ -1,0 +1,118 @@
+{
+  "schema": "touchguard.demo_manifest.v1",
+  "purpose": "Local demonstrator freeze of the recorded category experiment artifacts.",
+  "model_is_category_experiment": true,
+  "not_a_demo_stage_contact_position_model": true,
+  "artifacts": {
+    "model.joblib": {
+      "relative_path": "reports/category/model/model.joblib",
+      "present": true,
+      "sha256": "806b91238ed9f81c136df54f488606916494f8a74b50afda0bc1aa96d6af32b0",
+      "bytes": 32613,
+      "gitignored": true
+    },
+    "train_meta.json": {
+      "relative_path": "reports/category/model/train_meta.json",
+      "present": true,
+      "sha256": "6133f53ea7f7026c73714cf6ad331f174e0155f8d17a92f84d84128eb7ea7461",
+      "bytes": 655
+    },
+    "gate.json": {
+      "relative_path": "reports/category/gates/gate.json",
+      "present": true,
+      "sha256": "77f7a397c657357fa6a43a9831fece1280b9bdab37f57ac84bb8c328d79e42ab",
+      "bytes": 64547
+    },
+    "eval.json": {
+      "relative_path": "reports/category/eval/eval.json",
+      "present": true,
+      "sha256": "d6dcf79a9937947d8d54897ba3ae821d7c6c0fee12c207353c98c48c89fb946d",
+      "bytes": 29529
+    },
+    "configs/default.yaml": {
+      "relative_path": "configs/default.yaml",
+      "present": true,
+      "sha256": "8be8862d6d64e61f85362e3ed2046e587a46c09c866c937ea9b2c1e091bb7388",
+      "bytes": 588
+    },
+    "source_files": {
+      "src/touchguard/features.py": {
+        "relative_path": "src/touchguard/features.py",
+        "present": true,
+        "sha256": "126db498df2fdb78edc1fecc7bbea6b35f08252c941f76506d0363aa5d84207c",
+        "bytes": 1718
+      },
+      "src/touchguard/gates.py": {
+        "relative_path": "src/touchguard/gates.py",
+        "present": true,
+        "sha256": "6a387eb4a06635f98c19cbb292f54aec33030e784dbe55fffaa8a6420139887c",
+        "bytes": 2414
+      },
+      "src/touchguard/model.py": {
+        "relative_path": "src/touchguard/model.py",
+        "present": true,
+        "sha256": "5a48fda14d8fb3b8a92453398a2e41ec2939aab76e8c27398281a09140724239",
+        "bytes": 7301
+      },
+      "src/touchguard/infer.py": {
+        "relative_path": "src/touchguard/infer.py",
+        "present": true,
+        "sha256": "9c89f13829db4fd1228ca3b8ccc89e3e7836f122a9f89dab37f7117da79a2c4f",
+        "bytes": 22056
+      },
+      "src/touchguard/sequence_io.py": {
+        "relative_path": "src/touchguard/sequence_io.py",
+        "present": true,
+        "sha256": "a2c90375c42a0267e361d3f6bd1fe77d5fc84ee62f638cc35990db631daa1b7a",
+        "bytes": 14322
+      },
+      "src/touchguard/demo_server.py": {
+        "relative_path": "src/touchguard/demo_server.py",
+        "present": true,
+        "sha256": "1fd956cf945109a04f8f90a6e81fe61ffb55402e6942a6a6d1ae6939d0fcf9d2",
+        "bytes": 12283
+      },
+      "src/touchguard/demo_catalog.py": {
+        "relative_path": "src/touchguard/demo_catalog.py",
+        "present": true,
+        "sha256": "be73fef0b67b6dde0ed5a0bc92f6fd5139e8c26305f4414b4f6099d4efc84497",
+        "bytes": 9251
+      }
+    }
+  },
+  "source_reports": [
+    "docs/category_feasibility_report.md",
+    "reports/category/tables.md",
+    "reports/category/model/train_meta.json",
+    "reports/category/gates/gate.json",
+    "reports/category/eval/eval.json"
+  ],
+  "illustrations": [
+    {
+      "key": "clean_accepted",
+      "sequence_id": "0700050__p2__s2",
+      "kind": "clean_rct",
+      "title": "Selected illustration: clean accepted prediction",
+      "note": "Selected illustration, not a representative accuracy claim. The recorded test still contains accepted wrong predictions.",
+      "synthetic": false
+    },
+    {
+      "key": "low_confidence",
+      "sequence_id": "0700010__p1__s2",
+      "kind": "clean_rct",
+      "title": "Selected illustration: low-confidence reacquisition",
+      "note": "Selected illustration of a real held-out abstention. Reacquisition was not executed or evaluated.",
+      "synthetic": false
+    },
+    {
+      "key": "synthetic_black",
+      "sequence_id": "0700000__p2__s1",
+      "kind": "synthetic_black",
+      "title": "Selected illustration: synthetic black-input rejection",
+      "note": "Software black copy of one held-out sequence. This is not a real sensor-failure validation.",
+      "synthetic": true
+    }
+  ],
+  "tie_evidence": "model.joblib sits beside committed train_meta.json from the category experiment. Classes in train_meta.json, gate.json and eval.json match. This is not the demo-stage contact-position model under reports/model/.",
+  "integrity_is_not_reliability": "Matching checksums and file hashes record provenance. They are not evidence that predictions are reliable."
+}

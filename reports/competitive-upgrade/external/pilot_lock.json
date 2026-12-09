@@ -1,0 +1,266 @@
+{
+  "revision": "0e23af023af1dacc6f5cbffcdff4280fb0c483af",
+  "dataset": "AQUILA-espresso/VidTouch",
+  "license": "CC BY 4.0",
+  "official_split_sha256": "4a466d92bfaf65812b835eb3f4c28787df4848eb4f0d7ba331a1f9a7267fe45d",
+  "published_checksum_file_sha256": "21139a96f487b2c3c28c7bed2d2ab938a6843c68fb16da16c10df66495cb2575",
+  "metadata_hashes": {
+    "metadata/fabrics.csv": "54dd503e826f230d90a820568dd0009ebfa6b478c079f7266069b85616e9159e",
+    "TACs/metadata.csv": "8e150ebdfcb6a0ed3d621116432535fea8049f987499eb440064dec7add9f8f7",
+    "LICENSE": "605619f41b366260de4a1f46cad9f9748d9a4e4ae3f5958b6a842fc21b042bbc",
+    "splits/fabric_common_v2.json": "4a466d92bfaf65812b835eb3f4c28787df4848eb4f0d7ba331a1f9a7267fe45d",
+    "release_manifest.json": "5a557f5114ecd08ef806bce6588bf539fe45a7f622cf3d90429aeae2f12cc15b"
+  },
+  "checkpoint": "4126ba669f0fbe62b50893f46185d021f86d7a3dc671ac6397b2e9e3b9aeb8b8",
+  "mapping": {
+    "plain": "plain",
+    "jacquard": "jacquard"
+  },
+  "rct_mapping": null,
+  "seed": 42,
+  "checkpoint_non_overlap": "unverified",
+  "session_ids": null,
+  "observations": [
+    {
+      "material_id": "0305",
+      "cluster": "0305",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/0305 (1).mp4",
+      "sha256": "b41f34438b61203be3df5d28ca1dc3268f161a8ac5848ca4982640f331421af4"
+    },
+    {
+      "material_id": "0302",
+      "cluster": "0302",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/0302 (1).mp4",
+      "sha256": "266539c71ba0a99dbd91bafaf7a73a9d1704e055cefb11a47f1c60055a499add"
+    },
+    {
+      "material_id": "0419",
+      "cluster": "0419",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/0419 (1).mp4",
+      "sha256": "a0b0ffb314c5a734bcac5729c282bd651452fbe9b989dca7355d53bb39fd10e4"
+    },
+    {
+      "material_id": "3739",
+      "cluster": "3739",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/3739 (1).mp4",
+      "sha256": "3f11c751e9a18eca77a310d1525dd5df07cf426afe5373cc59a644dae675e5db"
+    },
+    {
+      "material_id": "3710",
+      "cluster": "3710",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/3710 (1).mp4",
+      "sha256": "b3c5008fc3d503d0a75e36db88065d003602e0682c5d6347f5ef7ae18958dbf9"
+    },
+    {
+      "material_id": "3712",
+      "cluster": "3712",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/3712 (1).mp4",
+      "sha256": "0232c86cf9fac6ca1d11f30e5e68cadcab0bcf5070ea18c0bb6dbce9249a9812"
+    },
+    {
+      "material_id": "0309",
+      "cluster": "0309",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/0309 (1).mp4",
+      "sha256": "563393d54b5a549422d5d0e145cee4672b925e6bc98d722fcddeab0cb9acfbf9"
+    },
+    {
+      "material_id": "3721",
+      "cluster": "3721",
+      "split": "train",
+      "label": "plain",
+      "path": "TACs/3721 (1).mp4",
+      "sha256": "540fde3c1ee262338584868c79f908f63e641b9947b7da401c593cf302345b10"
+    },
+    {
+      "material_id": "7102",
+      "cluster": "7102",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/7102 (1).mp4",
+      "sha256": "e4af4254ee4c7b54beb58785f5e66091831828d2ceba980432be38b2b04531ab"
+    },
+    {
+      "material_id": "0719",
+      "cluster": "0719",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/0719 (1).mp4",
+      "sha256": "68b1d9a0a56d4883bd46d68de3db899bbb356b73311bea127f5782c6dc8f1c37"
+    },
+    {
+      "material_id": "0312",
+      "cluster": "0312",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/0312 (1).mp4",
+      "sha256": "8c6c52f8a60737466c2087126ef230401b83b0eace76403da1b71d530c85d165"
+    },
+    {
+      "material_id": "0318",
+      "cluster": "0318",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/0318 (1).mp4",
+      "sha256": "448bcc935c3f727dfabe575bf9e173eaeb9da752cc4a86f4c9bdd8798fc60fdb"
+    },
+    {
+      "material_id": "7103",
+      "cluster": "7103",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/7103 (1).mp4",
+      "sha256": "81c27a06004e58d3a2bedeca2c37c4d334cd109fef3685207ac2f2d6c1dfabfa"
+    },
+    {
+      "material_id": "7107",
+      "cluster": "7107",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/7107 (1).mp4",
+      "sha256": "4b899b600701186d0869ea8aa3d64d3bbc2833358e20b028af53346c46fef0b1"
+    },
+    {
+      "material_id": "0703",
+      "cluster": "0703",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/0703 (1).mp4",
+      "sha256": "4e0e792d67519baf0ca5965874e6fe96fc16d64d9aaee7f269afc49b693f55a5"
+    },
+    {
+      "material_id": "0706",
+      "cluster": "0706",
+      "split": "train",
+      "label": "jacquard",
+      "path": "TACs/0706 (1).mp4",
+      "sha256": "42a5a580aeef25d71414093c60b8f46ef49951e995c4ae3822e5f53a598e90e4"
+    },
+    {
+      "material_id": "3713",
+      "cluster": "3713",
+      "split": "val",
+      "label": "plain",
+      "path": "TACs/3713 (1).mp4",
+      "sha256": "785625c71c324b21a43dc19897188338df9b3bce183e38c5610dd3af43e74d6f"
+    },
+    {
+      "material_id": "14",
+      "cluster": "14",
+      "split": "val",
+      "label": "plain",
+      "path": "TACs/14 (1).mp4",
+      "sha256": "8b83cfb15c9fbb15137e9133bd15d449ceb8f47c03f5829b97004bfb0cb7119b"
+    },
+    {
+      "material_id": "3733",
+      "cluster": "3733",
+      "split": "val",
+      "label": "plain",
+      "path": "TACs/3733 (1).mp4",
+      "sha256": "bc0ec17ad0e4e0612301bec5803e003cb120a0411ebe76b862d269b069362df6"
+    },
+    {
+      "material_id": "0310",
+      "cluster": "0310",
+      "split": "val",
+      "label": "plain",
+      "path": "TACs/0310 (1).mp4",
+      "sha256": "bb77669bbb62d404e08f37f6a2279cb093ee156b2ad6b6f0a2d63e02569deca5"
+    },
+    {
+      "material_id": "7117",
+      "cluster": "7117",
+      "split": "val",
+      "label": "jacquard",
+      "path": "TACs/7117 (1).mp4",
+      "sha256": "b5f5e9f5ff80e637242476e3cdfe8fd84c366e7958266cd681f11abfbc559257"
+    },
+    {
+      "material_id": "7119",
+      "cluster": "7119",
+      "split": "val",
+      "label": "jacquard",
+      "path": "TACs/7119 (1).mp4",
+      "sha256": "cd0daa4a6ba762bf47170598578cbad789fa85cafc7b2d09d56a8710c7cf006d"
+    },
+    {
+      "material_id": "7104",
+      "cluster": "7104",
+      "split": "val",
+      "label": "jacquard",
+      "path": "TACs/7104 (1).mp4",
+      "sha256": "7b69f54d26f5f1ce62533a7d12f3863dee5196503bb74d391439596a1369d927"
+    },
+    {
+      "material_id": "0410",
+      "cluster": "0410",
+      "split": "test",
+      "label": "plain",
+      "path": "TACs/0410 (1).mp4",
+      "sha256": "7b019e44f71db54960fbfb20d1f1590bbc69b588cb4c506f43ee2a79414cb063"
+    },
+    {
+      "material_id": "01",
+      "cluster": "01",
+      "split": "test",
+      "label": "plain",
+      "path": "TACs/01 (1).mp4",
+      "sha256": "83b4857d7fc298179d8034bf1b3f640bdd2b65acc98c6a8f8258ca2a8e6867f1"
+    },
+    {
+      "material_id": "3740",
+      "cluster": "3740",
+      "split": "test",
+      "label": "plain",
+      "path": "TACs/3740 (1).mp4",
+      "sha256": "d0994e13b5c90319427957292ba44de7bf4506a4f6655beb4a326e066ff96d7c"
+    },
+    {
+      "material_id": "0304",
+      "cluster": "0304",
+      "split": "test",
+      "label": "plain",
+      "path": "TACs/0304 (1).mp4",
+      "sha256": "1a2049b4472d191b582a44fd57b9a188eee435507e3217c4734f378093d371a3"
+    },
+    {
+      "material_id": "7109",
+      "cluster": "7109",
+      "split": "test",
+      "label": "jacquard",
+      "path": "TACs/7109 (1).mp4",
+      "sha256": "bc4e347694a22bace8483935ec61bf2a1c0796333184dfea55f0db2a954473a3"
+    },
+    {
+      "material_id": "0412",
+      "cluster": "0412",
+      "split": "test",
+      "label": "jacquard",
+      "path": "TACs/0412 (1).mp4",
+      "sha256": "d9352850d1005736530025bfbfdd697b962ab83623a686c52caf2112ada9bf9b"
+    },
+    {
+      "material_id": "0704",
+      "cluster": "0704",
+      "split": "test",
+      "label": "jacquard",
+      "path": "TACs/0704 (1).mp4",
+      "sha256": "6b362033d30cb9a4fb7541736cc50b8843cbf42abe59fd3e3ce4ff16f759f077"
+    }
+  ],
+  "protocol_sha256": "fd29658c9b32b92c1e7386ebfec13d9f9daff9f47e0f8679613097d6e8229ea9"
+}

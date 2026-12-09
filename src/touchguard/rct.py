@@ -8,7 +8,7 @@ Archive / paper-code layout (from RCT `viz_depth_progression.py` and
     {root}/materials/material_{id}/
         vision/material_image.JPG|png
         frame/sensor_{S}.png
-        tactile_data/position_{P}/sensor_{S}/contact_frames/depth_{x.x}.png
+        tactile_data/position_{P}/sensor_{S}/contact_frames/depth_{x.x|x}.png
 
 TVL overlay CSV (from `tvl_modifications.patch` RCTDataset):
     columns url, tactile, tactile_background, caption
@@ -41,10 +41,10 @@ from typing import Any, Iterable
 MATERIAL_DIR_RE = re.compile(r"^material_(\d+)$")
 POSITION_DIR_RE = re.compile(r"^position_(\d+)$")
 SENSOR_DIR_RE = re.compile(r"^sensor_(\d+)$")
-DEPTH_FILE_RE = re.compile(r"^depth_(\d+\.\d+)\.(png|jpg|jpeg|webp)$", re.I)
+DEPTH_FILE_RE = re.compile(r"^depth_(\d+(?:\.\d+)?)\.(png|jpg|jpeg|webp)$", re.I)
 FRAME_FILE_RE = re.compile(r"^frame_(\d+)\.(png|jpg|jpeg|webp)$", re.I)
 ARCHIVE_TAC_RE = re.compile(
-    r"material_(\d+)/tactile_data/position_(\d+)/sensor_(\d+)/contact_frames/depth_(\d+\.\d+)\.(png|jpg|jpeg|webp)$",
+    r"material_(\d+)/tactile_data/position_(\d+)/sensor_(\d+)/contact_frames/depth_(\d+(?:\.\d+)?)\.(png|jpg|jpeg|webp)$",
     re.I,
 )
 

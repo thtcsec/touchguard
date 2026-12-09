@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "root": "D:\\tu_projects\\touchguard\\data\\rct\\rct_dataset",
+    "layout": "archive",
+    "n_frames": 29279,
+    "n_sequences": 1832,
+    "n_materials": 122,
+    "n_sensors": 3,
+    "n_positions": 18,
+    "categories_present": [
+      "Crafts",
+      "Metal",
+      "Paper_Cardboard",
+      "Plastic_Rubber",
+      "Small_Items",
+      "Textiles_Leather",
+      "Wood_Bamboo_Cork"
+    ],
+    "n_frames_with_category": 29039,
+    "n_frames_with_force": 0,
+    "n_frames_with_depth": 29279,
+    "categories_json": "D:\\tu_projects\\touchguard\\data\\rct\\rct_dataset\\material_categories.json",
+    "rejected_ambiguous_paths": [],
+    "exclude_rest_frames": true
+  },
+  "task_preview": {
+    "name": "category",
+    "label_field": "category",
+    "classes": [
+      "Crafts",
+      "Metal",
+      "Paper_Cardboard",
+      "Plastic_Rubber",
+      "Small_Items",
+      "Textiles_Leather",
+      "Wood_Bamboo_Cork"
+    ],
+    "reason": "Verified top_category labels cover at least two classes with multiple sequences."
+  }
+}

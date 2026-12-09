@@ -1,0 +1,828 @@
+{
+  "unit": "contact_sequence",
+  "classes": [
+    "Crafts",
+    "Metal",
+    "Paper_Cardboard",
+    "Plastic_Rubber",
+    "Small_Items",
+    "Textiles_Leather",
+    "Wood_Bamboo_Cork"
+  ],
+  "gate": {
+    "confidence_threshold": 0.360006186645478,
+    "target_clean_coverage": 0.9,
+    "achieved_val_coverage": 0.9008264462809917,
+    "fitted_on_split": "val",
+    "quality": {
+      "min_pixel_std": 1.0,
+      "min_pixel_mean": 5.0,
+      "min_laplacian_var": 0.5
+    },
+    "coverage_policy": "labelled_coverage_based_comparator_not_a_reliability_guarantee",
+    "coverage_policy_note": "The ~90% clean-coverage target is a labelled coverage-based comparator. It is not a reliability guarantee. Hitting the coverage target on a useless or confidently wrong model does not make the gate successful."
+  },
+  "deployment_readiness": {
+    "deployment_readiness": "NOT_CLAIMED",
+    "reasons": [
+      "Validation is above the near-chance / confidently-wrong failure bar. This is not a deployment-ready claim."
+    ],
+    "n_val_sequences": 363,
+    "n_classes": 7,
+    "chance_accuracy": 0.14285714285714285,
+    "val_ungated_accuracy": 0.5151515151515151,
+    "val_ungated_macro_f1": 0.4660415244632578,
+    "val_metrics": {
+      "n_sequences": 363,
+      "A": {
+        "name": "ungated_classifier",
+        "n_eligible": 363,
+        "n_accepted": 363,
+        "n_rejected": 0,
+        "coverage": 1.0,
+        "n_correct_accepted": 187,
+        "selective_risk": 0.48484848484848486,
+        "clean_rejection_rate": 0.0,
+        "ungated_accuracy": 0.5151515151515151,
+        "ungated_macro_f1": 0.4660415244632578,
+        "note": ""
+      },
+      "B": {
+        "name": "confidence_abstention",
+        "n_eligible": 363,
+        "n_accepted": 327,
+        "n_rejected": 36,
+        "coverage": 0.9008264462809917,
+        "n_correct_accepted": 172,
+        "selective_risk": 0.4740061162079511,
+        "clean_rejection_rate": 0.09917355371900827,
+        "ungated_accuracy": 0.5151515151515151,
+        "ungated_macro_f1": 0.4660415244632578,
+        "note": ""
+      },
+      "C": {
+        "name": "quality_plus_confidence",
+        "n_eligible": 363,
+        "n_accepted": 327,
+        "n_rejected": 36,
+        "coverage": 0.9008264462809917,
+        "n_correct_accepted": 172,
+        "selective_risk": 0.4740061162079511,
+        "clean_rejection_rate": 0.09917355371900827,
+        "ungated_accuracy": 0.5151515151515151,
+        "ungated_macro_f1": 0.4660415244632578,
+        "note": ""
+      }
+    },
+    "coverage_policy": "labelled_coverage_based_comparator_not_a_reliability_guarantee",
+    "uncertainty_note": "Validation uses 363 sequences. Interval estimates are wide at this sample size; do not treat a single operating point as stable."
+  },
+  "n_val_sequences": 363,
+  "baselines_test": {
+    "majority_class": {
+      "name": "majority_class",
+      "fitted_on": "train_labels_only",
+      "majority_class": "Paper_Cardboard",
+      "n_eval": 362,
+      "accuracy": 0.3397790055248619,
+      "macro_f1": 0.07245949926362297
+    },
+    "class_balanced_random": {
+      "name": "class_balanced_random",
+      "fitted_on": "class_list_only",
+      "n_classes": 7,
+      "expected_accuracy": 0.14285714285714285,
+      "n_eval": 362,
+      "accuracy": 0.1464088397790055,
+      "macro_f1": 0.115127381865491,
+      "mean_accuracy": 0.14454419889502762,
+      "mean_macro_f1": 0.12057566120724644,
+      "n_trials": 200,
+      "seed": 42
+    },
+    "unit": "contact_sequence"
+  },
+  "matched_coverage_clean": {
+    "status": "compared",
+    "n_accepted_B": 321,
+    "n_accepted_C": 321,
+    "B": {
+      "n_eligible": 362,
+      "n_accepted": 321,
+      "n_rejected": 41,
+      "coverage": 0.8867403314917127,
+      "n_correct_accepted": 172,
+      "selective_risk": 0.4641744548286605,
+      "clean_rejection_rate": 0.1132596685082873,
+      "ungated_accuracy": 0.5165745856353591,
+      "ungated_macro_f1": 0.4724978537179266,
+      "note": ""
+    },
+    "C": {
+      "n_eligible": 362,
+      "n_accepted": 321,
+      "n_rejected": 41,
+      "coverage": 0.8867403314917127,
+      "n_correct_accepted": 172,
+      "selective_risk": 0.4641744548286605,
+      "clean_rejection_rate": 0.1132596685082873,
+      "ungated_accuracy": 0.5165745856353591,
+      "ungated_macro_f1": 0.4724978537179266,
+      "note": ""
+    },
+    "matched_B": {
+      "n_eligible": 362,
+      "n_accepted": 321,
+      "n_rejected": 41,
+      "coverage": 0.8867403314917127,
+      "n_correct_accepted": 172,
+      "selective_risk": 0.4641744548286605,
+      "clean_rejection_rate": 0.1132596685082873,
+      "ungated_accuracy": 0.5165745856353591,
+      "ungated_macro_f1": 0.4724978537179266,
+      "note": ""
+    },
+    "C_better_at_matched_coverage": false,
+    "note": "Matched-B keeps the 321 highest-confidence sequences, equal to C's accepted count.",
+    "claim": "At matched accepted counts, C did not have lower selective risk than confidence-only ranking. Quality checks did not show an incremental benefit."
+  },
+  "clean_test": {
+    "n_sequences": 362,
+    "A": {
+      "name": "ungated_classifier",
+      "n_eligible": 362,
+      "n_accepted": 362,
+      "n_rejected": 0,
+      "coverage": 1.0,
+      "n_correct_accepted": 187,
+      "selective_risk": 0.4834254143646409,
+      "clean_rejection_rate": 0.0,
+      "ungated_accuracy": 0.5165745856353591,
+      "ungated_macro_f1": 0.4724978537179266,
+      "note": ""
+    },
+    "B": {
+      "name": "confidence_abstention",
+      "n_eligible": 362,
+      "n_accepted": 321,
+      "n_rejected": 41,
+      "coverage": 0.8867403314917127,
+      "n_correct_accepted": 172,
+      "selective_risk": 0.4641744548286605,
+      "clean_rejection_rate": 0.1132596685082873,
+      "ungated_accuracy": 0.5165745856353591,
+      "ungated_macro_f1": 0.4724978537179266,
+      "note": ""
+    },
+    "C": {
+      "name": "quality_plus_confidence",
+      "n_eligible": 362,
+      "n_accepted": 321,
+      "n_rejected": 41,
+      "coverage": 0.8867403314917127,
+      "n_correct_accepted": 172,
+      "selective_risk": 0.4641744548286605,
+      "clean_rejection_rate": 0.1132596685082873,
+      "ungated_accuracy": 0.5165745856353591,
+      "ungated_macro_f1": 0.4724978537179266,
+      "note": ""
+    }
+  },
+  "corruptions": {
+    "black": {
+      "severe": {
+        "n_sequences": 362,
+        "A": {
+          "name": "ungated_classifier",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "B": {
+          "name": "confidence_abstention",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "name": "quality_plus_confidence",
+          "n_eligible": 362,
+          "n_accepted": 0,
+          "n_rejected": 362,
+          "coverage": 0.0,
+          "n_correct_accepted": null,
+          "selective_risk": null,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": "zero accepted predictions; selective risk is undefined (not 0)"
+        },
+        "rejection_rate": 0.0,
+        "rejection_rate_C": 1.0
+      }
+    },
+    "blur": {
+      "mild": {
+        "n_sequences": 362,
+        "A": {
+          "name": "ungated_classifier",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 187,
+          "selective_risk": 0.4834254143646409,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.5165745856353591,
+          "ungated_macro_f1": 0.46193909276921336,
+          "note": ""
+        },
+        "B": {
+          "name": "confidence_abstention",
+          "n_eligible": 362,
+          "n_accepted": 321,
+          "n_rejected": 41,
+          "coverage": 0.8867403314917127,
+          "n_correct_accepted": 170,
+          "selective_risk": 0.47040498442367606,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.5165745856353591,
+          "ungated_macro_f1": 0.46193909276921336,
+          "note": ""
+        },
+        "C": {
+          "name": "quality_plus_confidence",
+          "n_eligible": 362,
+          "n_accepted": 321,
+          "n_rejected": 41,
+          "coverage": 0.8867403314917127,
+          "n_correct_accepted": 170,
+          "selective_risk": 0.47040498442367606,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.5165745856353591,
+          "ungated_macro_f1": 0.46193909276921336,
+          "note": ""
+        },
+        "rejection_rate": 0.11325966850828728,
+        "rejection_rate_C": 0.11325966850828728
+      },
+      "medium": {
+        "n_sequences": 362,
+        "A": {
+          "name": "ungated_classifier",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 182,
+          "selective_risk": 0.49723756906077343,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.5027624309392266,
+          "ungated_macro_f1": 0.4614192583432842,
+          "note": ""
+        },
+        "B": {
+          "name": "confidence_abstention",
+          "n_eligible": 362,
+          "n_accepted": 323,
+          "n_rejected": 39,
+          "coverage": 0.8922651933701657,
+          "n_correct_accepted": 171,
+          "selective_risk": 0.47058823529411764,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.5027624309392266,
+          "ungated_macro_f1": 0.4614192583432842,
+          "note": ""
+        },
+        "C": {
+          "name": "quality_plus_confidence",
+          "n_eligible": 362,
+          "n_accepted": 182,
+          "n_rejected": 180,
+          "coverage": 0.5027624309392266,
+          "n_correct_accepted": 93,
+          "selective_risk": 0.48901098901098905,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.5027624309392266,
+          "ungated_macro_f1": 0.4614192583432842,
+          "note": ""
+        },
+        "rejection_rate": 0.10773480662983426,
+        "rejection_rate_C": 0.49723756906077343
+      },
+      "severe": {
+        "n_sequences": 362,
+        "A": {
+          "name": "ungated_classifier",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 149,
+          "selective_risk": 0.5883977900552486,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.4116022099447514,
+          "ungated_macro_f1": 0.35024928859982885,
+          "note": ""
+        },
+        "B": {
+          "name": "confidence_abstention",
+          "n_eligible": 362,
+          "n_accepted": 334,
+          "n_rejected": 28,
+          "coverage": 0.9226519337016574,
+          "n_correct_accepted": 139,
+          "selective_risk": 0.5838323353293413,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.4116022099447514,
+          "ungated_macro_f1": 0.35024928859982885,
+          "note": ""
+        },
+        "C": {
+          "name": "quality_plus_confidence",
+          "n_eligible": 362,
+          "n_accepted": 5,
+          "n_rejected": 357,
+          "coverage": 0.013812154696132596,
+          "n_correct_accepted": 0,
+          "selective_risk": 1.0,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.4116022099447514,
+          "ungated_macro_f1": 0.35024928859982885,
+          "note": ""
+        },
+        "rejection_rate": 0.07734806629834257,
+        "rejection_rate_C": 0.9861878453038674
+      }
+    },
+    "darken": {
+      "mild": {
+        "n_sequences": 362,
+        "A": {
+          "name": "ungated_classifier",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "B": {
+          "name": "confidence_abstention",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "name": "quality_plus_confidence",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "rejection_rate": 0.0,
+        "rejection_rate_C": 0.0
+      },
+      "medium": {
+        "n_sequences": 362,
+        "A": {
+          "name": "ungated_classifier",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "B": {
+          "name": "confidence_abstention",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "name": "quality_plus_confidence",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "rejection_rate": 0.0,
+        "rejection_rate_C": 0.0
+      },
+      "severe": {
+        "n_sequences": 362,
+        "A": {
+          "name": "ungated_classifier",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "B": {
+          "name": "confidence_abstention",
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "name": "quality_plus_confidence",
+          "n_eligible": 362,
+          "n_accepted": 1,
+          "n_rejected": 361,
+          "coverage": 0.0027624309392265192,
+          "n_correct_accepted": 1,
+          "selective_risk": 0.0,
+          "clean_rejection_rate": null,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "rejection_rate": 0.0,
+        "rejection_rate_C": 0.9972375690607734
+      }
+    }
+  },
+  "sensor_holdout": "NOT RUN",
+  "unseen_material_generalization": false,
+  "unseen_material_note": "The same material may appear in train, validation, and test. This experiment does not test unseen-material generalization.",
+  "quality_vs_confidence": "The quality+confidence gate (C) did not improve selective risk over confidence-only abstention (B) on clean test sequences at the frozen validation operating point.",
+  "matched_coverage_corruptions": {
+    "black": {
+      "severe": {
+        "status": "compared",
+        "n_accepted_B": 362,
+        "n_accepted_C": 0,
+        "B": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "n_eligible": 362,
+          "n_accepted": 0,
+          "n_rejected": 362,
+          "coverage": 0.0,
+          "n_correct_accepted": null,
+          "selective_risk": null,
+          "clean_rejection_rate": 1.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": "zero accepted predictions; selective risk is undefined (not 0)"
+        },
+        "matched_B": {
+          "n_eligible": 362,
+          "n_accepted": 0,
+          "n_rejected": 362,
+          "coverage": 0.0,
+          "n_correct_accepted": null,
+          "selective_risk": null,
+          "clean_rejection_rate": 1.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": "zero accepted predictions; selective risk is undefined (not 0)"
+        },
+        "C_better_at_matched_coverage": false,
+        "note": "C accepted nothing; matched-B is also empty and selective risk stays undefined.",
+        "claim": "C cannot be claimed better than B: a lower error rate obtained only by rejecting more examples is not sufficient evidence of an improved gate."
+      }
+    },
+    "blur": {
+      "mild": {
+        "status": "compared",
+        "n_accepted_B": 321,
+        "n_accepted_C": 321,
+        "B": {
+          "n_eligible": 362,
+          "n_accepted": 321,
+          "n_rejected": 41,
+          "coverage": 0.8867403314917127,
+          "n_correct_accepted": 170,
+          "selective_risk": 0.47040498442367606,
+          "clean_rejection_rate": 0.1132596685082873,
+          "ungated_accuracy": 0.5165745856353591,
+          "ungated_macro_f1": 0.46193909276921336,
+          "note": ""
+        },
+        "C": {
+          "n_eligible": 362,
+          "n_accepted": 321,
+          "n_rejected": 41,
+          "coverage": 0.8867403314917127,
+          "n_correct_accepted": 170,
+          "selective_risk": 0.47040498442367606,
+          "clean_rejection_rate": 0.1132596685082873,
+          "ungated_accuracy": 0.5165745856353591,
+          "ungated_macro_f1": 0.46193909276921336,
+          "note": ""
+        },
+        "matched_B": {
+          "n_eligible": 362,
+          "n_accepted": 321,
+          "n_rejected": 41,
+          "coverage": 0.8867403314917127,
+          "n_correct_accepted": 170,
+          "selective_risk": 0.47040498442367606,
+          "clean_rejection_rate": 0.1132596685082873,
+          "ungated_accuracy": 0.5165745856353591,
+          "ungated_macro_f1": 0.46193909276921336,
+          "note": ""
+        },
+        "C_better_at_matched_coverage": false,
+        "note": "Matched-B keeps the 321 highest-confidence sequences, equal to C's accepted count.",
+        "claim": "At matched accepted counts, C did not have lower selective risk than confidence-only ranking. Quality checks did not show an incremental benefit."
+      },
+      "medium": {
+        "status": "compared",
+        "n_accepted_B": 323,
+        "n_accepted_C": 182,
+        "B": {
+          "n_eligible": 362,
+          "n_accepted": 323,
+          "n_rejected": 39,
+          "coverage": 0.8922651933701657,
+          "n_correct_accepted": 171,
+          "selective_risk": 0.47058823529411764,
+          "clean_rejection_rate": 0.10773480662983426,
+          "ungated_accuracy": 0.5027624309392266,
+          "ungated_macro_f1": 0.4614192583432842,
+          "note": ""
+        },
+        "C": {
+          "n_eligible": 362,
+          "n_accepted": 182,
+          "n_rejected": 180,
+          "coverage": 0.5027624309392266,
+          "n_correct_accepted": 93,
+          "selective_risk": 0.48901098901098905,
+          "clean_rejection_rate": 0.4972375690607735,
+          "ungated_accuracy": 0.5027624309392266,
+          "ungated_macro_f1": 0.4614192583432842,
+          "note": ""
+        },
+        "matched_B": {
+          "n_eligible": 362,
+          "n_accepted": 182,
+          "n_rejected": 180,
+          "coverage": 0.5027624309392266,
+          "n_correct_accepted": 112,
+          "selective_risk": 0.3846153846153846,
+          "clean_rejection_rate": 0.4972375690607735,
+          "ungated_accuracy": 0.5027624309392266,
+          "ungated_macro_f1": 0.4614192583432842,
+          "note": ""
+        },
+        "C_better_at_matched_coverage": false,
+        "note": "Matched-B keeps the 182 highest-confidence sequences, equal to C's accepted count.",
+        "claim": "At matched accepted counts, C did not have lower selective risk than confidence-only ranking. Quality checks did not show an incremental benefit."
+      },
+      "severe": {
+        "status": "compared",
+        "n_accepted_B": 334,
+        "n_accepted_C": 5,
+        "B": {
+          "n_eligible": 362,
+          "n_accepted": 334,
+          "n_rejected": 28,
+          "coverage": 0.9226519337016574,
+          "n_correct_accepted": 139,
+          "selective_risk": 0.5838323353293413,
+          "clean_rejection_rate": 0.07734806629834254,
+          "ungated_accuracy": 0.4116022099447514,
+          "ungated_macro_f1": 0.35024928859982885,
+          "note": ""
+        },
+        "C": {
+          "n_eligible": 362,
+          "n_accepted": 5,
+          "n_rejected": 357,
+          "coverage": 0.013812154696132596,
+          "n_correct_accepted": 0,
+          "selective_risk": 1.0,
+          "clean_rejection_rate": 0.9861878453038674,
+          "ungated_accuracy": 0.4116022099447514,
+          "ungated_macro_f1": 0.35024928859982885,
+          "note": ""
+        },
+        "matched_B": {
+          "n_eligible": 362,
+          "n_accepted": 5,
+          "n_rejected": 357,
+          "coverage": 0.013812154696132596,
+          "n_correct_accepted": 3,
+          "selective_risk": 0.4,
+          "clean_rejection_rate": 0.9861878453038674,
+          "ungated_accuracy": 0.4116022099447514,
+          "ungated_macro_f1": 0.35024928859982885,
+          "note": ""
+        },
+        "C_better_at_matched_coverage": false,
+        "note": "Matched-B keeps the 5 highest-confidence sequences, equal to C's accepted count.",
+        "claim": "At matched accepted counts, C did not have lower selective risk than confidence-only ranking. Quality checks did not show an incremental benefit."
+      }
+    },
+    "darken": {
+      "mild": {
+        "status": "compared",
+        "n_accepted_B": 362,
+        "n_accepted_C": 362,
+        "B": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "matched_B": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C_better_at_matched_coverage": false,
+        "note": "Matched-B keeps the 362 highest-confidence sequences, equal to C's accepted count.",
+        "claim": "At matched accepted counts, C did not have lower selective risk than confidence-only ranking. Quality checks did not show an incremental benefit."
+      },
+      "medium": {
+        "status": "compared",
+        "n_accepted_B": 362,
+        "n_accepted_C": 362,
+        "B": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "matched_B": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C_better_at_matched_coverage": false,
+        "note": "Matched-B keeps the 362 highest-confidence sequences, equal to C's accepted count.",
+        "claim": "At matched accepted counts, C did not have lower selective risk than confidence-only ranking. Quality checks did not show an incremental benefit."
+      },
+      "severe": {
+        "status": "compared",
+        "n_accepted_B": 362,
+        "n_accepted_C": 1,
+        "B": {
+          "n_eligible": 362,
+          "n_accepted": 362,
+          "n_rejected": 0,
+          "coverage": 1.0,
+          "n_correct_accepted": 74,
+          "selective_risk": 0.7955801104972375,
+          "clean_rejection_rate": 0.0,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C": {
+          "n_eligible": 362,
+          "n_accepted": 1,
+          "n_rejected": 361,
+          "coverage": 0.0027624309392265192,
+          "n_correct_accepted": 1,
+          "selective_risk": 0.0,
+          "clean_rejection_rate": 0.9972375690607734,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "matched_B": {
+          "n_eligible": 362,
+          "n_accepted": 1,
+          "n_rejected": 361,
+          "coverage": 0.0027624309392265192,
+          "n_correct_accepted": 0,
+          "selective_risk": 1.0,
+          "clean_rejection_rate": 0.9972375690607734,
+          "ungated_accuracy": 0.20441988950276244,
+          "ungated_macro_f1": 0.04849279161205767,
+          "note": ""
+        },
+        "C_better_at_matched_coverage": true,
+        "note": "Matched-B keeps the 1 highest-confidence sequences, equal to C's accepted count.",
+        "claim": "At matched accepted counts, C had lower selective risk than a confidence-only ranking. This is still not a reliability guarantee."
+      }
+    }
+  },
+  "disclaimer": "Corruptions are software stress tests, not verified real-world sensor failure models. Sequence-level metrics are primary. This experiment does not claim unseen-material generalization from a sequence-only split. Quality checks are ordinary input validation, not a novel tactile reliability method."
+}

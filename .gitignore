@@ -63,3 +63,25 @@ reports/**/test_sequences_corrupted.csv
 reports/**/test_sequences_clean.csv
 reports/**/val_sequences.csv
 reports/**/all.csv
+reports/category/extract.json
+reports/category/extract_provenance.json
+reports/category/manifest.csv
+reports/category/splits/train.csv
+reports/category/splits/val.csv
+reports/category/splits/test.csv
+
+# Demo runtime image copies / thumbnails (RCT pixels stay local)
+reports/demo/**/*.png
+reports/demo/**/*.jpg
+reports/demo/**/*.jpeg
+reports/demo/**/*.webp
+reports/demo/**/frames/
+
+# Replay per-episode dumps and caches (compact summaries are committed)
+reports/replay/cache/
+reports/replay/episodes_val.json
+reports/replay/episodes_test.json
+reports/replay/**/*.jsonl
+
+reports/replay_budgeted/cache/
+reports/replay_budgeted/details/

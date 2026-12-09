@@ -23,24 +23,17 @@ This audit records what was actually inspected. It does not invent archive inter
 
 RCT is prior work on contact-sequence leakage and sensor/material generalization. TouchGuard is a separate feasibility study of prediction / abstention / reacquisition. It does not claim RCT's results, novelty, or industrial validation.
 
-## Figshare archive (not downloaded)
+## Figshare archive (opened 2026-11-01)
 
-Inspected in a browser on 2026-11-01:
+Browser download of `rct_dataset.zip` completed locally. Non-browser GET remains WAF-blocked (HTTP 403). The zip was moved to `data/raw/rct_dataset.zip` on D: (not committed).
 
-- Item title: `RCT Dataser for CoRL Review` (spelling as published).
-- Description: `Entire dataset file.`
-- File name: `rct_dataset.zip`
-- File id in the URL: `65037834`
-- Reported size: **9.23 GB**
-- Figshare type: dataset / Intelligent robotics
-- License badge: CC BY 4.0
-- Preview: Figshare displayed “Sorry, we can't preview this file”
-- Public Figshare search API did not return this private item
-- Direct HTML fetch without a browser was WAF-challenged (HTTP 202 / 403)
-
-Because the only published download is a **9.23 GB** zip, TouchGuard does **not** download it automatically. `python -m touchguard figshare-command` prints the file id, published MD5, and item page; it does not fetch the archive.
-
-**BLOCKED for full-archive evaluation:** the zip was not opened, so `material_categories.json`, TVL `train.csv`/`test.csv`, force `.txt` schemas, and the complete 122-material tree were not inspected as files on disk.
+- File id: `65037834`
+- Actual size: **9,905,561,734 bytes** (9.2253 GiB)
+- Local MD5: `96ea9966d9e203fd8f1acbbf029985f6` (matches published MD5)
+- Zip entries: 77,004; catalog `rct_dataset/material_categories.json`; 29,279 contact PNGs; 122 `material_*` directories; sensors 1–3; positions 1–18
+- Contact names in the opened zip: `depth_106.8.png` and `depth_107.png` (integer and dotted stems)
+- Official list catalog is 216 Musterkiste entries with `id`, `id_short`, `top_category`. Directory `material_070020` has no matching list id and was left unlabeled.
+- Category evaluation after a sequence-disjoint split was **blocked** because 33 exact-image MD5 groups (6 sequences) crossed splits. See `docs/category_feasibility_report.md`.
 
 ## Files actually inspected
 
@@ -138,15 +131,14 @@ A contact sequence identifier, consistent with RCT's `(material, position, senso
 
 ## Missing information / concrete blockers
 
-1. **Full archive not opened** (size > 2 GB; download is opt-in). Cannot count real files, verify `material_categories.json`, or train on 122 materials.
-2. **No public per-file Figshare listing** besides `rct_dataset.zip`.
-3. **Force-file schema unverified** for the zip (only the website `z`/`f` arrays).
-4. **Category labels unavailable** without the catalog JSON → default category task is blocked on the public subset.
-5. Website demo frames are **WebP conversions**, not the released PNGs used in RCT training CSVs.
+1. **Exact-image copies exist across some contact sequences.** The blocked sequence-only split is archived in `reports/category/blocked_sequence_split/`. The current split assigns duplicate-connected sequence components together; this prevents known MD5 leakage but does not make materials independent.
+2. **Force `.txt` schema still unused.** Contact-frame features do not include force. The adapter does not guess a txt layout.
+3. **Directory `material_070020`** has no matching `id` / `id_short` in official `material_categories.json` (240 unlabeled frames). No substitute mapping was invented.
+4. Website demo frames remain **WebP conversions**, not the released PNGs.
 
 ## What TouchGuard will and will not do
 
-- DONE: inspect public code, paper, project page, Figshare item metadata, and (after `download-demo`) the one public material.
-- NOT RUN: download or unzip `rct_dataset.zip`.
-- BLOCKED: 7-class material-category experiment until the catalog JSON and a multi-material image tree are local.
-- Fallback task, only if a real local subset exists: **contact-position classification** using directory identifiers, sequence-disjoint splits. This is not unseen-material generalization.
+- DONE: inspect public code, paper, project page, Figshare item metadata, the public demo material, and the checksum-matched Figshare zip.
+- DONE: extract catalog + contact frames + force txt to `data/rct` on D: (not committed).
+- DONE: 7-class held-out A/B/C evaluation on duplicate-connected sequence components (see `docs/category_feasibility_report.md`). Gate C did not beat B on clean test sequences.
+- Fallback already recorded: demo-stage **contact-position classification** on one public material. That is not category recognition and not unseen-material generalization.

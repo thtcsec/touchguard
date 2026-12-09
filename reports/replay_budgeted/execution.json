@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-03",
+  "commands": [
+    "python -m touchguard.budgeted_replay",
+    "python -m pytest -q",
+    "python -m touchguard serve-demo --port 8503"
+  ],
+  "initial_execution_seconds": 101.85168339998927,
+  "cached_reporting_seconds": 2.9888917000207584,
+  "test_comparison": "NOT RUN: NO_CANDIDATE",
+  "random_controls": "NOT RUN",
+  "hashes": {
+    "src\\touchguard\\budgeted_replay.py": "b7e8aa8cddae1860fd8e1360de91205645dae57e24f5f6b6eb10f14879714582",
+    "docs\\budgeted_trigger_protocol.md": "874336e782e9ed02bf8086435673d18d58d1d99719714e9f9d1196506bdc0906",
+    "reports\\replay_budgeted\\chosen_config.json": "ee90e9b4315ebfe79c3ee413da2e02ad20b89dff9618f2e758e11dbaf0cc8582",
+    "reports\\replay_budgeted\\selection_lock.json": "ab14cce1f89f73b684d68969aaa8e96c3a7d35c4fa06ec16dc9ddedd6f860301",
+    "reports\\replay_budgeted\\validation.json": "2651d0639831dc05d74d7120294ac6406a713a5f30958cec45f4a0fa499f1594"
+  },
+  "browser_checked": [
+    "/budgeted",
+    "/replay"
+  ],
+  "score_cache": "local and ignored"
+}

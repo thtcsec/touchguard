@@ -1,0 +1,101 @@
+{
+  "protocol": "docs/replay_protocol.md",
+  "seed": 42,
+  "splits": {
+    "val": {
+      "split": "val",
+      "seed": 42,
+      "pairing": "greedy_matching_sha256_seed_sequence",
+      "label_blind": true,
+      "score_blind": true,
+      "n_sequences_in_split": 363,
+      "n_materials_in_split": 114,
+      "n_components_in_split": 362,
+      "n_episodes": 97,
+      "n_paired_sequences": 194,
+      "n_unpaired_sequences": 169,
+      "exclusion_counts": {
+        "singleton_material_sensor": 146,
+        "leftover_after_matching": 23,
+        "group_no_valid_pair": 0
+      },
+      "episodes_per_label": {
+        "Plastic_Rubber": 23,
+        "Paper_Cardboard": 32,
+        "Crafts": 4,
+        "Metal": 20,
+        "Small_Items": 2,
+        "Wood_Bamboo_Cork": 7,
+        "Textiles_Leather": 9
+      },
+      "episodes_per_sensor": {
+        "1": 33,
+        "2": 31,
+        "3": 33
+      },
+      "unpaired_reason_counts": {
+        "singleton_material_sensor": 146,
+        "leftover_after_matching": 23
+      },
+      "material_identity_note": "material_id is the RCT catalog directory identifier, not a unique specimen UUID.",
+      "sequence_overlap_within_episodes": [],
+      "component_overlap_within_episodes": [],
+      "sparse_labels": [
+        "Crafts",
+        "Small_Items"
+      ],
+      "cohort_limitation": "Eligible episodes are a matching subset of the split. The original full-split sequence evaluation remains a separate baseline."
+    },
+    "test": {
+      "split": "test",
+      "seed": 42,
+      "pairing": "greedy_matching_sha256_seed_sequence",
+      "label_blind": true,
+      "score_blind": true,
+      "n_sequences_in_split": 362,
+      "n_materials_in_split": 117,
+      "n_components_in_split": 362,
+      "n_episodes": 101,
+      "n_paired_sequences": 202,
+      "n_unpaired_sequences": 160,
+      "exclusion_counts": {
+        "singleton_material_sensor": 143,
+        "leftover_after_matching": 17
+      },
+      "episodes_per_label": {
+        "Metal": 25,
+        "Plastic_Rubber": 26,
+        "Paper_Cardboard": 32,
+        "Textiles_Leather": 8,
+        "Wood_Bamboo_Cork": 5,
+        "Small_Items": 2,
+        "Crafts": 3
+      },
+      "episodes_per_sensor": {
+        "1": 36,
+        "2": 32,
+        "3": 33
+      },
+      "unpaired_reason_counts": {
+        "singleton_material_sensor": 143,
+        "leftover_after_matching": 17
+      },
+      "material_identity_note": "material_id is the RCT catalog directory identifier, not a unique specimen UUID.",
+      "sequence_overlap_within_episodes": [],
+      "component_overlap_within_episodes": [],
+      "sparse_labels": [
+        "Small_Items",
+        "Crafts"
+      ],
+      "cohort_limitation": "Eligible episodes are a matching subset of the split. The original full-split sequence evaluation remains a separate baseline."
+    }
+  },
+  "cross_split_sequence_overlap": {
+    "val_test": []
+  },
+  "cross_split_component_overlap": {
+    "val_test": []
+  },
+  "test_uses_train_sequences": [],
+  "test_uses_train_components": []
+}

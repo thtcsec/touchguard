@@ -1,0 +1,35 @@
+{
+  "checked": [
+    {
+      "sequence_id": "0700000__p1__s2",
+      "category": "Paper_Cardboard",
+      "decision": "ABSTAIN",
+      "flags": []
+    },
+    {
+      "sequence_id": "0700000__p2__s1",
+      "category": "Plastic_Rubber",
+      "decision": "ABSTAIN",
+      "flags": []
+    },
+    {
+      "sequence_id": "0700000__p4__s1",
+      "category": "Plastic_Rubber",
+      "decision": "ABSTAIN",
+      "flags": []
+    },
+    {
+      "sequence_id": "0700170__p3__s2",
+      "category": "Plastic_Rubber",
+      "decision": "ACCEPT",
+      "flags": []
+    },
+    {
+      "sequence_id": "0700720__p2__s3",
+      "category": "Wood_Bamboo_Cork",
+      "decision": "ABSTAIN",
+      "flags": []
+    }
+  ],
+  "agrees_with_saved_raw_confidence_atol": 1e-07
+}

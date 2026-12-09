@@ -1,0 +1,59 @@
+{
+  "head_scores": {
+    "incumbent": {
+      "validation": {
+        "accuracy": 0.37037037037037035,
+        "macro_f1": 0.26376957674831125
+      },
+      "test": {
+        "accuracy": 0.4246987951807229,
+        "macro_f1": 0.3555891326840281
+      }
+    },
+    "linear_svm": {
+      "validation": {
+        "accuracy": 0.36182336182336183,
+        "macro_f1": 0.2679339980472559
+      },
+      "test": {
+        "accuracy": 0.41566265060240964,
+        "macro_f1": 0.3221627063929033
+      }
+    }
+  },
+  "retained": "incumbent",
+  "validation_challenger": "linear_svm",
+  "probability_table_sha256": "9b32a924348832c16c984a827cd75e0225010787e24e6efe2aada27934afcf4c",
+  "calibration": [
+    {
+      "ece": 0.23695960561685966,
+      "error_auroc": 0.6235564962311091
+    },
+    {
+      "ece": 0.07780277044805375,
+      "error_auroc": 0.6014258661022612
+    }
+  ],
+  "selected_coverage": 0.32831325301204817,
+  "selected_risk": 0.45871559633027525,
+  "cpu_failed_catalogs": [
+    "0701710",
+    "0701890",
+    "0710200",
+    "0710510"
+  ],
+  "sparsh_failed_catalogs": [
+    "0701290",
+    "0701340",
+    "0701890",
+    "0710510",
+    "0710580"
+  ],
+  "shared_failed_catalogs": [
+    "0701890",
+    "0710510"
+  ],
+  "sparsh_failures_all_closer_to_other_class": true,
+  "metal_failures": 2,
+  "reproduction_evidence_sha256": "22880cb6c66a20f26ba5d55ed6a7199a139a1406983b6d790e11c2a9cafb45b4"
+}

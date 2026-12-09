@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 from touchguard.config import QualityConfig
 from touchguard.metrics import threshold_for_target_coverage
@@ -48,3 +50,19 @@ def calibrate_confidence_threshold(
     accepted = sum(1 for c in val_confidences if c >= threshold)
     achieved = accepted / len(val_confidences) if val_confidences else 0.0
     return threshold, achieved
+
+
+def load_gate_dir(gates_dir: Path) -> tuple[GateConfig, dict]:
+    """Load the frozen validation gate. Refuses a gate fitted on test."""
+    raw = json.loads((Path(gates_dir) / "gate.json").read_text(encoding="utf-8"))
+    if raw.get("fitted_on_split") == "test":
+        raise RuntimeError("Gate was fitted on test; refusing inference")
+    quality_raw = raw.get("quality") or {}
+    gate = GateConfig(
+        confidence_threshold=float(raw["confidence_threshold"]),
+        target_clean_coverage=float(raw["target_clean_coverage"]),
+        achieved_val_coverage=float(raw.get("achieved_val_coverage") or 0.0),
+        quality=QualityConfig(**quality_raw),
+        fitted_on_split=str(raw.get("fitted_on_split") or "UNKNOWN"),
+    )
+    return gate, raw

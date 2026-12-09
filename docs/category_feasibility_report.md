@@ -1,116 +1,201 @@
 # TouchGuard category feasibility report
 
 Date: 2026-11-01. This report is the real-archive category experiment.
+The previous `docs/feasibility_report.md` and `reports/` outputs remain the demo-only stage.
+The blocked sequence-only split audit is preserved under `reports/category/blocked_sequence_split/`.
 
-The previous `docs/feasibility_report.md` and `reports/` outputs remain the **demo-only** stage and were not overwritten.
-
-Working title context: TouchGuard — predict or abstain/reacquire on tactile contact sequences. This is a software study on public RCT data. No robot, partner, UI, or competition document.
+Working title context: TouchGuard — predict or abstain/reacquire on tactile contact sequences.
+This is a software study on public RCT data. No robot, partner, UI, or competition document.
 
 ## Final verdict
 
-- **Pipeline feasibility:** **YES.** The sequence-disjoint baseline, A/B/C gates, synthetic corruptions, majority/balanced-random references, matched-coverage B vs C comparison, and FAILED deployment-readiness check are implemented and covered by tests (`21 passed`).
-- **Category-model usefulness:** **NOT EVALUATED.** The official RCT archive did not finish downloading, so no `material_categories.json` or multi-material contact frames were opened.
-- **Incremental benefit of C over B:** **NOT EVALUATED** on real category labels. The demo-only stage previously showed no benefit; that result is not reused as a category-task result.
-- **Enough evidence to justify a competition proposal:** **NO.** A negative/blocked archive outcome is not a substitute for a valid category experiment.
+- **Pipeline feasibility:** YES.
+- **Category-model usefulness:** YES, limited.
+- **Incremental benefit of C over B:** NO.
+- **Enough evidence to justify a competition proposal:** **NOT YET**. There is a working pipeline and a category signal, but this is one bounded offline experiment on public data. It is not enough to justify writing a competition proposal in this round.
+- **Method-effectiveness decision:** **CONDITIONAL GO** (a verified download or passing tests alone do not establish method effectiveness).
 
-Quality checks in gate C remain ordinary input validation (unreadable / near-black / extremely blurred frames). They are not a novel tactile reliability method.
+Quality checks in gate C are ordinary input validation (unreadable / near-black / extremely blurred frames). They are not a novel tactile reliability method.
 
-## Archive access — BLOCKED
+## Archive access
 
-Official source, verified on 2026-11-01 before download:
+- Official URL: `https://figshare.com/ndownloader/files/65037834`
+- Local path: `D:\tu_projects\touchguard\data\raw\rct_dataset.zip`
+- Size: 9905561734 bytes (9.2253 GiB)
+- Published MD5: `96ea9966d9e203fd8f1acbbf029985f6`
+- Local MD5: `96ea9966d9e203fd8f1acbbf029985f6`
+- Publisher checksum match: True
+- Status: REUSED_EXTRACT — Reused extracted files match provenance from a successfully verified archive.
+- Extract provenance: OK — Reused extracted files match provenance from a successfully verified archive.
+- Official verified extract: True
 
-| Item | Value |
-|---|---|
-| Project page | https://faerber-lab.github.io/RCT/ |
-| Figshare item (as listed by RCT) | https://figshare.com/s/a5ed417ba6602ccad0f6 |
-| File | `rct_dataset.zip`, Figshare id `65037834` |
-| Reported size | 9.23 GB |
-| Published MD5 | `96ea9966d9e203fd8f1acbbf029985f6` |
-| License | CC BY 4.0 |
+## Zip inspection (before extraction)
 
-Disk before download: **D: 109 GB free**, **C: ~47–52 GB free**. Space was sufficient.
+- Entries: 77004
+- Catalog members: ['rct_dataset/material_categories.json']
+- Contact image members: 29279
+- Force txt members: 3654
+- CSV members: 82 (41 AppleDouble `__MACOSX` entries)
+- Material directories named in the zip: 122
+- Sensor IDs in paths: ['1', '2', '3']
+- Position IDs in paths: ['1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '2', '3', '4', '5', '6', '7', '8', '9']
+- Suffix counts: `{".csv": 82, ".ds_store": 4, ".jpg": 244, ".json": 3692, ".jsonl": 4, ".md": 2, ".png": 59540, ".txt": 3654, "<none>": 4893}`
 
-What actually happened:
-
-1. `curl.exe -4` HEAD/GET to the official ndownloader URL returns **HTTP 403** from AWS WAF (`awselb/2.0`, 520-byte HTML). Resume (`Range`) is also 403. Non-browser clients cannot fetch the zip.
-2. A browser download was used after CLI WAF failure. Two incomplete files remained in the local Downloads folder (~1.90 GiB and ~1.57 GiB). Last growth observed 2026-11-01 16:26:34 local; no further size change through 16:32:20. Those partials are kept locally and are not in this repository.
-3. **Publisher checksum:** not run. The partial files are locked and incomplete. A local MD5 of a truncated zip would not be claimed as Figshare verification.
-4. **Zip inspection:** not possible. The ZIP central directory is at the end of the file; incomplete objects cannot be listed or selectively extracted.
-5. Therefore **no official category mapping, material counts, sensor IDs, or sequence IDs were read from the archive.** Category labels were not inferred from filenames.
-
-Status: **BLOCKED** on access/integrity. Recorded in `reports/category/archive_verify.json`.
+Category labels were taken only from `material_categories.json` inside the archive. Filenames were not used as class names.
 
 ## Dataset / subset
 
-Not constructed. Prefer-all-categories filtering, exclusions, and imbalance disclosure require the catalog JSON inside the zip.
+- Layout: archive
+- Frames scanned: 29279
+- Sequences: 1832
+- Materials: 122
+- Sensors: 3
+- Positions: 18
+- Categories present after official mapping: ['Crafts', 'Metal', 'Paper_Cardboard', 'Plastic_Rubber', 'Small_Items', 'Textiles_Leather', 'Wood_Bamboo_Cork']
+- Frames with official category: 29039
+- Frames without official catalog match: 240
+- Unlabeled sequences (no official top_category): 15
+- Records kept after coverage filter: 29039
+- Records dropped (unlabeled or sparse class): 240
+- Included categories: ['Crafts', 'Metal', 'Paper_Cardboard', 'Plastic_Rubber', 'Small_Items', 'Textiles_Leather', 'Wood_Bamboo_Cork']
+- Excluded categories: `{}`
+- Directory `material_070020` did not match an `id` / `id_short` in official `material_categories.json`; those frames were left unlabeled. No substitute mapping was invented.
+- Opened archive contact files use both `depth_107.png` and `depth_106.8.png`. The adapter accepts integer and dotted depth stems from those inspected names.
 
-Author-reported RCT totals (project page, not re-counted from files): 29,279 frames, 122 materials, 7 top-level categories, 1,832 contact sequences, 3 DIGIT sensors. Those numbers are **not** treated as an on-disk audit.
+## Splits (duplicate-connected sequence components)
 
-## Splits, model, gates, A/B/C
+Unit: connected component of contact sequences that share any non-null exact-file MD5, including transitive links. Every frame in a sequence and every sequence in a component is assigned to one split.
+These groups prevent known exact-duplicate leakage; they do **not** establish independence between materials or eliminate all possible similarities.
+**This experiment does not test unseen-material generalization.**
 
-**NOT RUN** on real category data. The held-out test set was never opened because there was no split.
+- Components: 1809
+- Linked (multi-sequence) components: 7
+- Size histogram: `{"1": 1802, "2": 6, "3": 1}`
+- Achieved proportions: `{"target": {"train": 0.6, "val": 0.2, "test": 0.2}, "frames": {"train": 0.6007, "val": 0.1999, "test": 0.1994}, "sequences": {"train": 0.601, "val": 0.1998, "test": 0.1992}, "components": {"train": 0.5998, "val": 0.2001, "test": 0.2001}}`
+- Class coverage: `{"train": {"present": ["Crafts", "Metal", "Paper_Cardboard", "Plastic_Rubber", "Small_Items", "Textiles_Leather", "Wood_Bamboo_Cork"], "missing": []}, "val": {"present": ["Crafts", "Metal", "Paper_Cardboard", "Plastic_Rubber", "Small_Items", "Textiles_Leather", "Wood_Bamboo_Cork"], "missing": []}, "test": {"present": ["Crafts", "Metal", "Paper_Cardboard", "Plastic_Rubber", "Small_Items", "Textiles_Leather", "Wood_Bamboo_Cork"], "missing": []}}`
 
-The code path that would have run, once a verified zip exists:
+| Split | Frames | Sequences | Components | Materials | Sensors | Labels |
+|---|---:|---:|---:|---:|---:|---:|
+| train | 17444 | 1092 | 1085 | 121 | 3 | 7 |
+| val | 5805 | 363 | 362 | 114 | 3 | 7 |
+| test | 5790 | 362 | 362 | 117 | 3 | 7 |
 
-```text
-python -m touchguard verify-archive --zip data/raw/rct_dataset.zip
-python -m touchguard inspect-zip --zip data/raw/rct_dataset.zip --out reports/category/zip_listing.json
-python -m touchguard extract-archive --zip data/raw/rct_dataset.zip --dest data/rct --out reports/category/extract.json
-python -m touchguard run-category --zip data/raw/rct_dataset.zip --extract-dir data/rct --work reports/category --report docs/category_feasibility_report.md
+- Sequence overlap: `{"train_val": [], "train_test": [], "val_test": []}`
+- Component overlap: `{"train_val": [], "train_test": [], "val_test": []}`
+- Cross-split MD5 duplicates blocked: False
+- Component overlap blocked: False
+- Duplicate MD5 groups remaining: 0
+- Sequences in remaining duplicate groups: []
+- Linked component sequence IDs: `[["0700070__p1__s2", "0700070__p1__s3"], ["0701490__p4__s2", "0701490__p4__s3"], ["0701490__p8__s1", "0701490__p8__s3"], ["0710340__p3__s1", "0710340__p3__s3"], ["701440__p10__s1", "701440__p10__s2", "701440__p10__s3"], ["701440__p2__s1", "701440__p2__s3"], ["701440__p3__s1", "701440__p3__s3"]]`
+- Materials in more than one split: 121
+- Sequences per label (train): `{"Crafts": 37, "Metal": 227, "Paper_Cardboard": 367, "Plastic_Rubber": 283, "Small_Items": 26, "Textiles_Leather": 89, "Wood_Bamboo_Cork": 63}`
+- Sequences per label (val): `{"Crafts": 13, "Metal": 75, "Paper_Cardboard": 123, "Plastic_Rubber": 94, "Small_Items": 8, "Textiles_Leather": 29, "Wood_Bamboo_Cork": 21}`
+- Sequences per label (test): `{"Crafts": 13, "Metal": 74, "Paper_Cardboard": 123, "Plastic_Rubber": 94, "Small_Items": 8, "Textiles_Leather": 29, "Wood_Bamboo_Cork": 21}`
+
+## Model
+
+- Baseline: `StandardScaler + LogisticRegression` with `24x24_grayscale_pixels_plus_16bin_histogram`
+- Train seconds (features + fit): 193.31855259998702
+- Fit-only seconds: 17.02983069999027
+- Train frames / sequences: 17444 / 1092
+- No additional models were searched.
+
+## Validation gate (frozen before test)
+
+- n_val_sequences: 363
+- Coverage policy: labelled ~90% coverage comparator, **not** a reliability guarantee.
+- Confidence threshold: 0.360006186645478
+- Achieved val coverage: 0.9008264462809917
+- Deployment readiness: **NOT_CLAIMED**
+- Reasons: ['Validation is above the near-chance / confidently-wrong failure bar. This is not a deployment-ready claim.']
+- Uncertainty: Validation uses 363 sequences. Interval estimates are wide at this sample size; do not treat a single operating point as stable.
+
+If validation is unusable or the model is confidently wrong, readiness is FAILED. Hitting the coverage target does not convert that into a successful gate.
+
+## Reference predictors (sequence-level)
+
+### validation
+- Majority-class (Paper_Cardboard): accuracy 0.3388, macro-F1 0.0723
+- Class-balanced random (expected acc 0.1429): draw accuracy 0.1543, mean accuracy 0.1436, mean macro-F1 0.1195
+
+### test
+- Majority-class (Paper_Cardboard): accuracy 0.3398, macro-F1 0.0725
+- Class-balanced random (expected acc 0.1429): draw accuracy 0.1464, mean accuracy 0.1445, mean macro-F1 0.1206
+
+## Clean held-out test (untouched until after validation freeze)
+
+Chance accuracy for 7 classes is 0.143.
+If a gate accepts zero predictions, selective risk is undefined and accepted count is 0.
+
+| Gate | Coverage | Selective risk | Ungated acc | Ungated macro-F1 | Accepted | Clean reject |
+|---|---:|---:|---:|---:|---:|---:|
+| A ungated_classifier | 1.000 | 0.4834 | 0.5166 | 0.4725 | 362 | 0.000 |
+| B confidence_abstention | 0.887 | 0.4642 | 0.5166 | 0.4725 | 321 | 0.113 |
+| C quality_plus_confidence | 0.887 | 0.4642 | 0.5166 | 0.4725 | 321 | 0.113 |
+
+Matched-coverage B vs C: At matched accepted counts, C did not have lower selective risk than confidence-only ranking. Quality checks did not show an incremental benefit.
+
+The quality+confidence gate (C) did not improve selective risk over confidence-only abstention (B) on clean test sequences at the frozen validation operating point.
+
+## Synthetic corruptions (paired copies of the same test sequences)
+
+These are software stress tests, not verified sensor-failure models.
+
+| Type | Severity | Cover B | Cover C | Risk B | Risk C | Accepted C |
+|---|---|---:|---:|---:|---:|---:|
+| black | severe | 1.000 | 0.000 | 0.7956 | undefined | 0 |
+| blur | mild | 0.887 | 0.887 | 0.4704 | 0.4704 | 321 |
+| blur | medium | 0.892 | 0.503 | 0.4706 | 0.4890 | 182 |
+| blur | severe | 0.923 | 0.014 | 0.5838 | 1.0000 | 5 |
+| darken | mild | 1.000 | 1.000 | 0.7956 | 0.7956 | 362 |
+| darken | medium | 1.000 | 1.000 | 0.7956 | 0.7956 | 362 |
+| darken | severe | 1.000 | 0.003 | 0.7956 | 0.0000 | 1 |
+
+## Environment and commands
+
+```json
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "executable": "D:\\tu_projects\\touchguard\\.venv\\Scripts\\python.exe",
+  "cwd": "D:\\tu_projects\\touchguard",
+  "packages": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.3"
+  },
+  "utc_time": "2026-11-01T11:13:41.027085+00:00",
+  "disk_free_bytes_work": 97312313344,
+  "disk_free_bytes_extract": 97312313344,
+  "figshare_url": "https://figshare.com/ndownloader/files/65037834"
+}
 ```
 
-That command would:
+Commands actually run:
 
-- Extract only `material_categories.json`, contact frames, and force `.txt` (not vision/rest payloads).
-- Use official `id` / `id_short` / `top_category` mapping only.
-- Keep categories with at least 3 sequences; disclose exclusions and imbalance.
-- Build whole-sequence-disjoint train/val/test splits, audit overlaps/duplicates/class coverage, and state that the same material may appear in several splits (**not** unseen-material generalization).
-- Fit the existing 24×24 grayscale + histogram + `StandardScaler` + balanced logistic regression (no model search). Target first fit under 15 minutes.
-- Report majority-class and class-balanced random sequence-level accuracy / macro-F1 from train labels only.
-- Freeze the ~90% coverage policy on validation as a **labelled coverage-based comparator, not a reliability guarantee**.
-- Mark deployment readiness **FAILED** if validation is near chance or the model is confidently wrong, rather than treating a coverage hit as success.
-- Allow at most one validation-only corrective rerun (drop classes missing from train/val). Never tune on test.
-- Evaluate A (no gate), B (confidence abstention), C (quality + confidence) on clean data and paired synthetic corruptions, including matched-coverage B vs C. Undefined risk stays undefined at zero acceptance.
-
-None of those steps were executed on archive frames.
-
-## Tests run in this round
-
-```text
-D:\tu_projects\touchguard
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\python -m pytest -q
+```
+verify-archive --zip D:\tu_projects\touchguard\data\raw\rct_dataset.zip
+inspect --root D:\tu_projects\touchguard\data\rct\rct_dataset --categories D:\tu_projects\touchguard\data\rct\rct_dataset\material_categories.json
+manifest --root D:\tu_projects\touchguard\data\rct\rct_dataset --out D:\tu_projects\touchguard\reports\category\manifest.csv
+split --manifest D:\tu_projects\touchguard\reports\category\manifest.csv --out-dir D:\tu_projects\touchguard\reports\category\splits
+train --root D:\tu_projects\touchguard\data\rct\rct_dataset --splits D:\tu_projects\touchguard\reports\category\splits --out D:\tu_projects\touchguard\reports\category\model
+calibrate --root D:\tu_projects\touchguard\data\rct\rct_dataset --splits D:\tu_projects\touchguard\reports\category\splits --model D:\tu_projects\touchguard\reports\category\model --out D:\tu_projects\touchguard\reports\category\gates
+evaluate --root D:\tu_projects\touchguard\data\rct\rct_dataset --splits D:\tu_projects\touchguard\reports\category\splits --model D:\tu_projects\touchguard\reports\category\model --gates D:\tu_projects\touchguard\reports\category\gates --out D:\tu_projects\touchguard\reports\category\eval
+report --eval D:\tu_projects\touchguard\reports\category\eval --out D:\tu_projects\touchguard\reports\category
 ```
 
-**21 passed** (2026-11-01), including archive inspect/extract safety, majority and balanced-random references, FAILED readiness on a confidently wrong validator, matched-coverage comparison that does not reward extra rejections, and a synthetic category CLI pipeline that writes extra gate metadata without touching `reports/`.
+## Corrective rerun
 
-Demo `reports/` was not regenerated.
-
-## Environment
-
-See `reports/category/environment.json`.
-
-- Python 3.11.9
-- numpy 2.4.6, pillow 13.0.0, pandas 3.1.0, scikit-learn 1.9.1, matplotlib 3.11.2, pyyaml 6.0.3
-- Windows 10.0.26200, CPU-only
-- Actual commands: `reports/category/commands.txt`
+No corrective rerun.
 
 ## What this is not
 
-- Not a completed 7-class category result.
 - Not unseen-material generalization.
-- Not a sensor-held-out study (explicitly out of scope this round).
-- Not a foundation-model, extra-dataset, or robot result.
-- Not evidence that ordinary quality checks are a tactile reliability method.
-- Not a competition proposal.
+- Not a sensor-held-out study (not run in this round).
+- Not a foundation-model result.
+- Not industrial or robot-in-the-loop validation.
+- Not a claim that ordinary quality checks are a novel tactile reliability method.
 
-## How to unblock
-
-When Edge finishes `rct_dataset.zip` (or a complete copy is placed at `data/raw/rct_dataset.zip`):
-
-1. Confirm size is on the order of 9.23 GB.
-2. Verify MD5 `96ea9966d9e203fd8f1acbbf029985f6` before extract. If it does not match, stay BLOCKED.
-3. Inspect zip entries, then extract the category subset and run `python -m touchguard run-category`.
-4. Rewrite this report from the generated metrics; do not keep this blocked placeholder if the experiment actually runs.
-
-Until that happens, further proposal work is **not** justified.

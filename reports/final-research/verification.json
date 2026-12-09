@@ -1,0 +1,92 @@
+{
+  "same_metrics_excluding_timing": true,
+  "equal_artifact_hashes": {
+    "abstention_incumbent.csv": true,
+    "abstention_linear_svm.csv": true,
+    "catalog_errors.csv": true,
+    "incumbent.joblib": true,
+    "linear_svm.joblib": true,
+    "pairs_incumbent_test.csv": true,
+    "pairs_incumbent_val.csv": true,
+    "pairs_linear_svm_test.csv": true,
+    "pairs_linear_svm_val.csv": true,
+    "probabilities_test.csv": true,
+    "probabilities_val.csv": true,
+    "protocol_lock.json": true,
+    "routing_incumbent_test.csv": true,
+    "routing_incumbent_val.csv": true,
+    "routing_linear_svm_test.csv": true,
+    "routing_linear_svm_val.csv": true,
+    "selection_lock.json": true
+  },
+  "run_seconds": [
+    4.921003600000404,
+    4.445292199990945
+  ],
+  "fallback_audit": {
+    "sequence_id": "0701320__p1__s3",
+    "exact_embedding_match_across_two_archive_and_one_shallow_runs": true,
+    "trace": [
+      {
+        "sequence_id": "0701320__p1__s3",
+        "frame": 8,
+        "reference": 0,
+        "frame_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "rest_shape": [
+          480,
+          640,
+          3
+        ]
+      },
+      {
+        "sequence_id": "0701320__p1__s3",
+        "frame": 3,
+        "reference": 0,
+        "frame_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "rest_shape": [
+          480,
+          640,
+          3
+        ]
+      },
+      {
+        "sequence_id": "0701320__p1__s3",
+        "frame": 15,
+        "reference": 0,
+        "frame_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "rest_shape": [
+          480,
+          640,
+          3
+        ]
+      },
+      {
+        "sequence_id": "0701320__p1__s3",
+        "frame": 10,
+        "reference": 0,
+        "frame_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "rest_shape": [
+          480,
+          640,
+          3
+        ]
+      }
+    ]
+  }
+}

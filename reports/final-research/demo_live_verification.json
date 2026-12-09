@@ -1,0 +1,31 @@
+{
+  "cpu_inference_verified": [
+    {
+      "sequence_id": "0700000__p1__s2",
+      "decision": "ABSTAIN",
+      "cpu_prediction": "Paper_Cardboard"
+    },
+    {
+      "sequence_id": "0700000__p2__s1",
+      "decision": "ABSTAIN",
+      "cpu_prediction": "Plastic_Rubber"
+    },
+    {
+      "sequence_id": "0700000__p4__s1",
+      "decision": "ABSTAIN",
+      "cpu_prediction": "Plastic_Rubber"
+    },
+    {
+      "sequence_id": "0700170__p3__s2",
+      "decision": "ACCEPT",
+      "cpu_prediction": "Plastic_Rubber"
+    },
+    {
+      "sequence_id": "0700720__p2__s3",
+      "decision": "ABSTAIN",
+      "cpu_prediction": "Wood_Bamboo_Cork"
+    }
+  ],
+  "tolerance": 1e-07,
+  "saved_sparsh_provenance_in_page": true
+}

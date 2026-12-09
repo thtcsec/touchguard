@@ -1,0 +1,26 @@
+{
+  "verdict": "NO_GO",
+  "byte_identical": {
+    "contacts.csv": "a725a61b539bf23b415c2fd7994ad3795dee111a38273018f4867d816da79049",
+    "features.csv": "90249bd330f507bde61109536d5bb6d318002e8b517da4c9c2951a6da0b9a717",
+    "folds.json": "a73a3855c5ccf88ec3a797bdf5424b1c4276a474f63c6d36eb8c9664d736b933",
+    "force_image_frames.csv": "2a1a50d8688d0f308b7cfcb0989498367bcec19093a080bca2835e01de3e09d8",
+    "predictions.csv": "208ea736d902981e9d91fa5f2c9c879ae31c1db4608ad4912db6e236ae1e18d7",
+    "joint_sensor_predictions.csv": "21c3cfc82ac76e85bc4739f57f68bab967582e2e64c604c8cd4738280f12868e",
+    "models.json": "17e5a34589498b31a43835af938ce4ca2373939eb345fbfdc00f2ea6650a7049",
+    "metrics.json": "23db68417eb0951c679d63ee4b873d69a047133121a6dfd44f3ba7eaa78a10bc"
+  },
+  "fusion_inference_contacts": 1351,
+  "fusion_inference_max_abs_discrepancy": 1.2014724376507857e-07,
+  "macro_f1_recomputed_methods": [
+    "D0",
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "code_commit": "38a72c92da51fca122261ef4c50dcc2c44c0fc69"
+}

@@ -1,0 +1,13 @@
+{
+  "stage": "evaluate",
+  "wall_seconds": 19.009014100010972,
+  "code_commit": "38a72c92da51fca122261ef4c50dcc2c44c0fc69",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.4.6",
+  "pandas": "3.1.0",
+  "sklearn": "1.9.1",
+  "scipy": "1.17.1",
+  "joblib": "1.6.0",
+  "cpu_threads": 2
+}

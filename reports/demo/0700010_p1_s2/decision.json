@@ -1,0 +1,385 @@
+{
+  "schema": "touchguard.infer_sequence.v1",
+  "decision": "REACQUIRE",
+  "prediction": "Metal",
+  "class_scores": {
+    "Crafts": 0.002403222898465174,
+    "Metal": 0.35809675557538867,
+    "Paper_Cardboard": 0.3513843333348632,
+    "Plastic_Rubber": 0.2432642187923193,
+    "Small_Items": 0.0034115719427063596,
+    "Textiles_Leather": 0.029742472470388748,
+    "Wood_Bamboo_Cork": 0.01169745642982889
+  },
+  "confidence": 0.35809675557538867,
+  "confidence_note": "This confidence score is the maximum class score of the mean frame-level softmax. It is not a calibrated probability that the prediction is correct.",
+  "frozen_threshold": 0.360006186645478,
+  "threshold_fitted_on": "val",
+  "quality_fail": null,
+  "reason_codes": [
+    "below_confidence_threshold"
+  ],
+  "explanations": [
+    "Sequence confidence 0.358097 is below the frozen validation threshold 0.360006186645."
+  ],
+  "n_frames": 16,
+  "n_readable_frames": 16,
+  "ordering_rule": "depth_filename",
+  "layout": "rct_contact_frames",
+  "sequence_id": "0700010__p1__s2",
+  "material_id": "0700010",
+  "position_id": "1",
+  "sensor_id": "2",
+  "unresolved_metadata": {
+    "force_signals": "NOT PROVIDED",
+    "expected_frame_count": "NOT PROVIDED",
+    "sequence_completeness": "NOT PROVIDED",
+    "sensor_identity_verified": "NOT PROVIDED"
+  },
+  "retrospective_reference": {
+    "known_category": "Plastic_Rubber",
+    "source": "data\\rct\\rct_dataset\\material_categories.json",
+    "used_for_decision": false,
+    "note": "If present, this catalog label is shown only as retrospective reference. It is not used to compute the prediction or recommendation."
+  },
+  "gate_views": {
+    "A": {
+      "accept": true,
+      "recommend": "predict"
+    },
+    "B": {
+      "accept": false,
+      "recommend": "reacquire"
+    },
+    "C": {
+      "accept": false,
+      "recommend": "reacquire"
+    },
+    "primary": "C",
+    "note": "The exported decision uses gate C (quality checks plus the frozen confidence threshold)."
+  },
+  "inference_latency_seconds": 0.3243003000097815,
+  "latency_excludes": "model_and_gate_loading",
+  "artifacts": {
+    "model_dir": "reports\\category\\model",
+    "gates_dir": "reports\\category\\gates",
+    "hashes": {
+      "model.joblib": {
+        "sha256": "806b91238ed9f81c136df54f488606916494f8a74b50afda0bc1aa96d6af32b0",
+        "bytes": 32613
+      },
+      "train_meta.json": {
+        "sha256": "6133f53ea7f7026c73714cf6ad331f174e0155f8d17a92f84d84128eb7ea7461",
+        "bytes": 655
+      },
+      "gate.json": {
+        "sha256": "77f7a397c657357fa6a43a9831fece1280b9bdab37f57ac84bb8c328d79e42ab",
+        "bytes": 64547
+      }
+    },
+    "classes": [
+      "Crafts",
+      "Metal",
+      "Paper_Cardboard",
+      "Plastic_Rubber",
+      "Small_Items",
+      "Textiles_Leather",
+      "Wood_Bamboo_Cork"
+    ],
+    "image_size": 24,
+    "features": "24x24_grayscale_pixels_plus_16bin_histogram",
+    "model": "StandardScaler + LogisticRegression",
+    "n_train_sequences": 1092
+  },
+  "experiment_context": {
+    "status": "OK",
+    "path": "reports\\category\\eval\\eval.json",
+    "sha256": "d6dcf79a9937947d8d54897ba3ae821d7c6c0fee12c207353c98c48c89fb946d",
+    "unit": "contact_sequence",
+    "n_test_sequences": 362,
+    "ungated_accuracy": 0.5165745856353591,
+    "ungated_macro_f1": 0.4724978537179266,
+    "majority_accuracy": 0.3397790055248619,
+    "majority_class": "Paper_Cardboard",
+    "gate_B": {
+      "coverage": 0.8867403314917127,
+      "selective_risk": 0.4641744548286605,
+      "n_accepted": 321
+    },
+    "gate_C": {
+      "coverage": 0.8867403314917127,
+      "selective_risk": 0.4641744548286605,
+      "n_accepted": 321
+    },
+    "B_and_C_identical_on_clean": true,
+    "C_better_at_matched_coverage": false,
+    "black_severe_C_coverage": 0.0,
+    "black_severe_C_n_accepted": 0,
+    "black_severe_C_selective_risk": null,
+    "deployment_readiness": "NOT_CLAIMED",
+    "unseen_material_generalization": false,
+    "limitations": [
+      "Same materials may appear in train, validation, and test. This is not unseen-material generalization.",
+      "Reacquisition is recommended, not executed, and has not been shown to improve outcomes.",
+      "Synthetic corruption tests are not real sensor-failure validation.",
+      "No robot or industrial deployment validation.",
+      "Dataset checksum and model integrity checks are not proof of predictive reliability.",
+      "A PREDICT decision is gate acceptance, not a correctness claim."
+    ]
+  },
+  "illustration": null,
+  "input": {
+    "dir": "data/rct/rct_dataset/materials/material_0700010/tactile_data/position_1/sensor_2/contact_frames",
+    "n_sequences_found": 1,
+    "frames": [
+      {
+        "filename": "depth_106.5.png",
+        "frame_index": 0,
+        "sha256": "60b5bbb9e5837455b65fc494a0c2684814a296c45c6c2632a957f12e44ea57e8",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_106.6.png",
+        "frame_index": 1,
+        "sha256": "348d4daa38eab535c64c59d9e19c4e70f811cea9b211eb34c7f306aea84a1197",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_106.7.png",
+        "frame_index": 2,
+        "sha256": "cbe49ef02d75e526229530531bf4f74167811a1cd6a8fc17624f503c4893a66e",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_106.8.png",
+        "frame_index": 3,
+        "sha256": "bb2bbb405aea2403c722212f5f10f9398691b1204992cc530870b9b2e5c248f8",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_106.9.png",
+        "frame_index": 4,
+        "sha256": "63768e5e01d4e796488f67ebfbde8df7274fac2e6110ef0332272567198b7c61",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.0.png",
+        "frame_index": 5,
+        "sha256": "b2b09332c2a51f3fc30dee93b6db68b8fb305592dff1909f34ca79d2e68fb396",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.1.png",
+        "frame_index": 6,
+        "sha256": "9796a582276baf509588708add31d13f75bb48c080c9171a956540cdf9e7f150",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.2.png",
+        "frame_index": 7,
+        "sha256": "971a8ceb7626b28390c793606f1384db671e940d5e91de4031435c55e5d6ef60",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.3.png",
+        "frame_index": 8,
+        "sha256": "e8c2141ade56241bdf0bdf58b8bf5406269818256d0d32f64323d083e0fad7a6",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.4.png",
+        "frame_index": 9,
+        "sha256": "6369ca77398ad297fd948796df35ba8c8f25bf9e4272dfe1ed80116bcfac9558",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.5.png",
+        "frame_index": 10,
+        "sha256": "6f38b4a748b4546bb50bdce5b9c2bd9c025978cafb3a7596efaa994e1209fc75",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.6.png",
+        "frame_index": 11,
+        "sha256": "55ab22143e5bf65d970db90d83f7f70843115dfd8ea3a0c004c59f1b490a4496",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.7.png",
+        "frame_index": 12,
+        "sha256": "3c8e5d8508d8fbee952cfe469f30c610313b43214ff7a4d54e02383f36dce4f2",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.8.png",
+        "frame_index": 13,
+        "sha256": "12425ea06ae25e15015412ecefebaa33a41b8fd9e6f8c1291777ced86bb4dbee",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_107.9.png",
+        "frame_index": 14,
+        "sha256": "a2e0169b003da21a91a6171678675aa551e37875a6421d63965b315f2af44934",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      },
+      {
+        "filename": "depth_108.0.png",
+        "frame_index": 15,
+        "sha256": "56bbe9c9ddc82f7982726bb7151c67f5f7d9b4e22e7baee506d2dbe15cd9e326",
+        "width": 640,
+        "height": 480,
+        "format": "PNG",
+        "readable": true,
+        "error": null
+      }
+    ],
+    "input_hashes": [
+      {
+        "filename": "depth_106.5.png",
+        "sha256": "60b5bbb9e5837455b65fc494a0c2684814a296c45c6c2632a957f12e44ea57e8",
+        "bytes": 312213
+      },
+      {
+        "filename": "depth_106.6.png",
+        "sha256": "348d4daa38eab535c64c59d9e19c4e70f811cea9b211eb34c7f306aea84a1197",
+        "bytes": 312340
+      },
+      {
+        "filename": "depth_106.7.png",
+        "sha256": "cbe49ef02d75e526229530531bf4f74167811a1cd6a8fc17624f503c4893a66e",
+        "bytes": 311757
+      },
+      {
+        "filename": "depth_106.8.png",
+        "sha256": "bb2bbb405aea2403c722212f5f10f9398691b1204992cc530870b9b2e5c248f8",
+        "bytes": 312376
+      },
+      {
+        "filename": "depth_106.9.png",
+        "sha256": "63768e5e01d4e796488f67ebfbde8df7274fac2e6110ef0332272567198b7c61",
+        "bytes": 312637
+      },
+      {
+        "filename": "depth_107.0.png",
+        "sha256": "b2b09332c2a51f3fc30dee93b6db68b8fb305592dff1909f34ca79d2e68fb396",
+        "bytes": 312017
+      },
+      {
+        "filename": "depth_107.1.png",
+        "sha256": "9796a582276baf509588708add31d13f75bb48c080c9171a956540cdf9e7f150",
+        "bytes": 312116
+      },
+      {
+        "filename": "depth_107.2.png",
+        "sha256": "971a8ceb7626b28390c793606f1384db671e940d5e91de4031435c55e5d6ef60",
+        "bytes": 311943
+      },
+      {
+        "filename": "depth_107.3.png",
+        "sha256": "e8c2141ade56241bdf0bdf58b8bf5406269818256d0d32f64323d083e0fad7a6",
+        "bytes": 312121
+      },
+      {
+        "filename": "depth_107.4.png",
+        "sha256": "6369ca77398ad297fd948796df35ba8c8f25bf9e4272dfe1ed80116bcfac9558",
+        "bytes": 311609
+      },
+      {
+        "filename": "depth_107.5.png",
+        "sha256": "6f38b4a748b4546bb50bdce5b9c2bd9c025978cafb3a7596efaa994e1209fc75",
+        "bytes": 312140
+      },
+      {
+        "filename": "depth_107.6.png",
+        "sha256": "55ab22143e5bf65d970db90d83f7f70843115dfd8ea3a0c004c59f1b490a4496",
+        "bytes": 312052
+      },
+      {
+        "filename": "depth_107.7.png",
+        "sha256": "3c8e5d8508d8fbee952cfe469f30c610313b43214ff7a4d54e02383f36dce4f2",
+        "bytes": 311981
+      },
+      {
+        "filename": "depth_107.8.png",
+        "sha256": "12425ea06ae25e15015412ecefebaa33a41b8fd9e6f8c1291777ced86bb4dbee",
+        "bytes": 311858
+      },
+      {
+        "filename": "depth_107.9.png",
+        "sha256": "a2e0169b003da21a91a6171678675aa551e37875a6421d63965b315f2af44934",
+        "bytes": 311925
+      },
+      {
+        "filename": "depth_108.0.png",
+        "sha256": "56bbe9c9ddc82f7982726bb7151c67f5f7d9b4e22e7baee506d2dbe15cd9e326",
+        "bytes": 312251
+      }
+    ],
+    "raw_inputs_modified": false
+  },
+  "notes": {
+    "predict": "PREDICT means the configured quality-and-confidence gate accepted this input. Acceptance does not establish that the prediction is correct.",
+    "reacquire": "REACQUIRE is a recommendation to obtain another contact. It is not an executed robot action and has not been shown to improve outcomes.",
+    "input_error": "The sequence could not be processed. No class prediction was produced."
+  }
+}

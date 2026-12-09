@@ -1,0 +1,13 @@
+{
+  "stage": "freeze",
+  "wall_seconds": 9.923112399992533,
+  "code_commit": "360ca6e2646a512cc692891d234d9bd5012efde7",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.4.6",
+  "pandas": "3.1.0",
+  "sklearn": "1.9.1",
+  "scipy": "1.17.1",
+  "joblib": "1.6.0",
+  "cpu_threads": 2
+}

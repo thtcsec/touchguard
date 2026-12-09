@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TouchGuard sequence report</title>
+<style>
+html { color-scheme: light; background: #fff; }
+body { font-family: Segoe UI, Helvetica, Arial, sans-serif; margin: 1.5rem; color: #222; background: #fff; max-width: 900px; }
+h1 { margin-bottom: 0.2rem; }
+.decision { font-size: 1.4rem; font-weight: 700; color: #1d4f91; }
+.note, .warn { background: #f4f4f4; padding: 0.8rem 1rem; }
+.warn { background: #f8efe6; }
+table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; }
+td, th { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; }
+code { font-size: 0.9em; }
+.frames { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.frames img { width: 96px; height: 96px; object-fit: contain; background: #111; }
+figcaption { font-size: 0.75rem; }
+details { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>TouchGuard</h1>
+<p>Offline tactile predict / abstain / reacquire report. No robot action. Not a safety certification.</p>
+
+<p class="decision">Recommendation: PREDICT</p>
+<table>
+<tr><th>Predicted category</th><td>Plastic_Rubber</td></tr>
+<tr><th>Confidence score</th><td>0.674706</td></tr>
+<tr><th>Frozen threshold</th><td>0.360006186645478</td></tr>
+<tr><th>Quality fail</th><td>none</td></tr>
+<tr><th>Frames</th><td>16 readable / 16 listed</td></tr>
+<tr><th>Sequence id</th><td>0700050__p2__s2</td></tr>
+<tr><th>Inference latency (s)</th><td>0.3401358000119217</td></tr>
+<tr><th>Retrospective catalog label</th><td>Plastic_Rubber</td></tr>
+</table>
+<p class="note">This confidence score is the maximum class score of the mean frame-level softmax. It is not a calibrated probability that the prediction is correct.</p>
+<p class="warn">PREDICT means the configured quality-and-confidence gate accepted this input. Acceptance does not establish that the prediction is correct.</p>
+<h2>Why</h2>
+<ul><li><code>gate_accepted</code></li></ul>
+<p>Quality checks passed and confidence met the frozen threshold. This is gate acceptance, not a correctness guarantee.</p>
+<h2>Class scores</h2>
+<table><tr><th>Category</th><th>Mean softmax</th></tr><tr><td>Crafts</td><td>0.000001</td></tr><tr><td>Metal</td><td>0.303701</td></tr><tr><td>Paper_Cardboard</td><td>0.001151</td></tr><tr><td>Plastic_Rubber</td><td>0.674706</td></tr><tr><td>Small_Items</td><td>0.000159</td></tr><tr><td>Textiles_Leather</td><td>0.020282</td></tr><tr><td>Wood_Bamboo_Cork</td><td>0.000000</td></tr></table>
+
+<h2>Recorded experiment context</h2>
+<ul><li>Ungated accuracy: 0.5166 on 362 test sequences</li><li>Ungated macro-F1: 0.4725</li><li>Majority-class accuracy: 0.3398 (Paper_Cardboard)</li><li>Clean B coverage 0.8867403314917127 / C coverage 0.8867403314917127 (identical on this recorded clean test: True)</li><li>Deployment readiness: NOT_CLAIMED</li></ul>
+<ul><li>Same materials may appear in train, validation, and test. This is not unseen-material generalization.</li><li>Reacquisition is recommended, not executed, and has not been shown to improve outcomes.</li><li>Synthetic corruption tests are not real sensor-failure validation.</li><li>No robot or industrial deployment validation.</li><li>Dataset checksum and model integrity checks are not proof of predictive reliability.</li><li>A PREDICT decision is gate acceptance, not a correctness claim.</li></ul>
+<details>
+<summary>Evidence and provenance</summary>
+<table>
+<tr><th>Model / gate files</th><th>SHA-256</th></tr>
+<tr><td>model.joblib</td><td><code>806b91238ed9f81c136df54f488606916494f8a74b50afda0bc1aa96d6af32b0</code></td></tr><tr><td>train_meta.json</td><td><code>6133f53ea7f7026c73714cf6ad331f174e0155f8d17a92f84d84128eb7ea7461</code></td></tr><tr><td>gate.json</td><td><code>77f7a397c657357fa6a43a9831fece1280b9bdab37f57ac84bb8c328d79e42ab</code></td></tr>
+</table>
+<pre>{
+  &quot;gate_views&quot;: {
+    &quot;A&quot;: {
+      &quot;accept&quot;: true,
+      &quot;recommend&quot;: &quot;predict&quot;
+    },
+    &quot;B&quot;: {
+      &quot;accept&quot;: true,
+      &quot;recommend&quot;: &quot;predict&quot;
+    },
+    &quot;C&quot;: {
+      &quot;accept&quot;: true,
+      &quot;recommend&quot;: &quot;predict&quot;
+    },
+    &quot;primary&quot;: &quot;C&quot;,
+    &quot;note&quot;: &quot;The exported decision uses gate C (quality checks plus the frozen confidence threshold).&quot;
+  },
+  &quot;unresolved_metadata&quot;: {
+    &quot;force_signals&quot;: &quot;NOT PROVIDED&quot;,
+    &quot;expected_frame_count&quot;: &quot;NOT PROVIDED&quot;,
+    &quot;sequence_completeness&quot;: &quot;NOT PROVIDED&quot;,
+    &quot;sensor_identity_verified&quot;: &quot;NOT PROVIDED&quot;
+  },
+  &quot;artifacts&quot;: {
+    &quot;model_dir&quot;: &quot;reports\\category\\model&quot;,
+    &quot;gates_dir&quot;: &quot;reports\\category\\gates&quot;,
+    &quot;hashes&quot;: {
+      &quot;model.joblib&quot;: {
+        &quot;sha256&quot;: &quot;806b91238ed9f81c136df54f488606916494f8a74b50afda0bc1aa96d6af32b0&quot;,
+        &quot;bytes&quot;: 32613
+      },
+      &quot;train_meta.json&quot;: {
+        &quot;sha256&quot;: &quot;6133f53ea7f7026c73714cf6ad331f174e0155f8d17a92f84d84128eb7ea7461&quot;,
+        &quot;bytes&quot;: 655
+      },
+      &quot;gate.json&quot;: {
+        &quot;sha256&quot;: &quot;77f7a397c657357fa6a43a9831fece1280b9bdab37f57ac84bb8c328d79e42ab&quot;,
+        &quot;bytes&quot;: 64547
+      }
+    },
+    &quot;classes&quot;: [
+      &quot;Crafts&quot;,
+      &quot;Metal&quot;,
+      &quot;Paper_Cardboard&quot;,
+      &quot;Plastic_Rubber&quot;,
+      &quot;Small_Items&quot;,
+      &quot;Textiles_Leather&quot;,
+      &quot;Wood_Bamboo_Cork&quot;
+    ],
+    &quot;image_size&quot;: 24,
+    &quot;features&quot;: &quot;24x24_grayscale_pixels_plus_16bin_histogram&quot;,
+    &quot;model&quot;: &quot;StandardScaler + LogisticRegression&quot;,
+    &quot;n_train_sequences&quot;: 1092
+  },
+  &quot;input&quot;: {
+    &quot;dir&quot;: &quot;data/rct/rct_dataset/materials/material_0700050/tactile_data/position_2/sensor_2/contact_frames&quot;,
+    &quot;n_sequences_found&quot;: 1,
+    &quot;frames&quot;: [
+      {
+        &quot;filename&quot;: &quot;depth_104.5.png&quot;,
+        &quot;frame_index&quot;: 0,
+        &quot;sha256&quot;: &quot;7097f7c06e0ec32b7707a2ac55a4b6ab8e7bcea3a48287eb6a868f568ab63999&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.6.png&quot;,
+        &quot;frame_index&quot;: 1,
+        &quot;sha256&quot;: &quot;c56502e54a23dba8c1ffe1c11a46ed47e88e259241e2c610328a9b0bf80d5c41&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.7.png&quot;,
+        &quot;frame_index&quot;: 2,
+        &quot;sha256&quot;: &quot;18ddaebd3d17363d334d2e120f885ab0a08288369845055597a4dd64231fa8d6&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.8.png&quot;,
+        &quot;frame_index&quot;: 3,
+        &quot;sha256&quot;: &quot;ca5c79659b47ae561fa7a5daf8580f5427351850387313804b964544d0fa87ad&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.9.png&quot;,
+        &quot;frame_index&quot;: 4,
+        &quot;sha256&quot;: &quot;5551362f16d1f9f6ab89602918a19abc271f5f363f2a0654798bd8af7a214773&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.0.png&quot;,
+        &quot;frame_index&quot;: 5,
+        &quot;sha256&quot;: &quot;971df78ddefa514e10a165bfe075a333463c9ef7e16ebbf3ae97717567637b11&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.1.png&quot;,
+        &quot;frame_index&quot;: 6,
+        &quot;sha256&quot;: &quot;0652eb5f08fa9a2e716c8ab30f416f3b9db461c94c15e9851f8b0bceb96f3b0a&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.2.png&quot;,
+        &quot;frame_index&quot;: 7,
+        &quot;sha256&quot;: &quot;b3b97eb68baa89cd0ba5dd8ee348e22659c04c7ed1d6e53f3c5bbd8488535a19&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.3.png&quot;,
+        &quot;frame_index&quot;: 8,
+        &quot;sha256&quot;: &quot;09db980be380b430d777ec1f2e006a964053b6965693851a72bb8071c87f6f72&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.4.png&quot;,
+        &quot;frame_index&quot;: 9,
+        &quot;sha256&quot;: &quot;386b7d88a2b6345dbbfc2cdbd2f9683c31fc6a0420ed1b29e709288647f7e266&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.5.png&quot;,
+        &quot;frame_index&quot;: 10,
+        &quot;sha256&quot;: &quot;6153a5b2c8ca52cb4aa14a715e89d96cdf5c86665dc4af1e756f27296b8ec40c&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.6.png&quot;,
+        &quot;frame_index&quot;: 11,
+        &quot;sha256&quot;: &quot;549807e2af8f4f0847240c2733992f56ad191ebadaefb336ea5bf1e4641fe9c5&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.7.png&quot;,
+        &quot;frame_index&quot;: 12,
+        &quot;sha256&quot;: &quot;c04acd0d967502f9922509b1913ef1285d2e561779e5a4c4cd8be969019b4c17&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.8.png&quot;,
+        &quot;frame_index&quot;: 13,
+        &quot;sha256&quot;: &quot;4bd5ed471b2fa9c0c1ae46372fd8a537c1b3a21d6ffaeb07810a39c72c6bfe64&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.9.png&quot;,
+        &quot;frame_index&quot;: 14,
+        &quot;sha256&quot;: &quot;0d17725c7b2e1ab2d8c960a204249811aaa16952e503b1152a9de85fddd39357&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      },
+      {
+        &quot;filename&quot;: &quot;depth_106.0.png&quot;,
+        &quot;frame_index&quot;: 15,
+        &quot;sha256&quot;: &quot;616750964bf01009bb74d94c31cd3db918073bd30095ceeabaf007331723ecb2&quot;,
+        &quot;width&quot;: 640,
+        &quot;height&quot;: 480,
+        &quot;format&quot;: &quot;PNG&quot;,
+        &quot;readable&quot;: true,
+        &quot;error&quot;: null
+      }
+    ],
+    &quot;input_hashes&quot;: [
+      {
+        &quot;filename&quot;: &quot;depth_104.5.png&quot;,
+        &quot;sha256&quot;: &quot;7097f7c06e0ec32b7707a2ac55a4b6ab8e7bcea3a48287eb6a868f568ab63999&quot;,
+        &quot;bytes&quot;: 316100
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.6.png&quot;,
+        &quot;sha256&quot;: &quot;c56502e54a23dba8c1ffe1c11a46ed47e88e259241e2c610328a9b0bf80d5c41&quot;,
+        &quot;bytes&quot;: 315746
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.7.png&quot;,
+        &quot;sha256&quot;: &quot;18ddaebd3d17363d334d2e120f885ab0a08288369845055597a4dd64231fa8d6&quot;,
+        &quot;bytes&quot;: 315964
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.8.png&quot;,
+        &quot;sha256&quot;: &quot;ca5c79659b47ae561fa7a5daf8580f5427351850387313804b964544d0fa87ad&quot;,
+        &quot;bytes&quot;: 315887
+      },
+      {
+        &quot;filename&quot;: &quot;depth_104.9.png&quot;,
+        &quot;sha256&quot;: &quot;5551362f16d1f9f6ab89602918a19abc271f5f363f2a0654798bd8af7a214773&quot;,
+        &quot;bytes&quot;: 315381
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.0.png&quot;,
+        &quot;sha256&quot;: &quot;971df78ddefa514e10a165bfe075a333463c9ef7e16ebbf3ae97717567637b11&quot;,
+        &quot;bytes&quot;: 315722
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.1.png&quot;,
+        &quot;sha256&quot;: &quot;0652eb5f08fa9a2e716c8ab30f416f3b9db461c94c15e9851f8b0bceb96f3b0a&quot;,
+        &quot;bytes&quot;: 315411
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.2.png&quot;,
+        &quot;sha256&quot;: &quot;b3b97eb68baa89cd0ba5dd8ee348e22659c04c7ed1d6e53f3c5bbd8488535a19&quot;,
+        &quot;bytes&quot;: 315767
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.3.png&quot;,
+        &quot;sha256&quot;: &quot;09db980be380b430d777ec1f2e006a964053b6965693851a72bb8071c87f6f72&quot;,
+        &quot;bytes&quot;: 315558
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.4.png&quot;,
+        &quot;sha256&quot;: &quot;386b7d88a2b6345dbbfc2cdbd2f9683c31fc6a0420ed1b29e709288647f7e266&quot;,
+        &quot;bytes&quot;: 316105
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.5.png&quot;,
+        &quot;sha256&quot;: &quot;6153a5b2c8ca52cb4aa14a715e89d96cdf5c86665dc4af1e756f27296b8ec40c&quot;,
+        &quot;bytes&quot;: 318307
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.6.png&quot;,
+        &quot;sha256&quot;: &quot;549807e2af8f4f0847240c2733992f56ad191ebadaefb336ea5bf1e4641fe9c5&quot;,
+        &quot;bytes&quot;: 318895
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.7.png&quot;,
+        &quot;sha256&quot;: &quot;c04acd0d967502f9922509b1913ef1285d2e561779e5a4c4cd8be969019b4c17&quot;,
+        &quot;bytes&quot;: 318265
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.8.png&quot;,
+        &quot;sha256&quot;: &quot;4bd5ed471b2fa9c0c1ae46372fd8a537c1b3a21d6ffaeb07810a39c72c6bfe64&quot;,
+        &quot;bytes&quot;: 318076
+      },
+      {
+        &quot;filename&quot;: &quot;depth_105.9.png&quot;,
+        &quot;sha256&quot;: &quot;0d17725c7b2e1ab2d8c960a204249811aaa16952e503b1152a9de85fddd39357&quot;,
+        &quot;bytes&quot;: 318408
+      },
+      {
+        &quot;filename&quot;: &quot;depth_106.0.png&quot;,
+        &quot;sha256&quot;: &quot;616750964bf01009bb74d94c31cd3db918073bd30095ceeabaf007331723ecb2&quot;,
+        &quot;bytes&quot;: 318538
+      }
+    ],
+    &quot;raw_inputs_modified&quot;: false
+  }
+}</pre>
+</details>
+</body>
+</html>

@@ -1,0 +1,300 @@
+{
+  "status": "DESCRIPTIVE PILOT",
+  "split_fabric_counts": {
+    "train": 16,
+    "val": 7,
+    "test": 7
+  },
+  "test_per_class": {
+    "jacquard": {
+      "n": 3,
+      "correct": 0
+    },
+    "plain": {
+      "n": 4,
+      "correct": 3
+    }
+  },
+  "accuracy": 0.42857142857142855,
+  "macro_f1": 0.3,
+  "train_majority_accuracy": 0.42857142857142855,
+  "reliability": {
+    "F5": {
+      "auroc": 0.33333333333333337,
+      "auprc": 0.5595238095238095,
+      "aurc": 0.7149659863945578,
+      "risk_by_coverage": {
+        "0.5": {
+          "coverage": 0.5714285714285714,
+          "risk": 0.5
+        },
+        "0.75": {
+          "coverage": 0.8571428571428571,
+          "risk": 0.6666666666666666
+        },
+        "0.9": {
+          "coverage": 1.0,
+          "risk": 0.5714285714285714
+        },
+        "0.25": {
+          "coverage": 0.2857142857142857,
+          "risk": 1.0
+        }
+      },
+      "curve": [
+        [
+          0.14285714285714285,
+          1.0
+        ],
+        [
+          0.2857142857142857,
+          1.0
+        ],
+        [
+          0.42857142857142855,
+          0.6666666666666666
+        ],
+        [
+          0.5714285714285714,
+          0.5
+        ],
+        [
+          0.7142857142857143,
+          0.6
+        ],
+        [
+          0.8571428571428571,
+          0.6666666666666666
+        ],
+        [
+          1.0,
+          0.5714285714285714
+        ]
+      ],
+      "operating": {
+        "accepted": 4,
+        "coverage": 0.5714285714285714,
+        "risk": 0.5
+      },
+      "prevalence": 0.5714285714285714,
+      "brier": 0.30714349451604306,
+      "nll": 0.8166755995008065
+    },
+    "F6": {
+      "auroc": 0.25,
+      "auprc": 0.5178571428571428,
+      "aurc": 0.7506802721088435,
+      "risk_by_coverage": {
+        "0.5": {
+          "coverage": 0.5714285714285714,
+          "risk": 0.75
+        },
+        "0.75": {
+          "coverage": 0.8571428571428571,
+          "risk": 0.6666666666666666
+        },
+        "0.9": {
+          "coverage": 1.0,
+          "risk": 0.5714285714285714
+        },
+        "0.25": {
+          "coverage": 0.2857142857142857,
+          "risk": 1.0
+        }
+      },
+      "curve": [
+        [
+          0.14285714285714285,
+          1.0
+        ],
+        [
+          0.2857142857142857,
+          1.0
+        ],
+        [
+          0.42857142857142855,
+          0.6666666666666666
+        ],
+        [
+          0.5714285714285714,
+          0.75
+        ],
+        [
+          0.7142857142857143,
+          0.6
+        ],
+        [
+          0.8571428571428571,
+          0.6666666666666666
+        ],
+        [
+          1.0,
+          0.5714285714285714
+        ]
+      ],
+      "operating": {
+        "accepted": 5,
+        "coverage": 0.7142857142857143,
+        "risk": 0.6
+      },
+      "prevalence": 0.5714285714285714,
+      "brier": 0.30460138865584013,
+      "nll": 0.8066046633078082
+    }
+  },
+  "video_bytes": 85044723,
+  "media": {
+    "TACs/0305 (1).mp4": {
+      "frames": 16,
+      "bytes": 3677188,
+      "sha256": "b41f34438b61203be3df5d28ca1dc3268f161a8ac5848ca4982640f331421af4"
+    },
+    "TACs/0302 (1).mp4": {
+      "frames": 16,
+      "bytes": 3409312,
+      "sha256": "266539c71ba0a99dbd91bafaf7a73a9d1704e055cefb11a47f1c60055a499add"
+    },
+    "TACs/0419 (1).mp4": {
+      "frames": 16,
+      "bytes": 3270661,
+      "sha256": "a0b0ffb314c5a734bcac5729c282bd651452fbe9b989dca7355d53bb39fd10e4"
+    },
+    "TACs/3739 (1).mp4": {
+      "frames": 16,
+      "bytes": 2434598,
+      "sha256": "3f11c751e9a18eca77a310d1525dd5df07cf426afe5373cc59a644dae675e5db"
+    },
+    "TACs/3710 (1).mp4": {
+      "frames": 16,
+      "bytes": 2237679,
+      "sha256": "b3c5008fc3d503d0a75e36db88065d003602e0682c5d6347f5ef7ae18958dbf9"
+    },
+    "TACs/3712 (1).mp4": {
+      "frames": 16,
+      "bytes": 1999389,
+      "sha256": "0232c86cf9fac6ca1d11f30e5e68cadcab0bcf5070ea18c0bb6dbce9249a9812"
+    },
+    "TACs/0309 (1).mp4": {
+      "frames": 16,
+      "bytes": 4433949,
+      "sha256": "563393d54b5a549422d5d0e145cee4672b925e6bc98d722fcddeab0cb9acfbf9"
+    },
+    "TACs/3721 (1).mp4": {
+      "frames": 16,
+      "bytes": 2354955,
+      "sha256": "540fde3c1ee262338584868c79f908f63e641b9947b7da401c593cf302345b10"
+    },
+    "TACs/7102 (1).mp4": {
+      "frames": 16,
+      "bytes": 2508632,
+      "sha256": "e4af4254ee4c7b54beb58785f5e66091831828d2ceba980432be38b2b04531ab"
+    },
+    "TACs/0719 (1).mp4": {
+      "frames": 16,
+      "bytes": 2525327,
+      "sha256": "68b1d9a0a56d4883bd46d68de3db899bbb356b73311bea127f5782c6dc8f1c37"
+    },
+    "TACs/0312 (1).mp4": {
+      "frames": 16,
+      "bytes": 4000685,
+      "sha256": "8c6c52f8a60737466c2087126ef230401b83b0eace76403da1b71d530c85d165"
+    },
+    "TACs/0318 (1).mp4": {
+      "frames": 16,
+      "bytes": 5180017,
+      "sha256": "448bcc935c3f727dfabe575bf9e173eaeb9da752cc4a86f4c9bdd8798fc60fdb"
+    },
+    "TACs/7103 (1).mp4": {
+      "frames": 16,
+      "bytes": 1965381,
+      "sha256": "81c27a06004e58d3a2bedeca2c37c4d334cd109fef3685207ac2f2d6c1dfabfa"
+    },
+    "TACs/7107 (1).mp4": {
+      "frames": 16,
+      "bytes": 2074328,
+      "sha256": "4b899b600701186d0869ea8aa3d64d3bbc2833358e20b028af53346c46fef0b1"
+    },
+    "TACs/0703 (1).mp4": {
+      "frames": 16,
+      "bytes": 3502440,
+      "sha256": "4e0e792d67519baf0ca5965874e6fe96fc16d64d9aaee7f269afc49b693f55a5"
+    },
+    "TACs/0706 (1).mp4": {
+      "frames": 16,
+      "bytes": 2456755,
+      "sha256": "42a5a580aeef25d71414093c60b8f46ef49951e995c4ae3822e5f53a598e90e4"
+    },
+    "TACs/3713 (1).mp4": {
+      "frames": 16,
+      "bytes": 1987048,
+      "sha256": "785625c71c324b21a43dc19897188338df9b3bce183e38c5610dd3af43e74d6f"
+    },
+    "TACs/14 (1).mp4": {
+      "frames": 16,
+      "bytes": 1300281,
+      "sha256": "8b83cfb15c9fbb15137e9133bd15d449ceb8f47c03f5829b97004bfb0cb7119b"
+    },
+    "TACs/3733 (1).mp4": {
+      "frames": 16,
+      "bytes": 2520065,
+      "sha256": "bc0ec17ad0e4e0612301bec5803e003cb120a0411ebe76b862d269b069362df6"
+    },
+    "TACs/0310 (1).mp4": {
+      "frames": 16,
+      "bytes": 3309657,
+      "sha256": "bb77669bbb62d404e08f37f6a2279cb093ee156b2ad6b6f0a2d63e02569deca5"
+    },
+    "TACs/7117 (1).mp4": {
+      "frames": 16,
+      "bytes": 2058147,
+      "sha256": "b5f5e9f5ff80e637242476e3cdfe8fd84c366e7958266cd681f11abfbc559257"
+    },
+    "TACs/7119 (1).mp4": {
+      "frames": 16,
+      "bytes": 2159840,
+      "sha256": "cd0daa4a6ba762bf47170598578cbad789fa85cafc7b2d09d56a8710c7cf006d"
+    },
+    "TACs/7104 (1).mp4": {
+      "frames": 16,
+      "bytes": 2130886,
+      "sha256": "7b69f54d26f5f1ce62533a7d12f3863dee5196503bb74d391439596a1369d927"
+    },
+    "TACs/0410 (1).mp4": {
+      "frames": 16,
+      "bytes": 3020188,
+      "sha256": "7b019e44f71db54960fbfb20d1f1590bbc69b588cb4c506f43ee2a79414cb063"
+    },
+    "TACs/01 (1).mp4": {
+      "frames": 16,
+      "bytes": 4170222,
+      "sha256": "83b4857d7fc298179d8034bf1b3f640bdd2b65acc98c6a8f8258ca2a8e6867f1"
+    },
+    "TACs/3740 (1).mp4": {
+      "frames": 16,
+      "bytes": 1942065,
+      "sha256": "d0994e13b5c90319427957292ba44de7bf4506a4f6655beb4a326e066ff96d7c"
+    },
+    "TACs/0304 (1).mp4": {
+      "frames": 16,
+      "bytes": 4526142,
+      "sha256": "1a2049b4472d191b582a44fd57b9a188eee435507e3217c4734f378093d371a3"
+    },
+    "TACs/7109 (1).mp4": {
+      "frames": 16,
+      "bytes": 2913789,
+      "sha256": "bc4e347694a22bace8483935ec61bf2a1c0796333184dfea55f0db2a954473a3"
+    },
+    "TACs/0412 (1).mp4": {
+      "frames": 16,
+      "bytes": 2526328,
+      "sha256": "d9352850d1005736530025bfbfdd697b962ab83623a686c52caf2112ada9bf9b"
+    },
+    "TACs/0704 (1).mp4": {
+      "frames": 16,
+      "bytes": 2448769,
+      "sha256": "6b362033d30cb9a4fb7541736cc50b8843cbf42abe59fd3e3ce4ff16f759f077"
+    }
+  },
+  "gpu_peak_bytes": 111728640,
+  "seconds": 87.43595600000117
+}

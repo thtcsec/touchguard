@@ -1,0 +1,10 @@
+{
+  "identical_predictions_and_fold_manifest": {
+    "failure_oof.csv": true,
+    "fold_manifest.json": true
+  },
+  "same_metrics_excluding_timing_and_checkout_commit": true,
+  "catalog_block_checks": 26,
+  "held_out_rows_excluded": 332,
+  "development_rows": 1485
+}

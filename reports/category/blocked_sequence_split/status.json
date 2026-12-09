@@ -1,0 +1,7 @@
+{
+    "seed":  42,
+    "n_duplicate_md5_groups":  33,
+    "reason":  "Exact-image MD5 groups crossed sequence-only splits. Evaluation was refused. This archive is the blocked run, not a model-failure result.",
+    "n_sequences":  6,
+    "preserved_from":  "reports/category/splits after commit dd9fc7b"
+}

@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "reports\\replay\\episodes_val.json": "93cc53a81feedcfef59b2cc8d3fa9a082cb8fde51e78a95d894e3c5d4f77595d",
+    "reports\\replay\\episodes_test.json": "4961b3ecec67a639b56fd5e29c4f0bb074d8469a65e72ce2be22110457cba0fa",
+    "model": "806b91238ed9f81c136df54f488606916494f8a74b50afda0bc1aa96d6af32b0",
+    "gate": "77f7a397c657357fa6a43a9831fece1280b9bdab37f57ac84bb8c328d79e42ab",
+    "classes": [
+      "Crafts",
+      "Metal",
+      "Paper_Cardboard",
+      "Plastic_Rubber",
+      "Small_Items",
+      "Textiles_Leather",
+      "Wood_Bamboo_Cork"
+    ],
+    "split_sha256": "c1f79178aac25903333d0673763d5ff89605cb6fe252c8f4ca2eb109464f8b0a",
+    "inputs": "3d3d1743aba9c51da86aa81fd6d7a7167b36ffcfb43b88318b5f36d534a526b0"
+  },
+  "cache_sha256": "520f3f10feae90391e3e54b26079be07a7d42479e2f846ae7f111b4765265966",
+  "score_reconstruction": "Frozen preprocessing/model; pred, confidence and quality checked against historical validation rows",
+  "no_fitting": true
+}
