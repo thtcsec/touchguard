@@ -1,5 +1,7 @@
 # TouchGuard
 
+[12 月 19 日答辩材料](docs/defense/Final-19Dec.md) · [答辩幻灯片](docs/defense/TouchGuard-Final-Defense.pptx) · [英文讲稿](docs/defense/Final-Notes-EN.md) · [英文问答](docs/defense/Final-QA-EN.md)
+
 **离线触觉决策支持：预测、弃权，或建议复采。**
 
 TouchGuard 是面向公开 [RCT](https://faerber-lab.github.io/RCT/) 视觉触觉数据集的研究型软件包。它在**已录制**的接触上，帮助判断材料类别预测是否可用、何时应弃权，以及何时值得请求另一次接触——不是现场机器人控制。
