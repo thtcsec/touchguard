@@ -1,0 +1,26 @@
+{
+  "scope": "validation only, descriptive, no deployment change",
+  "catalogs": 24,
+  "pairs": 159,
+  "first_correct": 52,
+  "equal_correct": 57,
+  "weighted_correct": 57,
+  "equal_rescues": 13,
+  "equal_harms": 8,
+  "weighted_rescues": 13,
+  "weighted_harms": 8,
+  "changed_vs_equal": 1,
+  "wins_vs_equal": 0,
+  "losses_vs_equal": 0,
+  "delta_vs_equal": 0.0,
+  "delta_95": [
+    0.0,
+    0.0
+  ],
+  "net_vs_first": -0.01855346,
+  "net_95": [
+    -0.0808642,
+    0.04259259
+  ],
+  "passes_both": false
+}
