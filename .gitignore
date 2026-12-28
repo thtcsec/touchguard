@@ -85,3 +85,10 @@ reports/replay/**/*.jsonl
 
 reports/replay_budgeted/cache/
 reports/replay_budgeted/details/
+
+# Local defense builds, private submission files and research acquisition caches
+/submission/
+/reports/Competition-release/
+/reports/Final-19Dec/
+/reports/TG-DEFENSE-01/
+/reports/TG-EXT-*/

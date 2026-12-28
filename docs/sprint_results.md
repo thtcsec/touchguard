@@ -105,6 +105,6 @@ outputs. [Artifact verification](../reports/sprint-cpu/verification.json)
 
 See [sprint protocol](sprint_protocol.md), [pretrained feasibility](sprint_pretrained.md),
 [defense and local launch](sprint_defense.md), and
-[competitive positioning](sprint_competitors.md). The
+[competitive positioning](archive/planning/sprint_competitors.md). The
 [defense figure](../reports/sprint-cpu/sprint_evidence.png) shows the paired
 accuracy and utility intervals.

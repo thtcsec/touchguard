@@ -27,7 +27,7 @@
 
 ## 协议与复核
 
-- **分类和校准。** 冻结 RCT 目录清单，训练拟合与验证选择分离。温度在验证拟合。macro-F1 按类别等权。主张 TG-04 采用最终研究配对区间 **−8.616 到 +18.438 个百分点**。用历史重复和保存行复算记录佐证；WP4B 没有重跑。 [最终协议](../final_research_protocol.md) · [复现记录](../../reports/final-research/verification.json)
-- **分组消融。** 几何对比表现增量使用 1,000 次目录聚类抽样。机械比较使用 2,000 次配对目录组重采样，实用门槛为 +3 个 macro-F1 点。新旧力特征比较仍使用同一匹配队列。机械传感器 1 排除 128/496；Small Items 只有两个开发目录，Sparsh 的三种主比较变体在其 28 段合格接触上 recall 为零。 [几何重复记录](../../reports/competitive-upgrade/failure/verification.json) · [机械结果](../../reports/mechanical-ablation/results.md) · [机械复现记录](../../reports/mechanical-ablation/reproduction.json)
-- **历史复采。** 同传感器的不同位置形成已记录对，按目录估计不确定性。成本 0.05 是归一化假设。融合可能救回和损害。模型筛选标签和单个接触预测分开。 [回放协议](../competitive_upgrade_protocol.md#integration-and-offline-replay) · [账本](../../reports/competitive-upgrade/history/utility.json)
+- **分类和校准。** 冻结 RCT 目录清单，训练拟合与验证选择分离。温度在验证拟合。macro-F1 按类别等权。主张 TG-04 采用最终研究配对区间 **−8.616 到 +18.438 个百分点**。用历史重复和保存行复算记录佐证；WP4B 没有重跑。 [最终协议](../../final_research_protocol.md) · [复现记录](../../../reports/final-research/verification.json)
+- **分组消融。** 几何对比表现增量使用 1,000 次目录聚类抽样。机械比较使用 2,000 次配对目录组重采样，实用门槛为 +3 个 macro-F1 点。新旧力特征比较仍使用同一匹配队列。机械传感器 1 排除 128/496；Small Items 只有两个开发目录，Sparsh 的三种主比较变体在其 28 段合格接触上 recall 为零。 [几何重复记录](../../../reports/competitive-upgrade/failure/verification.json) · [机械结果](../../../reports/mechanical-ablation/results.md) · [机械复现记录](../../../reports/mechanical-ablation/reproduction.json)
+- **历史复采。** 同传感器的不同位置形成已记录对，按目录估计不确定性。成本 0.05 是归一化假设。融合可能救回和损害。模型筛选标签和单个接触预测分开。 [回放协议](../../competitive_upgrade_protocol.md#integration-and-offline-replay) · [账本](../../../reports/competitive-upgrade/history/utility.json)
 - **软件操作。** WP3 本机检查了真实 CPU 推理、记录回放和断开服务后的 file HTML fallback。附录不将软件功能结果解释为科学效度。物理部署未评估，答辩设备复验留给 WP5。 [WP3 运行记录](demo_verification_wp3.md)

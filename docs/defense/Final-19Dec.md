@@ -1,8 +1,10 @@
 # Team 71 defense package for 19 December 2026
 
+**Third Prize** in the Fourth Tsinghua University–Goertek Innovation Proposal Competition. The [competition release](https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition) preserves the original submission tree and award notice.
+
 Open the [PowerPoint](TouchGuard-Final-Defense.pptx) and use normal slide advance. Slides 1–8 are the main presentation. Slides 9–14 are hidden appendices. The [English notes](Final-Notes-EN.md) mirror the spoken paragraphs in PowerPoint. The [22 questions](Final-QA-EN.md) cover the main objections and point to relevant appendices. Earlier WP scripts, hashes and live demonstration instructions describe previous versions.
 
-The target is 7:40 for 731 spoken words, allowing pauses. The presenter still needs to confirm timing and receiver legibility in an actual online rehearsal. P06 shows an earlier CPU inference on recorded frames. P07 shows two historical Sparsh examples. No live sensor or browser is required.
+The prepared script targets 7:40 for 731 spoken words. P06 shows an earlier CPU inference on recorded frames. P07 shows two historical Sparsh examples. No live sensor or browser is required.
 
 ## What the evidence supports
 

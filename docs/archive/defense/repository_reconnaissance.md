@@ -38,9 +38,9 @@ These SHA-256 values matched the earlier read-only inventory and the fresh defen
 |---|---|---|
 | Archive provenance, official labels and grouping | `download.py`, `rct.py`, `sequence_io.py`, `splits.py`, `specimens.py`, `finalist_data.py` | `reports/category/`, `reports/finalist/`, `docs/data_audit.md` |
 | Recognition, calibration and reliability | `contact_features.py`, `sprint.py`, `sprint_sparsh.py`, `finalist_metrics.py`, `final_research*.py`, `upgrade_failure.py` | `reports/sprint-cpu/`, `reports/sprint-sparsh/`, `reports/final-research/`, `reports/competitive-upgrade/failure/`, `configs/final_research.json` |
-| Replay, real-data integration and external pilot | `replay.py`, `sprint_policy.py`, `final_research_decision.py`, `upgrade_history.py`, `upgrade_real.py`, `upgrade_external.py` | `reports/competitive-upgrade/{history,real,external}/` and the [competitive protocol](../competitive_upgrade_protocol.md) |
-| Mechanical ablation | `mechanical_data.py`, `mechanical_ablation.py`, `mechanical_verify.py` | [Protocol and results](../../reports/mechanical-ablation/results.md), ledgers, predictions, test and repeat records |
-| Demo and saved-output verifiers | `sprint_demo.py`, `sprint_demo.html`, `finalist_verify.py`, `sprint_verify.py`, `final_research_verify.py` | [CPU export](../../reports/sprint-cpu/demo.html), [saved final-research export](../../reports/final-research/demo.html), `reports/competitive-upgrade/demo_check.json`, [command inventory](../competitive_upgrade_reproduce.md) |
+| Replay, real-data integration and external pilot | `replay.py`, `sprint_policy.py`, `final_research_decision.py`, `upgrade_history.py`, `upgrade_real.py`, `upgrade_external.py` | `reports/competitive-upgrade/{history,real,external}/` and the [competitive protocol](../../competitive_upgrade_protocol.md) |
+| Mechanical ablation | `mechanical_data.py`, `mechanical_ablation.py`, `mechanical_verify.py` | [Protocol and results](../../../reports/mechanical-ablation/results.md), ledgers, predictions, test and repeat records |
+| Demo and saved-output verifiers | `sprint_demo.py`, `sprint_demo.html`, `finalist_verify.py`, `sprint_verify.py`, `final_research_verify.py` | [CPU export](../../../reports/sprint-cpu/demo.html), [saved final-research export](../../../reports/final-research/demo.html), `reports/competitive-upgrade/demo_check.json`, [command inventory](../../competitive_upgrade_reproduce.md) |
 
 The existing loopback demo uses `configs/default.yaml`, the CPU selection lock and binary, the RCT frame manifest and extracted images, and the CPU saved probabilities, decision and replay ledgers. The optional research panel uses the final-research selection lock, metrics and saved probabilities. The competitive evidence panel uses the saved utility ledger. The archive is required for archive provenance/reproduction and the optional rest-texture runtime path. The selected `frame_mean` path does not open the archive during inference. The local Python environment is available at the owner checkout's `.venv/Scripts/python.exe`. A portable environment has not been verified.
 
@@ -64,7 +64,7 @@ The paths below are relative to the original checkout that owns the verified loc
 
 ## Slides and release gates
 
-The [mechanical NO_GO slide](../../reports/mechanical-ablation/defense-no-go.pptx) and [GO contingency slide](../../reports/mechanical-ablation/defense-go-contingency.pptx) are the two tracked PPTX files. The full deck has not been created. Preserve these provisional identifiers for later planning:
+The [mechanical NO_GO slide](defense-no-go.pptx) and [GO contingency slide](defense-go-contingency.pptx) are the two tracked PPTX files. The full deck has not been created. Preserve these provisional identifiers for later planning:
 
 | Proposed ID | Time | Topic |
 |---|---|---|

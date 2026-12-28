@@ -114,4 +114,4 @@ $env:PYTHONPATH = "src"
    physical reacquisition benefit, or superiority over other teams.
 
 See [sprint results](sprint_results.md) and the
-[internal competitor matrix](sprint_competitors.md).
+[internal competitor matrix](archive/planning/sprint_competitors.md).

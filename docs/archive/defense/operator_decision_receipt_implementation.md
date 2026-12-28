@@ -4,9 +4,9 @@
 
 ## Architecture and files
 
-- [sprint_demo.html](../../src/touchguard/sprint_demo.html) adds **Inspect decision**, a compact result view, local human review annotation and JSON download. It uses the existing server template and standalone export. It also invalidates visible results and both export controls while a new CPU request is pending or after it fails. Saved replay restores the saved result explicitly.
-- [operator_receipt_browser.cjs](../../tests/operator_receipt_browser.cjs) exercises the actual loopback route, both offline files, source attribution, stale-result handling, partial data and browser downloads. Uses existing local Playwright. No runtime dependencies were added.
-- The existing [sprint demo backend](../../src/touchguard/sprint_demo.py), [policy](../../src/touchguard/sprint_policy.py), configuration, data, checkpoint and selection locks provide the same inputs and outputs as before.
+- [sprint_demo.html](../../../src/touchguard/sprint_demo.html) adds **Inspect decision**, a compact result view, local human review annotation and JSON download. It uses the existing server template and standalone export. It also invalidates visible results and both export controls while a new CPU request is pending or after it fails. Saved replay restores the saved result explicitly.
+- [operator_receipt_browser.cjs](../../../tests/operator_receipt_browser.cjs) exercises the actual loopback route, both offline files, source attribution, stale-result handling, partial data and browser downloads. Uses existing local Playwright. No runtime dependencies were added.
+- The existing [sprint demo backend](../../../src/touchguard/sprint_demo.py), [policy](../../../src/touchguard/sprint_policy.py), configuration, data, checkpoint and selection locks provide the same inputs and outputs as before.
 
 ### Receipt data flow and source binding
 

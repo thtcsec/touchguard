@@ -1,144 +1,85 @@
 # TouchGuard
 
-[December 19 defense](docs/defense/Final-19Dec.md) · [PowerPoint](docs/defense/TouchGuard-Final-Defense.pptx) · [English notes](docs/defense/Final-Notes-EN.md) · [Q&A](docs/defense/Final-QA-EN.md)
-
-**Offline tactile decision support: predict, abstain, or recommend reacquisition.**
-
-TouchGuard is a research software package for vision-based tactile contacts from the public [RCT](https://faerber-lab.github.io/RCT/) dataset. It helps decide when a material-category prediction is usable, when to withhold it, and when another contact may be worth requesting—on **recorded** data, not on a live robot.
+**When is a second touch worth its cost?** TouchGuard classifies materials from recorded tactile images and measures which mistakes a second contact fixes or creates.
 
 [简体中文](README.zh-CN.md)
 
-## The problem
+<p align="center">
+  <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&amp;logoColor=white">
+  <img alt="RCT recorded contacts" src="https://img.shields.io/badge/RCT-recorded_contacts-12695B">
+  <a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition"><img alt="Competition snapshot v1.0.0" src="https://img.shields.io/badge/competition-v1.0.0-263E4A"></a>
+</p>
 
-Vision-based tactile sensors can capture rich contact images, but a single contact is often ambiguous. In sample screening and similar settings, a wrong confident label can be worse than an explicit “not sure—try again.”
+## 🥉 Third Prize · 2026
 
-TouchGuard studies an auditable workflow:
+**Fourth Tsinghua University–Goertek Innovation Proposal Competition**
+第四届清华大学-歌尔创新提案大赛 · 三等奖
 
-| Decision | Meaning |
-|---|---|
-| **Predict** | Return a material-category prediction when quality and confidence checks pass. |
-| **Abstain** | Withhold a label when the contact looks unusable or the model is below a frozen threshold. |
-| **Reacquire** | Recommend another contact when the current evidence is insufficient (studied mainly through recorded contact pairs). |
+Team 71 entered **TouchGuard: 触觉材料识别与复采决策** (*Tactile material recognition and reacquisition decisions*).
 
-## Why this is hard
+<p align="center">
+  <a href="https://www.mse.tsinghua.edu.cn/"><img src="docs/images/organizers/tsinghua-mse.png" height="72" align="middle" alt="School of Materials Science and Engineering, Tsinghua University"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.goertek.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/organizers/goertek-white.png"><img src="docs/images/organizers/goertek.png" height="30" align="middle" alt="Goertek"></picture></a>
+</p>
 
-- Contacts from different materials can look similar in embedding space.
-- Catalog / specimen leakage can inflate accuracy if splits are careless.
-- Abstention and reacquisition change coverage and cost; a higher accuracy number alone is not a reliability proof.
-- Live demos, saved research predictions, and offline replay are easy to confuse unless labelled separately.
+<p align="center"><a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition">Award notice and frozen release</a> · <a href="docs/defense/TouchGuard-Final-Defense.pptx">PowerPoint</a> · <a href="docs/defense/Final-Notes-EN.md">Speaker notes</a> · <a href="docs/defense/Final-QA-EN.md">Q&amp;A</a></p>
 
-## How it works
+[Logos](docs/images/organizers/README.md) identify the institutions associated with the competition. TouchGuard is an independent team project.
 
-```text
-Recorded RCT contact frames
-            │
-            ├─► CPU path (demo default): frame_mean features + frozen gate
-            ├─► Sparsh path (research): frozen encoder probe + saved evidence
-            └─► Replay tools: recorded contact pairs / budgeted policy screen
-            │
-            ▼
-     Predict / Abstain / Reacquire
-            │
-            ▼
-   Local demo UI (127.0.0.1) + reports
-```
+## What changed after a second touch?
 
-| Layer | Role |
-|---|---|
-| `src/touchguard/` | CLI, inference, research runners, local demo server |
-| `reports/` | Locked metrics, probabilities, and compact summaries |
-| `docs/` | Protocols, results, and claim boundaries |
-| `data/` (local) | RCT archive / extract and checkpoints (**not** in Git) |
+In one recorded pair, the model mistook plastic or rubber for paper. Combining both readings fixed the error. In another pair from the same material category, averaging the predictions introduced exactly that mistake.
 
-Physical robotic deployment has **not** been evaluated. Industrial sample screening with human review is a **proposed application scenario** only.
+| Outcome after averaging two predictions | Recorded pairs |
+|---|---:|
+| Wrong to correct | 7 |
+| Correct to wrong | 5 |
+| Stayed correct | 57 |
+| Stayed wrong | 78 |
+| **Total** | **147** |
 
-## What the research showed
+**Two extra correct answers across 147 extra contacts.** If a mistake costs one unit and another contact costs 0.05, repeating every contact costs 7.35 units. It would take at least eight net corrections to earn that cost. The estimated net utility was −3.64 percentage points (95% interval −7.67 to +0.56). The cost was assumed. No policy cleared the separate validation screen at the tested budgets.
 
-On a previously inspected **catalog-blocked** RCT holdout (**332 contacts**, **24** held-out catalogs):
+[Paired results](reports/competitive-upgrade/history/utility.json) · [Validation-only fusion check](docs/defense/Final-19Dec.md#validation-only-follow-up)
 
-| Result | Value |
-|---|---|
-| Frozen **Sparsh** logistic probe | **42.47%** accuracy (141/332), macro-F1 **0.3556** |
-| Matched majority baseline | **37.65%** |
-| Paired catalog-bootstrap 95% CI vs majority | **−8.616 to +18.438** pp (**spans zero**) |
+## How the study works
 
-**Interpretation:** this is a measured research result. It does **not** establish superiority over the matched majority.
+- **Recognition.** A frozen Sparsh encoder and logistic classifier predict one of seven RCT material categories. Training and evaluation use separate catalog IDs. Multiple contacts can come from the same catalog.
+- **Review.** A local CPU model shows a prediction, quality flags and the reason for accepting or deferring a label. Its output is separate from the saved Sparsh experiment.
+- **Repeat sensing.** Candidate policies use information available at the first contact. Offline replay measures the effect of adding a recorded second contact and charges for each request.
 
-Other locked outcomes (details in linked docs):
+On the previously inspected holdout of 332 contacts from 24 catalog IDs, Sparsh classified 141 correctly (42.47%). The majority rule classified 125 correctly (37.65%). The paired 95% interval for the gain, clustered by catalog, spans −8.62 to +18.44 points. The data leave the accuracy advantage uncertain.
 
-- Temperature scaling improved NLL/ECE but not maximum-probability error ranking.
-- Geometry-assisted failure detection: **NO_GO**. Mechanical common-travel fusion: **NO_GO**.
-- Retrospective Sparsh reacquisition replay: **7 rescued**, **5 harmed** (recorded pairs only).
-- Utility-policy validation: **NO_CANDIDATE** at each budget cap (`NO_CANDIDATE` = no policy passed the screen—not “reacquisition can never help”).
-- Live CPU demo defaults to **`frame_mean`**, not Sparsh. Saved Sparsh outputs must stay labelled as research evidence.
+![Catalog separation and error among accepted predictions as coverage changes](reports/final-research/evidence.png)
 
-Primary evidence: [`docs/final_research_results.md`](docs/final_research_results.md) · [`reports/final-research/metrics.json`](reports/final-research/metrics.json) · [`docs/defense/approved_claims.md`](docs/defense/approved_claims.md)
+Five catalogs had no correct Sparsh predictions. The right plot shows the error rate among accepted predictions as coverage increases. [Full analysis and limitations](docs/final_research_results.md)
 
-## Demo and quick start
+## Quick start
 
-Requirements: Python 3.11+ recommended (3.11 used for recorded runs). Windows PowerShell examples:
+Use Python 3.11. These PowerShell commands reproduce the validation comparison from the tracked probability tables without downloading the raw dataset.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -U pip
 .\.venv\Scripts\python -m pip install -r requirements.txt
 $env:PYTHONPATH = "src"
+.\.venv\Scripts\python -m touchguard.fusion_audit
 .\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python -m touchguard serve-demo
 ```
 
-Open http://127.0.0.1:8501/ (inspector) and http://127.0.0.1:8501/replay (offline replay).
+Compare the output with [the saved validation result](docs/defense/fusion_validation.json). Some integration tests require local assets. For the local inspector, run `.\.venv\Scripts\python -m touchguard serve-demo` and open [the inspector](http://127.0.0.1:8501/) or [pair replay](http://127.0.0.1:8501/replay). Full inference needs an extracted RCT dataset and the matching CPU checkpoint.
 
-The local UI binds to `127.0.0.1` and does not call cloud APIs. Full category inference needs an owner-local RCT extract and frozen CPU checkpoint (gitignored). Without those assets, software tests still run on synthetic fixtures.
+## Reproduce or inspect the competition version
 
-**Evidence labels in the demo**
-
-| Label | Meaning |
+| Goal | Where to start |
 |---|---|
-| LIVE CPU INFERENCE ON RECORDED DATA | Fresh CPU `frame_mean` prediction on recorded frames |
-| SAVED SPARSH RESEARCH EVIDENCE | Previously saved Sparsh research predictions |
-| OFFLINE RECORDED REPLAY | Historical outcomes from a named model ledger |
+| Recover the exact competition tree | [v1.0.0-competition](https://github.com/thtcsec/touchguard/tree/v1.0.0-competition) at `b0de5be` |
+| Inspect data grouping and assumptions | [Data audit](docs/data_audit.md) and [frozen study protocol](docs/final_research_protocol.md) |
+| Reproduce the experiments | [Final study](docs/final_research_results.md#reproduction) and [additional comparisons](docs/competitive_upgrade_reproduce.md) |
+| Review the submission | [Final defense](docs/defense/Final-19Dec.md) and [earlier working documents](docs/archive/README.md) |
 
-No verified UI screenshot is shipped in this repository; run the local demo to inspect the interface.
+The study uses historical recordings. It does not establish performance on a physical robot, independent specimens or a manufacturing line. Material screening with human review remains a proposed use case.
 
-## Limitations and non-claims
+## Data and licensing
 
-- Not a deployed product, production-line system, or safety certification.
-- Not an official institutional or industrial product release.
-- Does not claim Sparsh beats majority on the locked holdout.
-- Does not treat CPU demo numbers as Sparsh research numbers.
-- Does not evaluate prospective physical reacquisition on a robot.
-- Software tests check implementation behaviour; they are not scientific effectiveness results.
-- Raw RCT frames (~9.23 GB archive) and model checkpoints are **not** redistributed in Git.
-
-## Dig deeper
-
-| Topic | Document |
-|---|---|
-| Final research narrative | [`docs/final_research_results.md`](docs/final_research_results.md) |
-| Owner-reviewed claims | [`docs/defense/approved_claims.md`](docs/defense/approved_claims.md) |
-| Competitive upgrade / geometry / VidTouch | [`docs/competitive_upgrade_report.md`](docs/competitive_upgrade_report.md) |
-| Reproduction commands | [`docs/competitive_upgrade_reproduce.md`](docs/competitive_upgrade_reproduce.md) · [`docs/final_research_results.md`](docs/final_research_results.md#reproduction) |
-| Demo data provenance | [`docs/defense/demo_data_provenance.md`](docs/defense/demo_data_provenance.md) |
-| Data audit | [`docs/data_audit.md`](docs/data_audit.md) |
-| Historical baselines (earlier splits / demos) | [`docs/category_feasibility_report.md`](docs/category_feasibility_report.md) · [`docs/feasibility_report.md`](docs/feasibility_report.md) |
-
-## Data, attribution, licensing, and citation
-
-**Data and upstream projects**
-
-- RCT project: https://faerber-lab.github.io/RCT/
-- RCT code: https://github.com/faerber-lab/RCT (**Apache-2.0**)
-- RCT paper: https://arxiv.org/abs/2606.31694
-- Dataset: Figshare `rct_dataset.zip` (id `65037834`), ~**9.23 GB**, MD5 `96ea9966d9e203fd8f1acbbf029985f6`, **CC BY 4.0**
-- Sparsh encoder / weights: upstream **CC BY-NC 4.0** (local use; not shipped here)
-
-TouchGuard does not redistribute RCT frames or Sparsh checkpoints.
-
-**Software license**
-
-This repository currently has **no** TouchGuard software license file. Upstream licenses apply only to their own artifacts. A license for TouchGuard-authored code is recommended before a public open-source release (see `docs/maintenance/wp12_public_readiness_audit.md`).
-
-**Citation**
-
-When citing RCT, follow the RCT authors’ preferred citation. When citing TouchGuard results, state the split protocol, model (CPU `frame_mean` vs Sparsh), sample size, and uncertainty interval—and do not mix historical baselines with the catalog-blocked Sparsh figures above.
+The [RCT project](https://faerber-lab.github.io/RCT/) provides the [paper](https://arxiv.org/abs/2606.31694), [code](https://github.com/faerber-lab/RCT) and dataset. The research record lists the RCT dataset under CC BY 4.0, the RCT code under Apache-2.0 and [Sparsh](https://github.com/facebookresearch/sparsh) under CC BY-NC 4.0. See the [encoder notes](docs/sprint_pretrained.md). Raw archives and model weights stay local. TouchGuard has no separate software license. Cite the split, model, sample size and uncertainty interval when reporting results.

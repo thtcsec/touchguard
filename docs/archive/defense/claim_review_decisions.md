@@ -26,7 +26,7 @@ Use **LIVE CPU INFERENCE ON RECORDED DATA**, **SAVED SPARSH RESEARCH EVIDENCE** 
 
 ## Appendix only
 
-TG-03, TG-06, TG-11 and TG-12 are reserved for the appendix. For TG-03 keep the following entries separate. [Finalist metrics](../../reports/finalist/metrics.json)
+TG-03, TG-06, TG-11 and TG-12 are reserved for the appendix. For TG-03 keep the following entries separate. [Finalist metrics](../../../reports/finalist/metrics.json)
 
 | TG-03 entry | Accuracy | Cohort |
 |---|---:|---|
