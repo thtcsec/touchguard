@@ -1,5 +1,7 @@
 # TouchGuard
 
+[December 19 defense](docs/defense/Final-19Dec.md) · [PowerPoint](docs/defense/TouchGuard-Final-Defense.pptx) · [English notes](docs/defense/Final-Notes-EN.md) · [Q&A](docs/defense/Final-QA-EN.md)
+
 **Offline tactile decision support: predict, abstain, or recommend reacquisition.**
 
 TouchGuard is a research software package for vision-based tactile contacts from the public [RCT](https://faerber-lab.github.io/RCT/) dataset. It helps decide when a material-category prediction is usable, when to withhold it, and when another contact may be worth requesting—on **recorded** data, not on a live robot.
