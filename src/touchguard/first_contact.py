@@ -88,7 +88,7 @@ def features(owner, rows):
     return values
 
 
-def compare(val, classes, probs):
+def compare(val, classes, probs, reference="sparsh"):
     from .finalist_metrics import bootstrap_counts, confusion, intervals, scores
 
     if set(val.split) != {"val"}:
@@ -99,8 +99,8 @@ def compare(val, classes, probs):
     cats = sorted(val.material_id.unique())
     names = ("accuracy", "macro_f1", "balanced_accuracy")
     results = {}
-    original = probs["sparsh"].argmax(1) == y
-    for name in ["sparsh"] + sorted(set(probs) - {"sparsh"}):
+    original = probs[reference].argmax(1) == y
+    for name in [reference] + sorted(set(probs) - {reference}):
         pred = probs[name].argmax(1)
         correct = y == pred
         parts = np.stack([confusion(y[ids == i], pred[ids == i], k) for i in range(len(cats))])
@@ -109,7 +109,7 @@ def compare(val, classes, probs):
         per_cat = scores(parts)[0][:, 0]
         dropped = scores(matrix - parts)[0]
         samples = scores((weights @ parts.reshape(len(cats), -1)).reshape(-1, k, k))[0]
-        if name == "sparsh":
+        if name == reference:
             base, draws, omitted = overall, samples, dropped
         results[name] = {
             **dict(zip(names, overall.tolist())),
