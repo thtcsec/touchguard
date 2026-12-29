@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import platform
 import sys
@@ -450,11 +451,12 @@ def locate_archive_zip(explicit: str | None = None) -> Path | None:
     candidates: list[Path] = []
     if explicit:
         candidates.append(Path(explicit))
+    if owner := os.environ.get("TG_RCT_OWNER"):
+        candidates.append(Path(owner) / "data/raw/rct_dataset.zip")
     downloads = Path.home() / "Downloads"
     candidates.extend(
         [
             Path("data/raw/rct_dataset.zip"),
-            Path("D:/tu_projects/touchguard/data/raw/rct_dataset.zip"),
             downloads / "rct_dataset.zip",
             downloads / "rct_dataset (1).zip",
             downloads / "rct_dataset (2).zip",

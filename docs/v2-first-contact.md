@@ -50,13 +50,13 @@ Paper and plastic together accounted for 16 extra correct predictions on validat
 
 ## Reproduction
 
-Run in this checkout using the original local RCT archive and frozen Sparsh cache. The owner path contains data/rct and reports/category. Check the frozen files before use. Two BLAS threads matched the original probabilities exactly on the study machine. A one-thread fit had a maximum probability discrepancy of 0.001995. The script fails if reproduction differs by more than 1e-12.
+Set `TG_RCT_OWNER` to the absolute path of your local data workspace. Run in this checkout using the original local RCT archive and frozen Sparsh cache. The owner path contains data/rct and reports/category. Check the frozen files before use. Two BLAS threads matched the original probabilities exactly on the study machine. A one-thread fit had a maximum probability discrepancy of 0.001995. The script fails if reproduction differs by more than 1e-12.
 
 ```powershell
-$owner = 'D:/tu_projects/touchguard'
+$owner = $env:TG_RCT_OWNER
 $python = "$owner/.venv/Scripts/python.exe"
 $env:PYTHONPATH = 'src'
-$out = "$owner/reports/v2-first-contact/reproduction"
+$out = "$owner/reports/v2-first-contact"
 & $python -m touchguard.first_contact --owner $owner --out $out
 & $python -m touchguard.nonlinear_contact --owner $owner --out $out
 & $python -m touchguard.first_contact_audit $out

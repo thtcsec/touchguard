@@ -4,13 +4,27 @@
 
 [简体中文](README.zh-CN.md)
 
-[V2 experiment](docs/v2-contact-value.md) · Explore how review and contact costs change decisions on historical validation data.
-
 <p align="center">
   <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&amp;logoColor=white">
   <img alt="RCT recorded contacts" src="https://img.shields.io/badge/RCT-recorded_contacts-12695B">
   <a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition"><img alt="Competition snapshot v1.0.0" src="https://img.shields.io/badge/competition-v1.0.0-263E4A"></a>
 </p>
+
+## v2.0.0-alpha.1 · Research preview
+
+On 159 recorded pairs, a second touch corrected **10 errors** and introduced **7** with the mean-window RBF classifier. At an assumed fee of 0.05 per repeat, eight net corrections would cover the cost. The observed three yielded **−3.11 points** of net benefit (95% catalog bootstrap interval −8.33 to +1.79).
+
+| RCT validation | Correct / 351 | Macro F1 | Fixes / harms on 159 pairs |
+|---|---:|---:|---:|
+| Mean of two windows | 142 | 28.06% | 10 / 7 |
+| Mean and signed change | 146 | 23.38% | 9 / 11 |
+| Deep window only | 145 | 29.43% | Not evaluated |
+
+The temporal model got four more contacts right overall, yet missed every Crafts and Small Items contact. On the separate Touch-Ex test subset, it got 49 of 90 interactions right across eight objects. Always predicting Plastic/Rubber got 66 right. The original baseline stays in place. The RCT results reuse previously inspected validation catalogs.
+
+![First-contact accuracy, paired repeat benefit and Touch-Ex performance](reports/v2-alpha1/unseen.png)
+
+[Pre-release](https://github.com/thtcsec/touchguard/releases/tag/v2.0.0-alpha.1) · [Check the numbers](reports/v2-alpha1) · [Decision costs](docs/v2-contact-value.md) · [First contact](docs/v2-first-contact.md) · [New catalogs and transfer](docs/v2-unseen.md)
 
 ## 🥉 Third Prize · 2026
 
@@ -29,7 +43,7 @@ Team 71 entered **TouchGuard: 触觉材料识别与复采决策** (*Tactile mate
 
 [Logos](docs/images/organizers/README.md) identify the institutions associated with the competition. TouchGuard is an independent team project.
 
-## What changed after a second touch?
+## Competition snapshot · 147 holdout pairs
 
 In one recorded pair, the model mistook plastic or rubber for paper. Combining both readings fixed the error. In another pair from the same material category, averaging the predictions introduced exactly that mistake.
 
@@ -65,6 +79,8 @@ Use Python 3.11. These PowerShell commands reproduce the validation comparison f
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 $env:PYTHONPATH = "src"
+.\.venv\Scripts\python -m touchguard.unseen_audit reports/v2-alpha1
+.\.venv\Scripts\python -m touchguard.contact-value
 .\.venv\Scripts\python -m touchguard.fusion_audit
 .\.venv\Scripts\python -m pytest -q
 ```

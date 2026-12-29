@@ -42,3 +42,10 @@ def test_external_weighting_and_full_output_space(tmp_path):
     s = scores["test_combined"]["model"]
     assert s["outside"] == 1 and s["correct"] == 2
     assert s["accuracy"] == 2/3 and s["object_accuracy"] == .5
+
+
+def test_alpha_evidence():
+    from pathlib import Path
+    from touchguard.unseen_audit import audit
+
+    audit(Path("reports/v2-alpha1"))

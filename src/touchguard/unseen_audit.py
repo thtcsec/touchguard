@@ -13,12 +13,16 @@ from .touch_ex import label_for
 
 
 def audit(out):
+    if not __debug__:
+        raise RuntimeError("Run the audit without Python optimization")
     stats = json.loads((out / "results.json").read_text())
     rows, _ = cohort()
     val = read_table(out / "validation.csv").set_index("sequence_id")
     expected = rows[rows.split == "val"]
     np.testing.assert_array_equal(expected.index, val.index)
-    np.testing.assert_array_equal(expected.label, val.label)
+    for field in ("label", "material_id", "split", "sensor_id"):
+        np.testing.assert_array_equal(expected[field], val[field])
+    np.testing.assert_array_equal(val.near, val.similarity >= stats["similarity_cutoff"])
     cv = read_table(out / "folds.csv").set_index("sequence_id")
     train = rows[rows.split == "train"]
     eligible = train[train.groupby("label").material_id.transform("nunique") > 1]
@@ -32,6 +36,9 @@ def audit(out):
             np.testing.assert_allclose(f1_score(eligible.label, cv[key], average="macro",
                 labels=sorted(eligible.label.unique())), stats["train_cv"][key]["macro_f1"])
     pairs = read_table(out / "pairs.csv")
+    original = read_table(Path("reports/final-research/pairs_incumbent_val.csv"))
+    for field in ("episode_id", "material_id", "label", "contact1_sequence_id", "contact2_sequence_id"):
+        np.testing.assert_array_equal(original[field], pairs[field])
     assert len(pairs) == pairs.episode_id.nunique() == 159
     assert len(set(pairs.contact1_sequence_id) | set(pairs.contact2_sequence_id)) == 318
     np.testing.assert_array_equal(val.loc[pairs.contact1_sequence_id, "near"], pairs.near)
@@ -48,6 +55,11 @@ def audit(out):
     assert ext.sample_sha256.nunique() == len(ext) == 126
     selected = {r.contact: label_for(r.object, r.region, r.material) for r in inventory.itertuples()}
     assert {k: v for k, v in selected.items() if v} == dict(zip(ext.contact, ext.label))
+    source = inventory.set_index("contact").loc[ext.contact]
+    assert ext.contact.is_unique
+    for field in ("split", "object", "region", "sample_sha256"):
+        np.testing.assert_array_equal(source[field], ext[field])
+    assert (ext.constant == "Plastic_Rubber").all()
     for split, data in stats["external"].items():
         subset = ext[ext.split.str.startswith("test_") if split == "test_combined" else ext.split == split]
         assert len(subset) == data["n"]

@@ -14,12 +14,12 @@ Protocol recorded after checking metadata, before external prediction. Use froze
 
 Source [Touch-Ex by Gemma McLean, supervised by Daniel Hao](https://huggingface.co/datasets/gemixin/touch-ex/tree/889c8ada115dacb0d5019151ab257ecd757171fb), University of Leicester, CC BY 4.0. Local transformations include temporal sampling, baseline subtraction, embedding and coarse taxonomy mapping. Only evaluation files used. This is a limited object-level transfer pilot. Physical identities across repositories and complete foundation-model pretraining membership cannot be verified.
 
-## Reproduction on the original machine
+## Full reproduction
 
-Use the local Python 3.11 project and pinned GPU dependencies, original archive, frozen cache and experiment 03 ledger. Run from the V2 checkout. Parquet support requires PyArrow 19.0.1 installed in the local output dependency folder. The Touch-Ex downloader checks each file against the pinned hashes. Data and generated reports stay outside the source tree.
+First run [experiment 03](v2-first-contact.md#reproduction). Set `TG_RCT_OWNER` to that same data workspace. Use the local Python 3.11 project and pinned GPU dependencies, original archive, frozen cache and experiment 03 ledger. Run from the V2 checkout. Parquet support requires PyArrow 19.0.1 installed in the local output dependency folder. The Touch-Ex downloader checks each file against the pinned hashes. Keep new outputs separate from the [published ledgers](../reports/v2-alpha1).
 
 ```powershell
-$owner = 'D:/tu_projects/touchguard'
+$owner = $env:TG_RCT_OWNER
 $py = "$owner/.venv/Scripts/python.exe"
 $out = "$owner/reports/v2-unseen"
 $env:PYTHONPATH = "src;$owner/data/rct/touchguard-sprint-torch;$owner/data/rct/sprint-sparsh-deps;$out/deps"
@@ -27,6 +27,7 @@ $env:PYTHONPATH = "src;$owner/data/rct/touchguard-sprint-torch;$owner/data/rct/s
 & $py -m touchguard.touch_ex $owner $out
 & $py -m touchguard.unseen $owner $out
 & $py -m touchguard.unseen_audit $out
+& $py -m touchguard.unseen_plot $out
 ```
 
 ### Dataset screening
