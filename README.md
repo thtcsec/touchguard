@@ -4,6 +4,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[V2 experiment](docs/v2-contact-value.md) · Explore how review and contact costs change decisions on historical validation data.
+
 <p align="center">
   <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&amp;logoColor=white">
   <img alt="RCT recorded contacts" src="https://img.shields.io/badge/RCT-recorded_contacts-12695B">

@@ -878,7 +878,10 @@ def _find_categories(root: Path) -> Path | None:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="touchguard", description="TouchGuard feasibility CLI")
+    from touchguard.contact_value import register as register_contact_value
+
     sub = p.add_subparsers(dest="cmd", required=True)
+    register_contact_value(sub)
 
     d = sub.add_parser("download-demo", help="Download the public GitHub demo material (~few MB)")
     d.add_argument("--out", default="data/demo")

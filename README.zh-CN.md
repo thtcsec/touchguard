@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+[V2 实验](docs/v2-contact-value.md) · 在历史验证数据上分析人工复核成本和再次接触成本如何影响决策。
+
 <p align="center">
   <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&amp;logoColor=white">
   <img alt="RCT recorded contacts" src="https://img.shields.io/badge/RCT-recorded_contacts-12695B">

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TouchGuard · Giá trị lần chạm thứ hai</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#143731;font:16px/1.55 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1120px,92%);margin:auto}header{background:#10352f;color:white;padding:24px 0 34px}
+nav,.row,label{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{font-size:14px;color:#c1e5db}
+nav b{font-size:21px;color:white}h1{font-size:clamp(28px,4vw,45px);line-height:1.17;letter-spacing:-1px;margin:32px 0 10px}
+p{margin:6px 0}header p{color:#d1e8e2}main{padding:22px 0 44px}
+section,details{border:1px solid #dce4df;background:white;padding:24px;margin-bottom:18px;border-radius:12px}
+.controls,.split{display:grid;gap:20px;grid-template-columns:1fr 1fr auto;align-items:center}.split{grid-template-columns:1fr 1fr;align-items:start}
+label,summary{font-weight:600}input{display:block;width:100%;accent-color:#007965;cursor:pointer}output{color:#006956;font-size:22px}
+button,select{background:white;border:1px solid #98afa8;border-radius:6px;padding:9px 14px;font:inherit;color:inherit;cursor:pointer}
+button:hover{background:#edf5f1}small,.muted{color:#50685f;font-size:14px}h2{font-size:21px;margin:0 0 8px}
+.big{font-size:36px;color:#00735e;font-weight:650;letter-spacing:-1px}.neg{color:#ac4328}.bar{height:17px;margin:18px 0 10px;display:flex;border-radius:4px;overflow:hidden}
+.bar i:nth-child(1){background:#087763}.bar i:nth-child(2){background:#cc812f}.bar i:nth-child(3){background:#718da4}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}.legend b{font-size:20px}table{width:100%;border-collapse:collapse;white-space:nowrap}
+td,th{padding:10px 11px;text-align:right;border-bottom:1px solid #e1e8e4}td:first-child,th:first-child{text-align:left}
+th{font-weight:600;font-size:14px;color:#50685f}tbody tr:last-child{background:#e7f4ed;font-weight:600}.scroll{overflow:auto;max-height:440px}
+summary{cursor:pointer}svg{width:100%;display:block}svg text{font:14px 'Segoe UI',sans-serif;fill:#45605a}
+@media(max-width:760px){.controls,.split{grid-template-columns:1fr}section,details{padding:15px}nav,.row{flex-wrap:wrap}td,th{padding:8px}}
+</style>
+<header><div><nav><b>TouchGuard</b><span>V2　/　Thử nghiệm 01　·　Validation</span></nav>
+<h1>Khi nào nên chạm thêm?</h1><p>159 cặp tiếp xúc đã ghi lại từ 24 catalog RCT. Mỗi quyết định chỉ dùng thông tin từ lần chạm đầu.</p></div></header>
+<main>
+<section><div class="controls">
+<div><label for="cost">Chi phí chạm thêm <output id="c"></output></label><input id="cost" type="range" min="0" max="1" step="0.001"></div>
+<div><label for="review">Tổn thất khi chuyển người kiểm tra <output id="r"></output></label><input id="review" type="range" min="0" max="1" step="0.001"></div>
+<button id="reset">Đặt lại</button></div>
+<small>Một lần phân loại sai tính là 1 đơn vị. Hai tham số trên là giả định. Chi phí kiểm tra bao gồm cả thời gian và sai sót còn lại.</small></section>
+<section class="split"><div><h2>Lợi ích khi có thêm lựa chọn chạm lại</h2><div id="gain" class="big" aria-live="polite"></div>
+<p id="explain"></p><p class="muted">So với quy tắc chỉ chấp nhận hoặc chuyển kiểm tra. Giá trị dương nghĩa là giảm tổn thất.</p></div>
+<div><h2>Quyết định trên 159 cặp</h2><div class="bar"><i></i><i></i><i></i></div><div class="legend" id="mix"></div><p id="flow"></p><p class="muted" id="limit"></p></div></section>
+<section><h2>So sánh trên cùng 159 cặp</h2><div class="scroll"><table><thead><tr><th>Chiến lược</th><th>Chạm thêm</th><th>Kiểm tra</th><th>Sai tự động</th><th>Sửa đúng</th><th>Gây sai</th><th>Tổn thất / cặp</th></tr></thead><tbody id="results"></tbody></table></div>
+<small>“Sai tự động” chỉ tính các mẫu máy tự quyết định. Không có nhãn kết quả của người kiểm tra. Tổn thất trung bình càng thấp càng tốt.</small></section>
+<section><h2>Quyết định có phụ thuộc vào một catalog?</h2><p id="range"></p><small>Mỗi lượt loại một catalog, ước tính lại quy tắc rồi đánh giá chéo trên 23 catalog còn lại. Đây là khoảng biến thiên quan sát, không phải khoảng tin cậy.</small></section>
+<section><h2>Điều gì xảy ra khi chi phí chạm thay đổi?</h2>
+<p class="muted">Đường xanh cho biết số lần chạm thêm. Đường cam là lợi ích quan sát trên replay, tính bằng điểm phần trăm (pp). Trục ngang phóng to vùng chi phí từ 0 đến 0,15.</p>
+<svg id="plot" viewBox="0 0 840 230" role="img" aria-label="Số lần chạm thêm và lợi ích khi thay đổi chi phí"></svg>
+<p id="hint"></p></section>
+<details><summary>Kiểm tra quyết định của từng cặp</summary>
+<div class="row"><p>Khoảng cách là chênh lệch giữa hai xác suất cao nhất ở lần chạm đầu.</p><select id="filter" aria-label="Lọc quyết định"><option value="">Tất cả</option><option>Chạm thêm</option><option>Chấp nhận</option><option>Kiểm tra</option></select></div>
+<div class="scroll"><table><thead><tr><th>Catalog / cảm biến / vị trí</th><th>Khoảng cách</th><th>Rủi ro đầu</th><th>Rủi ro sau + phí</th><th>Quyết định</th><th>Kết quả</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<details><summary>Phương pháp và giới hạn</summary><p>Với mỗi catalog, ước tính rủi ro từ 23 catalog còn lại. Chia khoảng cách thành 4 nhóm có độ rộng 0,25. Mỗi nhóm có ít nhất 5 catalog được bổ sung trọng số tương đương 20 quan sát ở mức rủi ro chung. Nhóm ít catalog hơn dùng mức chung.</p>
+<p>Quy tắc chọn tổn thất ước tính thấp nhất, ưu tiên chấp nhận, rồi kiểm tra, rồi chạm thêm khi hòa. Sau khi chạm lại, mô hình lấy trung bình hai phân phối xác suất. Chỉ sau khi chọn hành động mới dùng nhãn thật để tính tổn thất.</p>
+<p>Chỉ lớp quyết định mới được đánh giá chéo. Bộ dữ liệu này từng được dùng để nghiên cứu. Biểu đồ phục vụ phân tích giả định, không dùng để chọn ngưỡng triển khai hay suy ra kết quả trên robot thật.</p></details>
+</main>
+<script type="application/json" id="report">@REPORT@</script>
+<script>
+const $=id=>document.getElementById(id),report=JSON.parse($('report').textContent),data=report.ledger,n=data.length
+const fmt=(v,k=3)=>v.toFixed(k).replace('.',','),signed=x=>(x>0?'+':'')+fmt(x,2)
+const actions=['Chấp nhận','Chạm thêm','Kiểm tra']
+function score(c,r,full=false){
+ const sum=Array.from({length:5},()=>({a:0,f:0,v:0,e:0,s:0,h:0})),list=[]
+ for(const p of data){
+  const two=p.first<=r?0:2, three=p.fused+c<Math.min(p.first,r)?1:two
+  const moves=[0,1,2,two,three]
+  for(let j=0;j<5;j++){
+   const z=sum[j],a=moves[j]
+   if(a===0){z.a++;z.e+=p.first_error}
+   if(a===1){z.f++;z.e+=p.fused_error;z.s+=Number(p.first_error>p.fused_error);z.h+=Number(p.first_error<p.fused_error)}
+   if(a===2)z.v++
+  }
+  if(full&&(!$('filter').value||actions[three]===$('filter').value)){
+   const id=p.episode.split('__')
+   list.push([p.catalog+' / '+id[2]+' / '+id[4]+' → '+id[7],fmt(p.gap),fmt(p.first),fmt(p.fused+c),actions[three],three===2?'Chưa đo':(three===1?p.fused_error:p.first_error)?'Sai':'Đúng'])
+  }
+ }
+ for(const z of sum)z.loss=(z.e+z.f*c+z.v*r)/n
+ return {sum,list,gain:100*(sum[3].loss-sum[4].loss)}
+}
+function table(id,rows){
+ const body=$(id);body.replaceChildren()
+ for(const row of rows){const tr=body.insertRow();for(const item of row)tr.insertCell().textContent=item}
+}
+function plot(c,r){
+ const pts=Array.from({length:151},(_,i)=>score(i/1000,r)),x=i=>60+i*5
+ const lim=Math.max(1,Math.ceil(Math.max(...pts.map(p=>Math.abs(p.gain)))))
+ const line=(y,color)=>'<polyline points="'+pts.map((p,i)=>x(i)+','+y(p)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3"/>'
+ let s='<path d="M60 15V85H810 M60 98V198H810 M60 148H810" stroke="#bed1ca" fill="none"/>'
+ for(const [v,y] of [[159,21],[0,86],['+'+lim,108],[0,152],[-lim,198]])s+='<text x="47" y="'+y+'" text-anchor="end">'+v+'</text>'
+ for(let i=0;i<=150;i+=25)s+='<text x="'+x(i)+'" y="222" text-anchor="middle">'+fmt(i/1000)+'</text>'
+ if(c<=.15)s+='<path d="M'+x(1000*c)+' 10V198" stroke="#143731" stroke-dasharray="4 4"/>'
+ $('plot').innerHTML=s+line(p=>85-70*p.sum[4].f/n,'#087763')+line(p=>148-46*p.gain/lim,'#b46414')
+ $('hint').textContent=c>.15?'Chi phí đang chọn nằm ngoài vùng phóng to.':'Đường nét đứt đánh dấu chi phí đang chọn.'
+}
+function sensitivity(c,r){
+ const folds=Object.entries(report.refits).map(([id,rows])=>{
+  let gain=0
+  for(const [a,b,y,z] of rows)if(b+c<Math.min(a,r))gain+=(a<=r?y:r)-(z+c)
+  return [id,100*gain/rows.length]
+ }).sort((a,b)=>a[1]-b[1])
+ const low=folds[0],high=folds[folds.length-1]
+ $("range").textContent="Lợi ích từ "+signed(low[1])+" đến "+signed(high[1])+" pp. Có "+folds.filter(x=>x[1]>1e-9).length+" / 24 lượt cho lợi ích dương."+(low[1]<0&&high[1]>0?" Kết quả đổi dấu. Thấp nhất khi bỏ "+low[0]+".":"")
+}
+function render(){
+ const c=+$('cost').value,r=+$('review').value,{sum,list,gain}=score(c,r,true),z=sum[4]
+ $('c').textContent=fmt(c);$('r').textContent=fmt(r)
+ $('gain').textContent=signed(gain)+' pp';$('gain').className='big'+(gain<0?' neg':'')
+ $('explain').textContent=z.f?'Tổn thất trung bình từ '+fmt(sum[3].loss,4)+' thành '+fmt(z.loss,4)+'.':'Không cặp nào được chọn chạm thêm. Hai quy tắc đưa ra cùng quyết định.'
+ const counts=[z.a,z.f,z.v]
+ document.querySelectorAll('.bar i').forEach((el,i)=>el.style.width=(100*counts[i]/n)+'%')
+ $('mix').innerHTML=counts.map((v,i)=>'<span><b>'+v+'</b> '+actions[i]+'</span>').join('')
+ $('flow').textContent=z.s+' lần sửa đúng, '+z.h+' lần gây sai sau khi chạm thêm.'
+ const max=Math.max(...data.map(p=>Math.min(p.first,r)-p.fused))
+ $('limit').textContent='Lợi ích ước tính cao nhất trước phí chạm là '+fmt(max,4)+' đơn vị. Phí phải thấp hơn mức này mới có cặp được chọn.'
+ table('results',sum.map((q,i)=>[['Luôn chấp nhận','Luôn chạm thêm','Luôn kiểm tra','Chấp nhận / kiểm tra','Cả ba lựa chọn'][i],q.f,q.v,q.e,q.s,q.h,fmt(q.loss,4)]))
+ table('rows',list);plot(c,r);sensitivity(c,r)
+}
+function reset(){$('cost').value=report.contact_cost;$('review').value=report.review_loss;$('filter').value='';render()}
+$('reset').onclick=reset;$('filter').onchange=render
+for(const id of ['cost','review'])$(id).oninput=render
+reset()
+</script></html>
