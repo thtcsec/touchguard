@@ -2,7 +2,7 @@
 
 **When is a second touch worth its cost?**
 
-[Manuscript](docs/v2-alpha5-manuscript.md) · [Supplement](docs/v2-alpha5-supplement.md) · [Local lock](docs/v2-alpha5.md) · [Prospective design](docs/alpha5/prospective.md) · [Evidence](reports/v2-alpha5-evidence)
+[Prospective design](docs/alpha5/prospective.md) · [Evidence](reports/v2-alpha5-evidence)
 
 The primary result fails the adoption criteria. No threshold was retuned and no replacement model was deployed. The pooled 64-object contrast is −3.9453 points per 100 (−7.8516 to −0.2344). The two direct policies use the same seven-way classifier. Only three mapped categories are represented. The five-way refit is a separate task with overlapping objects. Both sets are now seen.
 

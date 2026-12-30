@@ -1,16 +1,11 @@
-# TouchGuard Studio 2.0.0
+# TouchGuard Studio 2.1.0
 
-## Mở ứng dụng
+1. Tải [gói Studio có sẵn model](https://github.com/thtcsec/touchguard/releases/download/v2.1.0/TouchGuard-Studio-v2.1.0.zip). Giải nén toàn bộ vào thư mục mới. Gói Source code của GitHub chỉ có model cơ sở.
+2. Trên Windows có Python 3.11 64-bit, nhấp đúp **Start-TouchGuard.cmd**. Lần đầu cần mạng để cài thư viện. Giữ cửa sổ lệnh mở trong khi dùng. Ứng dụng chạy trên CPU tại http://127.0.0.1:8765 và dùng được ngoại tuyến sau khi cài.
+3. Kiểm tra mục **Contact model** có 12 lựa chọn. Dùng **CNN ensemble** cho ảnh đơn hoặc chuỗi. Với **Four-model ensemble** hoặc **Sparsh**, chọn nhiều khung hình khác nhau của cùng một lần nhấn. Chỉ dùng ảnh xúc giác DIGIT. Không dùng ảnh chụp bề mặt bằng điện thoại.
+4. Chọn tối đa 48 ảnh PNG/JPEG, cùng kích thước, tổng tối đa 32 MiB. Kiểm tra thứ tự tên tệp rồi bấm **Analyze contact**. Ba ví dụ lưu sẵn chỉ minh họa kết quả của model cơ sở.
+5. **PREDICT** đưa ra nhãn, **ABSTAIN** giữ lại nhãn khi điểm thấp, **REACQUIRE** yêu cầu lấy lại ảnh khi chất lượng kém. Điểm số không phải xác suất dự đoán đúng.
+6. Dùng **Add second contact** để thêm lần chạm khác của cùng mẫu. Giữ nguyên tên mẫu và model. Có thể xem riêng, lấy trung bình hoặc áp dụng giới hạn thay đổi nhãn. Xem quyết định của cặp ở **Pair decision**. Trong **History**, chọn **Rank contacts** để so sánh thứ tự ưu tiên chạm lại. Đây chỉ là đề xuất.
+7. Tải HTML hoặc JSON trước khi đóng. Lịch sử tối đa 50 báo cáo nằm trong bộ nhớ, thao tác xóa lịch sử cũng đặt lại hạn mức. Nhấn Ctrl+C để dừng.
 
-Giải nén toàn bộ ZIP. Trên Windows đã có Python 3.11 và pip, nhấp đúp **Start-TouchGuard.cmd**. Lần đầu cần mạng để cài NumPy và Pillow. Giữ cửa sổ chạy ứng dụng mở. Nếu trình duyệt chưa mở, truy cập http://127.0.0.1:8765/. Dừng bằng Ctrl+C.
-
-## Thử nhận diện
-
-1. Trong **Inspect**, xem ba ví dụ đã lưu hoặc chọn 1–48 ảnh PNG/JPEG từ cùng một lần nhấn của cảm biến DIGIT. Không dùng ảnh chụp vật thể bằng điện thoại. Giới hạn tổng cộng 32 MiB.
-2. Nhập tên mẫu rồi chọn **Analyze contact**. PREDICT là chấp nhận nhãn, ABSTAIN là chưa đủ điểm, REACQUIRE là cần lấy lại ảnh vì chất lượng kém.
-3. Dùng **Add second contact** để đo lại cùng mẫu. Hai lần được đánh giá riêng. Bấm **HTML report** để tải báo cáo có thể in hoặc **JSON** để dùng với phần mềm khác.
-4. **History** giữ tối đa 50 kết quả trong bộ nhớ khi máy chủ chạy. Tải báo cáo cần lưu trước khi tắt. **Models** hiển thị mô hình và kết quả đánh giá. **Batch replay** dùng dữ liệu ghi sẵn, không áp dụng lên ảnh vừa tải.
-
-Điểm số không phải xác suất dự đoán đúng. Trên 362 lượt đánh giá, mô hình đúng 187 lượt trước khi áp dụng ngưỡng. Không dùng để tự động kết luận an toàn hoặc ra quyết định sản xuất.
-
-Xem hướng dẫn API và cách chạy trên nền tảng khác trong [STUDIO.md](STUDIO.md).
+Gói có Sparsh theo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Xem [nguồn model](MODEL-NOTICES.md) và [hướng dẫn API](STUDIO.md).

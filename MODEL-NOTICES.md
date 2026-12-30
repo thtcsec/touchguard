@@ -1,0 +1,10 @@
+# TouchGuard Studio 2.1.0 model sources
+
+This experimental bundle includes noncommercial material. No warranty of suitability for safety or production decisions is provided.
+
+* **Sparsh DINO-Small.** Meta Platforms, Inc. and affiliates, [Sparsh](https://github.com/facebookresearch/sparsh), [model card](https://huggingface.co/facebook/sparsh-dino-small), [paper](https://arxiv.org/abs/2410.24090). The frozen encoder is converted to ONNX with spatial mean pooling, two 6-channel inputs and a fixed 320 × 240 geometry. The source checkpoint and code revision are pinned in sprint_sparsh.py. Attribution-NonCommercial 4.0 International applies to the encoder and its adaptation. See [license text](SPARSH-LICENSE.md) and [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Retain attribution and indicate changes when sharing.
+* **ResNet18 and EfficientNet-B0.** TorchVision DEFAULT initialization ([ResNet18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html), [EfficientNet-B0](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.efficientnet_b0.html)). TouchGuard replaced the classifiers, fine-tuned the networks on RCT and converted the resulting checkpoints to ONNX. See the [TorchVision model terms](https://github.com/pytorch/vision#pre-trained-model-license). No ImageNet images are included.
+* **RCT.** The [RCT dataset](https://github.com/faerber-lab/RCT) from the [RCT authors](https://arxiv.org/abs/2606.31694) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). TouchGuard derived four-frame descriptors, SVM parameters, validation scores, classifier parameters and evaluation summaries. No raw tactile images are included.
+* **Recorded replay.** Derived historical results use the [GelSight Young’s Modulus dataset](https://huggingface.co/datasets/mburgjr/GelSight-YoungsModulus) by Burgess, Zhao and Willemet. They are separate from the live DIGIT pipeline.
+
+The repository has no separate general software license. This notice grants no additional permissions over third-party works.

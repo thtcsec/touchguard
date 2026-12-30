@@ -10,8 +10,8 @@ import pandas as pd
 
 from .bench21 import measure
 from .studio.engine import CLASSES, analyze
-from .studio.runtime import DEVICE, SOURCE, classify, kernel_head, manifest
-from .vision21 import embed, sample
+from .studio.runtime import ONNX, sparsh_vector, classify, kernel_head, manifest
+from .vision21 import sample
 
 root, folder = map(Path, sys.argv[1:])
 d = pd.read_csv(folder / "meta.csv")
@@ -40,9 +40,15 @@ def load(i):
 out = []
 with ThreadPoolExecutor(3) as pool:
     for j, (images, fail, baseline) in enumerate(pool.map(load, ix)):
-        z = embed(SOURCE, images[None], DEVICE)[0]
+        z = sparsh_vector(images)
         row = {k: kernel_head(k, z) for k in ("hard", "balanced", "metric", "sparsh")}
-        for k in ("hand", "resnet18_mean", "efficientnet_b0_mean"):
+        for k in (
+            "hand",
+            "resnet18_mean",
+            "efficientnet_b0_mean",
+            "resnet18_attention",
+            "efficientnet_b0_attention",
+        ):
             row[k] = classify(k, images)
         row["deep"] = (row["resnet18_mean"] + row["efficientnet_b0_mean"]) / 2
         row["ensemble"] = np.mean(
@@ -56,7 +62,8 @@ with ThreadPoolExecutor(3) as pool:
         if j % 50 == 0:
             print(j, flush=True)
 a = {k: np.stack([r[k] for r in out]) for k in out[0]}
-np.savez(folder / "live.npz", **a)
+stem = "cpu" if ONNX else "live"
+np.savez(folder / (stem + ".npz"), **a)
 summary = {}
 for k, z in a.items():
     if k == "failed":
@@ -73,4 +80,4 @@ for k, z in a.items():
         )
     summary[k] = m
 print(summary)
-(folder / "live.json").write_text(json.dumps(summary, indent=2))
+(folder / (stem + ".json")).write_text(json.dumps(summary, indent=2))

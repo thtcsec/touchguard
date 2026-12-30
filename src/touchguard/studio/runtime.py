@@ -25,6 +25,10 @@ NAMES = {
     "efficientnet_b0_attention": "EfficientNet · confidence attention",
 }
 PACK = Path(os.environ["TG_MODELS"]) if os.getenv("TG_MODELS") else None
+BUNDLED = Path(__file__).resolve().parents[3] / "models"
+if PACK is None and (BUNDLED / "pack.json").is_file():
+    PACK = BUNDLED
+ONNX = PACK is not None and (PACK == BUNDLED or (PACK / "sparsh.onnx").exists())
 SOURCE = Path(os.environ["TG_SPARSH"]) if os.getenv("TG_SPARSH") else None
 
 
@@ -33,14 +37,22 @@ def manifest():
     if not PACK:
         return {}
     records = json.loads((PACK / "pack.json").read_text())
-    for name, digest in records["hashes"].items():
-        if sha256((PACK / name).read_bytes()).hexdigest() != digest:
-            raise RuntimeError("Model pack mismatch: " + name)
+    if (
+        ONNX
+        and records["bundle"]
+        != "5ac9c3c593c673cad35106b2431a9fffefa423cf016999444a77cb05b6aa75d8"
+    ):
+        raise RuntimeError("Unexpected Studio 2.1 model bundle")
     digest = sha256(
         json.dumps([records["hashes"], records["metrics"]], sort_keys=True).encode()
     ).hexdigest()
     if digest != records["bundle"]:
         raise RuntimeError("Model metadata mismatch")
+    for name, digest in records["hashes"].items():
+        if Path(name).name != name or name in (".", ".."):
+            raise RuntimeError("Invalid model entry")
+        if sha256((PACK / name).read_bytes()).hexdigest() != digest:
+            raise RuntimeError("Model pack mismatch: " + name)
     return records
 
 
@@ -51,8 +63,14 @@ def extend(reg):
     metrics = manifest()["metrics"]
     report = Path(__file__).resolve().parents[3] / "reports/v2.1/live.json"
     live = json.loads(report.read_text()) if report.exists() else {}
+    cpu_path = report.with_name("cpu.json")
+    cpu = json.loads(cpu_path.read_text()) if cpu_path.exists() else {}
     for k, title in NAMES.items():
-        if k in ("hard", "metric", "balanced", "sparsh", "ensemble") and SOURCE is None:
+        if (
+            k in ("hard", "metric", "balanced", "sparsh", "ensemble")
+            and SOURCE is None
+            and not ONNX
+        ):
             continue
         evaluations = []
         for split, name in [
@@ -65,10 +83,23 @@ def extend(reg):
                 evaluations.append(
                     dict(name=name, unit="Contacts", correct=a["correct"], total=a["n"])
                 )
+        if k in cpu:
+            for label, stats in [
+                ("Studio · CPU", cpu[k]),
+                ("CPU · accepted", cpu[k]["accepted"]),
+            ]:
+                evaluations.append(
+                    dict(
+                        name=label,
+                        unit="Contacts",
+                        correct=stats["correct"],
+                        total=stats["n"],
+                    )
+                )
         if k in live:
             for title2, record in [
                 ("Individual · CUDA", live[k]),
-                ("Individual · accepted", live[k]["accepted"]),
+                ("CUDA · accepted", live[k]["accepted"]),
             ]:
                 evaluations.append(
                     dict(
@@ -107,10 +138,40 @@ def policy(name):
         return prepare(meta.assign(split="val"), d[name])
 
 
+@lru_cache(None)
+def session(name):
+    import onnxruntime as ort
+
+    manifest()
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 4
+    options.inter_op_num_threads = 1
+    return ort.InferenceSession(
+        str(PACK / (name + ".onnx")), options, providers=["CPUExecutionProvider"]
+    )
+
+
+def sparsh_vector(images):
+    from ..vision21 import embed
+
+    if not ONNX:
+        return embed(SOURCE, images[None], DEVICE)[0]
+    from ..sprint_sparsh import sparsh_image
+
+    imgs = images.astype(np.int16)
+    data = np.stack(
+        [
+            np.concatenate([sparsh_image(imgs[i], imgs[0]) for i in (j, j - 1)])
+            for j in (2, 3)
+        ]
+    )
+    return session("sparsh").run(None, {"frames": data})[0].mean(0)
+
+
 def classify(name, images):
 
     from ..bench21 import pool
-    from ..vision21 import describe, embed, network
+    from ..vision21 import describe, network
 
     if name in ("deep", "ensemble"):
         members = ["resnet18_mean", "efficientnet_b0_mean"]
@@ -118,9 +179,15 @@ def classify(name, images):
             members += ["sparsh", "hand"]
         return np.mean([classify(m, images) for m in members], axis=0)
     if name.startswith(("resnet", "efficientnet")):
+        net, method = name.rsplit("_", 1)
+        if ONNX:
+            x = images.transpose(0, 3, 1, 2).astype(np.float32) / 255
+            x = (
+                x - np.array([0.485, 0.456, 0.406], np.float32)[:, None, None]
+            ) / np.array([0.229, 0.224, 0.225], np.float32)[:, None, None]
+            return pool(session(net).run(None, {"frames": x})[0][None], method)[0]
         import torch
 
-        net, method = name.rsplit("_", 1)
         with torch.inference_mode():
             x = torch.tensor(images).permute(0, 3, 1, 2) / 255
             x = (x - torch.tensor([0.485, 0.456, 0.406])[:, None, None]) / torch.tensor(
@@ -133,7 +200,7 @@ def classify(name, images):
         f = describe(images)
         x = np.concatenate([f[k] for k in ("texture", "rgb", "delta")])
     else:
-        x = embed(SOURCE, images[None], DEVICE)[0]
+        x = sparsh_vector(images)
     return kernel_head(name, x)
 
 

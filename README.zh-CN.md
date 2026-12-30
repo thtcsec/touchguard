@@ -7,20 +7,63 @@
 <p align="center">
   <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&amp;logoColor=white">
   <img alt="RCT recorded contacts" src="https://img.shields.io/badge/RCT-recorded_contacts-12695B">
-  <a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition"><img alt="Competition snapshot v1.0.0" src="https://img.shields.io/badge/competition-v1.0.0-263E4A"></a>
+  <img alt="ONNX Runtime CPU" src="https://img.shields.io/badge/ONNX_Runtime-CPU-51558a">
+  <a href="https://github.com/thtcsec/touchguard/releases/tag/v2.1.0"><img alt="Studio 2.1.0" src="https://img.shields.io/badge/Studio-v2.1.0-16735c"></a>
 </p>
 
-## TouchGuard Studio v2.0.0
+## 🥉 第四届清华大学-歌尔创新提案大赛三等奖
 
-[下载 Studio](https://github.com/thtcsec/touchguard/releases/download/v2.0.0/TouchGuard-Studio-v2.0.0.zip) · [使用说明与本地 API](STUDIO.md)
+2026 年，71 号团队凭《TouchGuard：触觉材料识别与复采决策》获得三等奖。
 
-Windows 用户安装 Python 3.11 后，解压并双击 **Start-TouchGuard.cmd**。首次运行将安装 NumPy 和 Pillow。可查看示例，或导入同一次按压的 1–48 张 DIGIT 触觉图像。界面显示决策、图像质量和类别得分，可关联第二次接触并分别导出 HTML 或 JSON 报告。
+<p align="center">
+  <a href="https://www.mse.tsinghua.edu.cn/"><img src="docs/images/organizers/tsinghua-mse.png" height="72" align="middle" alt="School of Materials Science and Engineering, Tsinghua University"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.goertek.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/organizers/goertek-white.png"><img src="docs/images/organizers/goertek.png" height="30" align="middle" alt="Goertek"></picture></a>
+</p>
 
-![TouchGuard Studio 决策与类别得分](docs/studio.png)
+<p align="center"><a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition">获奖名单与冻结版本</a> · <a href="docs/defense/TouchGuard-Final-Defense.pptx">PowerPoint</a> · <a href="docs/defense/Final-Notes-EN.md">英文讲稿</a> · <a href="docs/defense/Final-QA-EN.md">答辩问答</a></p>
 
-在 362 次 RCT 测试接触中，CPU 模型识别正确 187 次。在接受的 321 次中，172 次正确，149 次错误。得分未经校准。普通照片与未见材料不在验证范围内。
+## TouchGuard Studio v2.1.0
 
-## v2.0.0-alpha.1 · 历史研究预览版
+[**下载含模型的 Studio**](https://github.com/thtcsec/touchguard/releases/download/v2.1.0/TouchGuard-Studio-v2.1.0.zip) · [操作说明与 API](STUDIO.md) · [评估报告](docs/studio-v21.md)
+
+在本地 CPU 上分析 DIGIT 触觉图像。可选择 12 种模型，查看预测、暂缓判断或重新采集的依据，并为每次接触导出报告。
+
+![Studio 触觉接触分析与材料类别得分](docs/studio.png)
+
+## 首次接触表现
+
+使用发布版 CPU 引擎逐次分析 362 次 RCT 接触。一次接触通常包含多帧图像。接受样本准确率仅统计系统给出标签的样本，覆盖率为这类样本占全部接触的比例。
+
+| 模型 | 正确数 | 准确率 | 宏平均 F1 | 接受样本准确率 | 覆盖率 |
+|---|---:|---:|---:|---:|---:|
+| v2.0 CPU | 187/362 | 51.66% | 47.25% | 53.58% | 88.67% |
+| Sparsh · hard examples | 223/362 | 61.60% | 55.48% | 61.81% | 70.17% |
+| CNN ensemble | 240/362 | 66.30% | 60.04% | 74.60% | 68.51% |
+| Four-model ensemble | 242/362 | 66.85% | 55.96% | 77.42% | 68.51% |
+
+**测试集中的 117 个材料编号全部在训练集中出现过。** 另一项按材料编号分组的五折验证中，七种配置里的最佳结果为 50.74%（922/1,817）。该配置使用不同的特征组合。微调后的 CNN 尚未在未见材料编号上评估。[CPU 数据](reports/v2.1/cpu.json) · [方法与局限](docs/studio-v21.md)
+
+## 工作流程
+
+1. 检查所有输入帧的质量。新模型从一次按压中抽取四帧，分析纹理与形变。
+2. 对七类材料评分。质量差时建议重新采集，低于阈值时暂缓输出标签。得分未经概率校准。
+3. 根据预期收益与成本安排复采。第二次按压可独立查看或合并评分，也可限制标签变更。复采可能引入错误。
+
+## 快速开始
+
+将 [Studio 压缩包](https://github.com/thtcsec/touchguard/releases/download/v2.1.0/TouchGuard-Studio-v2.1.0.zip) 解压至新目录。在装有 Python 3.11 的 Windows 上双击 **Start-TouchGuard.cmd**。首次运行需联网安装依赖，之后可离线使用。仅下载源码时默认提供原始基线模型。
+
+单帧触觉图像可选 **CNN ensemble**。使用 **Sparsh** 或 **Four-model ensemble** 时，请选择同一次按压中的不同帧。普通相机照片不适用。
+
+## 研究与实验
+
+<details>
+<summary>Alpha 1–7 · 实验方法、数据与复现步骤</summary>
+
+[度量学习](reports/v2-alpha2-evidence) · [空间复采](reports/v2-alpha3-evidence) · [位置复验](REPLAY.md) · [融合限制](REPLAY5.md) · [迁移与排序](REPLAY6.md) · [批次策略](REVIEW7.md)
+
+### v2.0.0-alpha.1 · 历史研究预览版
 
 在 159 对接触记录中，采用双窗口均值的 RBF 分类器通过第二次接触纠正了 **10** 次错误，同时引入 **7** 次错误。假设每次复采的成本为 0.05，至少需要净纠正 8 次才能抵消成本。实际净纠正 3 次，净收益为 **−3.11 个百分点**（按材料目录重采样的 95% 区间为 −8.33 至 +1.79）。
 
@@ -36,19 +79,35 @@ Windows 用户安装 Python 3.11 后，解压并双击 **Start-TouchGuard.cmd**�
 
 [预发布版本](https://github.com/thtcsec/touchguard/releases/tag/v2.0.0-alpha.1) · [核验数据](reports/v2-alpha1) · [决策成本](docs/v2-contact-value.md) · [首次接触](docs/v2-first-contact.md) · [跨目录与迁移实验](docs/v2-unseen.md)
 
-## 🥉 第四届清华大学-歌尔创新提案大赛三等奖
+## 研究方法
 
-2026 年，71 号团队凭《TouchGuard：触觉材料识别与复采决策》获得三等奖。
+- **材料识别。** 冻结的 Sparsh 编码器与逻辑回归分类器预测七类材料。训练集和测试集按目录编号隔离，同一目录下可有多次接触。
+- **人工复核。** 本地 CPU 模型展示预测、图像质量和接受或暂缓判断的理由。Sparsh 研究结果单独列出。
+- **复采评估。** 策略只能使用第一次接触时已有的信息。离线回放统计融合第二次接触的效果，并计入每次请求的成本。
 
-<p align="center">
-  <a href="https://www.mse.tsinghua.edu.cn/"><img src="docs/images/organizers/tsinghua-mse.png" height="72" align="middle" alt="School of Materials Science and Engineering, Tsinghua University"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.goertek.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/organizers/goertek-white.png"><img src="docs/images/organizers/goertek.png" height="30" align="middle" alt="Goertek"></picture></a>
-</p>
+此前已查看过的测试集包含 24 个留出目录、332 次接触。Sparsh 答对 141 次（42.47%），多数类基线答对 125 次（37.65%）。按目录聚类的准确率差值配对 95% 区间为 −8.62 至 +18.44 个百分点，尚不能确认准确率优势。
 
-<p align="center"><a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition">获奖名单与冻结版本</a> · <a href="docs/defense/TouchGuard-Final-Defense.pptx">PowerPoint</a> · <a href="docs/defense/Final-Notes-EN.md">英文讲稿</a> · <a href="docs/defense/Final-QA-EN.md">答辩问答</a></p>
+![目录特征分离度及覆盖率变化时的已接受样本错误率](reports/final-research/evidence.png)
 
-[标识来源](docs/images/organizers/README.md)。标识仅用于说明赛事相关机构，TouchGuard 为参赛团队独立完成的研究项目。
+有 5 个目录的所有样本均识别错误。右图展示覆盖率变化时已接受样本的错误率。[完整分析与局限](docs/final_research_results.md)
+
+### 复现原始实验
+
+推荐 Python 3.11。在 PowerShell 中运行以下命令即可利用仓库内的概率表复现验证集对比，无需下载原始数据。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python -m touchguard.unseen_audit reports/v2-alpha1
+.\.venv\Scripts\python -m touchguard.contact-value
+.\.venv\Scripts\python -m touchguard.fusion_audit
+.\.venv\Scripts\python -m pytest -q
+```
+
+可与[保存的验证结果](docs/defense/fusion_validation.json)核对。部分集成测试需要本地资源。运行 `.\.venv\Scripts\python -m touchguard serve-demo` 后可打开[本地检查页面](http://127.0.0.1:8501/)或[接触对回放](http://127.0.0.1:8501/replay)。完整推理需要解压后的 RCT 数据与对应的 CPU 模型。
+
+</details>
 
 ## 竞赛存档 · 147 对留出样本
 
@@ -66,34 +125,6 @@ Windows 用户安装 Python 3.11 后，解压并双击 **Start-TouchGuard.cmd**�
 
 [逐对回放汇总](reports/competitive-upgrade/history/utility.json) · [仅限验证集的加权融合实验](docs/defense/Final-19Dec.md#validation-only-follow-up)
 
-## 研究方法
-
-- **材料识别。** 冻结的 Sparsh 编码器与逻辑回归分类器预测七类材料。训练集和测试集按目录编号隔离，同一目录下可有多次接触。
-- **人工复核。** 本地 CPU 模型展示预测、图像质量和接受或暂缓判断的理由。Sparsh 研究结果单独列出。
-- **复采评估。** 策略只能使用第一次接触时已有的信息。离线回放统计融合第二次接触的效果，并计入每次请求的成本。
-
-此前已查看过的测试集包含 24 个留出目录、332 次接触。Sparsh 答对 141 次（42.47%），多数类基线答对 125 次（37.65%）。按目录聚类的准确率差值配对 95% 区间为 −8.62 至 +18.44 个百分点，尚不能确认准确率优势。
-
-![目录特征分离度及覆盖率变化时的已接受样本错误率](reports/final-research/evidence.png)
-
-有 5 个目录的所有样本均识别错误。右图展示覆盖率变化时已接受样本的错误率。[完整分析与局限](docs/final_research_results.md)
-
-## 快速开始
-
-推荐 Python 3.11。在 PowerShell 中运行以下命令即可利用仓库内的概率表复现验证集对比，无需下载原始数据。
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\python -m touchguard.unseen_audit reports/v2-alpha1
-.\.venv\Scripts\python -m touchguard.contact-value
-.\.venv\Scripts\python -m touchguard.fusion_audit
-.\.venv\Scripts\python -m pytest -q
-```
-
-可与[保存的验证结果](docs/defense/fusion_validation.json)核对。部分集成测试需要本地资源。运行 `.\.venv\Scripts\python -m touchguard serve-demo` 后可打开[本地检查页面](http://127.0.0.1:8501/)或[接触对回放](http://127.0.0.1:8501/replay)。完整推理需要解压后的 RCT 数据与对应的 CPU 模型。
-
 ## 复现与答辩资料
 
 | 目标 | 入口 |
@@ -107,4 +138,4 @@ $env:PYTHONPATH = "src"
 
 ## 数据与许可
 
-[RCT 项目](https://faerber-lab.github.io/RCT/)提供[论文](https://arxiv.org/abs/2606.31694)、[代码](https://github.com/faerber-lab/RCT)和数据集。项目记录中的数据集许可为 CC BY 4.0，RCT 代码为 Apache-2.0，[Sparsh](https://github.com/facebookresearch/sparsh) 为 CC BY-NC 4.0。详见[编码器说明](docs/sprint_pretrained.md)。Studio 包含本项目 CPU 分类器的数值参数。原始数据包和第三方模型权重留在本地。TouchGuard 尚未单独授予软件许可。引用结果时请注明划分协议、模型、样本量和不确定性区间。
+[RCT](https://github.com/faerber-lab/RCT) 数据采用 CC BY 4.0 许可。Studio 附带转换后的 [Sparsh](https://huggingface.co/facebook/sparsh-dino-small) 编码器，适用 **CC BY-NC 4.0**。详见[模型来源与条款](MODEL-NOTICES.md)。压缩包不含原始数据集。TouchGuard 尚未单独授予软件许可。

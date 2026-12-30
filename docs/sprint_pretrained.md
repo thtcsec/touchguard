@@ -10,7 +10,7 @@ channels. The model card specifies a five-sample lag on nominal 60 FPS streams
 and the official configuration uses 320×240 input and 16×16 patches. The
 downloaded safetensors is 87,593,104 bytes. Code and weight distribution are
 subject to the upstream CC BY-NC 4.0 project and model license. The experiment
-uses a local copy and this repository does not distribute the weights. Confirm
+uses a local checkpoint. Studio 2.1 distributes a converted ONNX encoder in its [release bundle](../MODEL-NOTICES.md). Confirm
 permission for any use outside the license terms. [Paper](https://arxiv.org/abs/2410.24090) ·
 [Official repository and license](https://github.com/facebookresearch/sparsh) ·
 [Model card and checkpoint](https://huggingface.co/facebook/sparsh-dino-small)

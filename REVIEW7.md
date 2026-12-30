@@ -57,4 +57,6 @@ Pilot subsets of 10, 25, 50 and 90 objects yielded mean signed-change prediction
 
 Adding temporal difference and patch dispersion to the mean Sparsh embedding reduced macro F1 from 44.04 to 33.53 on the original replay and from 35.81 to 32.93 under grouped folds. The mean model remains the reference. No live classifier has been replaced.
 
-[Analysis plan](docs/v2-alpha7.md) · [Related work and limitations](docs/v2-alpha7-literature.md) · [Evidence](reports/v2-alpha7-evidence)
+[Evidence](reports/v2-alpha7-evidence)
+
+Full historical encoder refits require the local features.npz archive. The online inspector, recorded replay and score-based comparisons do not need this archive.

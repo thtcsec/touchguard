@@ -2,7 +2,7 @@
 
 **When is a second touch worth its cost?**
 
-[Plan](docs/v2-alpha6.md) · [Paper](docs/v2-alpha6-manuscript.md) · [Supplement](docs/v2-alpha6-supplement.md) · [Related work](docs/v2-alpha6-literature.md) · [Tables](reports/v2-alpha6-evidence)
+[Tables](reports/v2-alpha6-evidence)
 
 Local exploratory snapshot. The locked primary evaluation is holdout. Prior objects are labeled seen. Both sensor orders reuse the same TacQuad pairs. Keep the baseline. All cohorts are now seen.
 

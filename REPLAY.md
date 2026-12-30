@@ -2,7 +2,7 @@
 
 **When is a second touch worth its cost?**
 
-Start with [the manuscript](docs/v2-alpha4-manuscript.md), [supplement](docs/v2-alpha4-supplement.md), [analysis lock](docs/v2-alpha4.md) and [tables](reports/v2-alpha4-evidence). The primary replication failed. We retain the prior baseline. No test-dependent change to the gate, classifier or location selection is promoted.
+Start with the [replication tables](reports/v2-alpha4-evidence). The primary replication failed.
 
 ## Portable reproduction
 

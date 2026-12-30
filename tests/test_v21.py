@@ -72,3 +72,20 @@ def test_descriptors():
     f = describe(x)
     assert all(np.isfinite(v).all() for v in f.values())
     assert not f["delta"].any()
+
+
+def test_cpu_bundle_rejects_unrecognized_manifest(tmp_path, monkeypatch):
+    from touchguard.studio import runtime
+
+    monkeypatch.setattr(runtime, "PACK", tmp_path)
+    monkeypatch.setattr(runtime, "ONNX", True)
+    (tmp_path / "pack.json").write_text('{"bundle":"unknown"}')
+    with pytest.raises(RuntimeError, match="Unexpected Studio"):
+        runtime.manifest.__wrapped__()
+
+
+def test_release_registry_and_tag():
+    from touchguard import __version__
+    from touchguard.studio.service import registry
+
+    assert registry()["version"] == __version__
