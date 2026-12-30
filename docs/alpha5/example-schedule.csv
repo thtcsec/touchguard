@@ -1,0 +1,5 @@
+specimen,label,split,sensor,site,x_mm,y_mm,order,contact_id,rest_id,frame_sha256,actual_x_mm,actual_y_mm,move_ms,contact_ms,energy_j,peak_n
+example-01,example,pilot,example-sensor,D,30,15,1,,,,,,,,,
+example-01,example,pilot,example-sensor,C,0,15,2,,,,,,,,,
+example-01,example,pilot,example-sensor,B,15,0,3,,,,,,,,,
+example-01,example,pilot,example-sensor,A,0,0,4,,,,,,,,,

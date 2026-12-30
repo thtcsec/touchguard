@@ -28,3 +28,5 @@ details{margin-top:12px}summary{cursor:pointer;color:#006c60;font-weight:600}.sc
 table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:left}td,th{border-bottom:1px solid #dbe3e2;padding:9px 10px 9px 0}
 footer{color:#5c7176;padding:12px 0 30px;font-size:13px}
 @media(max-width:800px){.columns{grid-template-columns:1fr}.bar{grid-template-columns:117px 1fr 50px;font-size:12px;gap:6px}nav{gap:12px}nav button,nav a{font-size:12px}.metrics b{font-size:17px}.metrics div{padding:8px}section{padding:16px}.studio{display:none}.top strong{font-size:19px}.title h1{font-size:26px}.local{font-size:11px}.columns>div{min-width:0}}
+
+select{font:inherit;color:inherit;width:100%;padding:10px;border:1px solid #a9c6c2;border-radius:8px;background:white}#planning input,#xy{width:100%;padding:9px;margin-bottom:12px}#hint{font-size:13px}#ranking{overflow-wrap:anywhere}

@@ -1,0 +1,14 @@
+scene,label,folders
+fine,Plastic_Rubber,3dprint_material|bottle|rubber_toy
+fine,Paper_Cardboard,paperbox-edge1
+fine,Metal,ironbox
+fine,Textiles_Leather,glove
+fine,Wood_Bamboo_Cork,wood cap
+indoor,Plastic_Rubber,mouse_for_computer_1|plastic_box|plastic_cup|plastic_glove|rubber_soft_ball_rough|pill_bottle_hard_smooth_plastic_cap|plastic_yellow_duck_beak|shampool
+indoor,Metal,vacuum_cup|can_metal_hard_smooth|spoon
+indoor,Paper_Cardboard,paper|paperbag|papercup2
+indoor,Textiles_Leather,plush_toy
+outdoor,Metal,door_handle|metal_post|metal_block|metal_net|metal_road_block|metal_stairs|post_box|well_cap
+outdoor,Plastic_Rubber,bicycle_handle|plastic_chair
+outdoor,Wood_Bamboo_Cork,bamboo|chair|wooden_stairs
+outdoor,Textiles_Leather,fibre_chair

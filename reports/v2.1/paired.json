@@ -1,0 +1,170 @@
+{
+  "hard": {
+    "delta": 0.09944751381215469,
+    "interval": [
+      0.0055706437635406995,
+      0.19012541359803606
+    ],
+    "pairs": 219,
+    "unrestricted_fixes": 20,
+    "unrestricted_harms": 20,
+    "guarded": {
+      "gap": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 30
+      },
+      "rank": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 14
+      },
+      "lower": {
+        "requests": 0,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 0
+      },
+      "calibrated": {
+        "requests": 0,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 0
+      },
+      "robust": {
+        "requests": 0,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 0
+      }
+    }
+  },
+  "deep": {
+    "delta": 0.14917127071823205,
+    "interval": [
+      0.04941860465116279,
+      0.24803403076733152
+    ],
+    "pairs": 219,
+    "unrestricted_fixes": 10,
+    "unrestricted_harms": 5,
+    "guarded": {
+      "gap": {
+        "requests": 32,
+        "fixes": 1,
+        "harms": 0,
+        "withheld": 28
+      },
+      "rank": {
+        "requests": 32,
+        "fixes": 1,
+        "harms": 0,
+        "withheld": 27
+      },
+      "lower": {
+        "requests": 32,
+        "fixes": 1,
+        "harms": 0,
+        "withheld": 27
+      },
+      "calibrated": {
+        "requests": 32,
+        "fixes": 1,
+        "harms": 0,
+        "withheld": 27
+      },
+      "robust": {
+        "requests": 32,
+        "fixes": 1,
+        "harms": 0,
+        "withheld": 27
+      }
+    }
+  },
+  "ensemble": {
+    "delta": 0.14917127071823205,
+    "interval": [
+      0.05555555555555555,
+      0.23738872403560832
+    ],
+    "pairs": 219,
+    "unrestricted_fixes": 15,
+    "unrestricted_harms": 8,
+    "guarded": {
+      "gap": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 29
+      },
+      "rank": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 26
+      },
+      "lower": {
+        "requests": 0,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 0
+      },
+      "calibrated": {
+        "requests": 6,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 6
+      },
+      "robust": {
+        "requests": 0,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 0
+      }
+    }
+  },
+  "hand": {
+    "delta": 0.09116022099447514,
+    "interval": [
+      0.008355388544664699,
+      0.1749271137026239
+    ],
+    "pairs": 219,
+    "unrestricted_fixes": 21,
+    "unrestricted_harms": 11,
+    "guarded": {
+      "gap": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 29
+      },
+      "rank": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 9
+      },
+      "lower": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 9
+      },
+      "calibrated": {
+        "requests": 32,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 9
+      },
+      "robust": {
+        "requests": 0,
+        "fixes": 0,
+        "harms": 0,
+        "withheld": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,1645 @@
+{
+  "replay": {
+    "stop": {
+      "n": 180,
+      "requests": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 0,
+      "points": 0.0,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "stop_limited": {
+      "n": 180,
+      "requests": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 0,
+      "points": 0.0,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "stop_skip": {
+      "n": 180,
+      "requests": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 0,
+      "points": 0.0,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "gap": {
+      "n": 180,
+      "requests": 27,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 7,
+      "harms": 2,
+      "points": 2.027777777777777,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 8,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 2,
+          "points": -3.6363636363636367
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 15,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 7,
+          "harms": 0,
+          "points": 6.648936170212766
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 4,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -1.0
+        }
+      }
+    },
+    "gap_limited": {
+      "n": 180,
+      "requests": 27,
+      "blocked": 10,
+      "skipped": 0,
+      "fixes": 1,
+      "harms": 0,
+      "points": -0.19444444444444456,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 8,
+          "blocked": 2,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.6060606060606061
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 15,
+          "blocked": 6,
+          "skipped": 0,
+          "fixes": 1,
+          "harms": 0,
+          "points": 0.26595744680851047
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 4,
+          "blocked": 2,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -1.0
+        }
+      }
+    },
+    "gap_skip": {
+      "n": 180,
+      "requests": 5,
+      "blocked": 0,
+      "skipped": 22,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.4166666666666667,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 5,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.2272727272727273
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 13,
+          "fixes": 1,
+          "harms": 0,
+          "points": 0.9574468085106381
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 4,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "rank": {
+      "n": 180,
+      "requests": 27,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 8,
+      "harms": 1,
+      "points": 3.1388888888888884,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 8,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 1,
+          "points": -2.1212121212121215
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 16,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 8,
+          "harms": 0,
+          "points": 7.659574468085105
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "rank_limited": {
+      "n": 180,
+      "requests": 27,
+      "blocked": 9,
+      "skipped": 0,
+      "fixes": 1,
+      "harms": 0,
+      "points": -0.1944444444444446,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 8,
+          "blocked": 1,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.6060606060606061
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 16,
+          "blocked": 7,
+          "skipped": 0,
+          "fixes": 1,
+          "harms": 0,
+          "points": 0.21276595744680835
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 3,
+          "blocked": 1,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "rank_skip": {
+      "n": 180,
+      "requests": 2,
+      "blocked": 0,
+      "skipped": 25,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.49999999999999994,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 7,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.07575757575757576
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 15,
+          "fixes": 1,
+          "harms": 0,
+          "points": 1.0106382978723403
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 3,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "calibrated": {
+      "n": 180,
+      "requests": 25,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 7,
+      "harms": 1,
+      "points": 2.6388888888888884,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 7,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 1,
+          "points": -2.0454545454545454
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 15,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 7,
+          "harms": 0,
+          "points": 6.648936170212765
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "calibrated_limited": {
+      "n": 180,
+      "requests": 25,
+      "blocked": 8,
+      "skipped": 0,
+      "fixes": 1,
+      "harms": 0,
+      "points": -0.138888888888889,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 7,
+          "blocked": 1,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.5303030303030304
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 15,
+          "blocked": 6,
+          "skipped": 0,
+          "fixes": 1,
+          "harms": 0,
+          "points": 0.26595744680851047
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 3,
+          "blocked": 1,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "calibrated_skip": {
+      "n": 180,
+      "requests": 2,
+      "blocked": 0,
+      "skipped": 23,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.49999999999999994,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 6,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.07575757575757576
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 14,
+          "fixes": 1,
+          "harms": 0,
+          "points": 1.0106382978723403
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 3,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "lower": {
+      "n": 180,
+      "requests": 6,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.3888888888888889,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.2272727272727273
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 1,
+          "harms": 0,
+          "points": 0.9042553191489361
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "lower_limited": {
+      "n": 180,
+      "requests": 6,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.3888888888888889,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.2272727272727273
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 1,
+          "harms": 0,
+          "points": 0.9042553191489361
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "lower_skip": {
+      "n": 180,
+      "requests": 2,
+      "blocked": 0,
+      "skipped": 4,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.49999999999999994,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 2,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.07575757575757576
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 2,
+          "fixes": 1,
+          "harms": 0,
+          "points": 1.0106382978723403
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "robust": {
+      "n": 180,
+      "requests": 13,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 4,
+      "harms": 1,
+      "points": 1.3055555555555554,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 4,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 1,
+          "points": -1.8181818181818183
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 7,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 4,
+          "harms": 0,
+          "points": 3.8829787234042548
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.5
+        }
+      }
+    },
+    "robust_limited": {
+      "n": 180,
+      "requests": 13,
+      "blocked": 4,
+      "skipped": 0,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.19444444444444436,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 4,
+          "blocked": 1,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.30303030303030304
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 7,
+          "blocked": 3,
+          "skipped": 0,
+          "fixes": 1,
+          "harms": 0,
+          "points": 0.6914893617021275
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.5
+        }
+      }
+    },
+    "robust_skip": {
+      "n": 180,
+      "requests": 2,
+      "blocked": 0,
+      "skipped": 11,
+      "fixes": 1,
+      "harms": 0,
+      "points": 0.49999999999999994,
+      "materials": {
+        "Metal": {
+          "n": 66,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 3,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.07575757575757576
+        },
+        "Plastic_Rubber": {
+          "n": 94,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 6,
+          "fixes": 1,
+          "harms": 0,
+          "points": 1.0106382978723403
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 20,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 2,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    }
+  },
+  "first": {
+    "mean": {
+      "acc": 52.22222222222223,
+      "balanced": 43.09477756286267,
+      "macro_f1": 44.03552205348015
+    },
+    "rich": {
+      "acc": 49.44444444444444,
+      "balanced": 35.321298087255535,
+      "macro_f1": 33.53181290491705
+    }
+  },
+  "overlap": 22,
+  "-1": {
+    "candidates": [
+      {
+        "pct": 0,
+        "cutoff": 2.0,
+        "mean": 0.0,
+        "worst": 0.0,
+        "objective": 0.0
+      },
+      {
+        "pct": 5,
+        "cutoff": 0.011507129584586127,
+        "mean": 0.00861111111111111,
+        "worst": -0.016666666666666666,
+        "objective": 0.002291666666666665
+      },
+      {
+        "pct": 10,
+        "cutoff": 0.009417340930654446,
+        "mean": 0.0005555555555555511,
+        "worst": -0.05,
+        "objective": -0.012083333333333337
+      },
+      {
+        "pct": 15,
+        "cutoff": 0.007891412133859382,
+        "mean": 0.003611111111111103,
+        "worst": -0.06666666666666667,
+        "objective": -0.01395833333333334
+      },
+      {
+        "pct": 25,
+        "cutoff": 0.0060555964328917605,
+        "mean": -0.018055555555555564,
+        "worst": -0.13409090909090912,
+        "objective": -0.047064393939393954
+      }
+    ],
+    "cutoff": 0.011507129584586127,
+    "objects": 90
+  },
+  "0": {
+    "candidates": [
+      {
+        "pct": 0,
+        "cutoff": 2.0,
+        "mean": 0.0,
+        "worst": 0.0,
+        "objective": 0.0
+      },
+      {
+        "pct": 5,
+        "cutoff": 0.01246837198897923,
+        "mean": 0.004452054794520547,
+        "worst": -0.021698113207547172,
+        "objective": -0.0020854872059963827
+      },
+      {
+        "pct": 10,
+        "cutoff": 0.009158701362481335,
+        "mean": 0.008732876712328764,
+        "worst": -0.0419811320754717,
+        "objective": -0.003945625484621353
+      },
+      {
+        "pct": 15,
+        "cutoff": 0.007900961556227958,
+        "mean": 0.013184931506849315,
+        "worst": -0.05330188679245283,
+        "objective": -0.0034367730679762225
+      },
+      {
+        "pct": 25,
+        "cutoff": 0.005935818337087388,
+        "mean": 0.001198630136986294,
+        "worst": -0.09716981132075472,
+        "objective": -0.02339348022744896
+      }
+    ],
+    "cutoff": 2.0,
+    "objects": 34
+  },
+  "1": {
+    "candidates": [
+      {
+        "pct": 0,
+        "cutoff": 2.0,
+        "mean": 0.0,
+        "worst": 0.0,
+        "objective": 0.0
+      },
+      {
+        "pct": 5,
+        "cutoff": 0.013656633722248894,
+        "mean": 0.015875912408759123,
+        "worst": -0.003125,
+        "objective": 0.011125684306569341
+      },
+      {
+        "pct": 10,
+        "cutoff": 0.009393247686429074,
+        "mean": 0.016970802919708032,
+        "worst": -0.012264150943396227,
+        "objective": 0.009662064453931966
+      },
+      {
+        "pct": 15,
+        "cutoff": 0.007846740320817218,
+        "mean": 0.014416058394160582,
+        "worst": -0.03349056603773585,
+        "objective": 0.002439402286186474
+      },
+      {
+        "pct": 25,
+        "cutoff": 0.005970300326506833,
+        "mean": -0.0014598540145985496,
+        "worst": -0.08679245283018867,
+        "objective": -0.02279300371849608
+      }
+    ],
+    "cutoff": 0.013656633722248894,
+    "objects": 43
+  },
+  "2": {
+    "candidates": [
+      {
+        "pct": 0,
+        "cutoff": 2.0,
+        "mean": 0.0,
+        "worst": 0.0,
+        "objective": 0.0
+      },
+      {
+        "pct": 5,
+        "cutoff": 0.013656633722248894,
+        "mean": 0.007931034482758618,
+        "worst": -0.020754716981132078,
+        "objective": 0.0007595966167859439
+      },
+      {
+        "pct": 10,
+        "cutoff": 0.010151241124987088,
+        "mean": 0.01568965517241379,
+        "worst": -0.03160377358490566,
+        "objective": 0.003866297983083926
+      },
+      {
+        "pct": 15,
+        "cutoff": 0.00814559093518949,
+        "mean": 0.030517241379310337,
+        "worst": -0.032547169811320754,
+        "objective": 0.014751138581652565
+      },
+      {
+        "pct": 25,
+        "cutoff": 0.0062646736138953565,
+        "mean": 0.01517241379310344,
+        "worst": -0.0858490566037736,
+        "objective": -0.010082953806115819
+      }
+    ],
+    "cutoff": 0.00814559093518949,
+    "objects": 35
+  },
+  "3": {
+    "candidates": [
+      {
+        "pct": 0,
+        "cutoff": 2.0,
+        "mean": 0.0,
+        "worst": 0.0,
+        "objective": 0.0
+      },
+      {
+        "pct": 5,
+        "cutoff": 0.01307043387963052,
+        "mean": 0.007876712328767122,
+        "worst": -0.02122641509433962,
+        "objective": 0.0006009304729904363
+      },
+      {
+        "pct": 10,
+        "cutoff": 0.009730087443463119,
+        "mean": 0.01215753424657534,
+        "worst": -0.0419811320754717,
+        "objective": -0.0013771323339364216
+      },
+      {
+        "pct": 15,
+        "cutoff": 0.008080902407843607,
+        "mean": 0.01660958904109588,
+        "worst": -0.05377358490566038,
+        "objective": -0.0009862044455931848
+      },
+      {
+        "pct": 25,
+        "cutoff": 0.005712663404002331,
+        "mean": -0.005650684931506854,
+        "worst": -0.1179245283018868,
+        "objective": -0.03371914577410184
+      }
+    ],
+    "cutoff": 0.01307043387963052,
+    "objects": 34
+  },
+  "4": {
+    "candidates": [
+      {
+        "pct": 0,
+        "cutoff": 2.0,
+        "mean": 0.0,
+        "worst": 0.0,
+        "objective": 0.0
+      },
+      {
+        "pct": 5,
+        "cutoff": 0.013413078151314518,
+        "mean": -0.002397260273972605,
+        "worst": -0.022115384615384617,
+        "objective": -0.007326791359325608
+      },
+      {
+        "pct": 10,
+        "cutoff": 0.01002881820811033,
+        "mean": 0.0018835616438356128,
+        "worst": -0.04326923076923077,
+        "objective": -0.009404636459430982
+      },
+      {
+        "pct": 15,
+        "cutoff": 0.008080902407843607,
+        "mean": 0.009760273972602738,
+        "worst": -0.055288461538461536,
+        "objective": -0.006501909905163331
+      },
+      {
+        "pct": 25,
+        "cutoff": 0.006158423954801241,
+        "mean": -0.012500000000000008,
+        "worst": -0.11971153846153847,
+        "objective": -0.03930288461538462
+      }
+    ],
+    "cutoff": 2.0,
+    "objects": 34
+  },
+  "grouped": {
+    "stop": {
+      "n": 360,
+      "requests": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 0,
+      "points": 0.0,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "stop_limited": {
+      "n": 360,
+      "requests": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 0,
+      "points": 0.0,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "stop_skip": {
+      "n": 360,
+      "requests": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 0,
+      "points": 0.0,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 0,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": 0.0
+        }
+      }
+    },
+    "gap": {
+      "n": 360,
+      "requests": 52,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 12,
+      "harms": 6,
+      "points": 0.9444444444444438,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 19,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 6,
+          "points": -5.265151515151515
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 27,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 12,
+          "harms": 0,
+          "points": 5.664893617021276
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 6,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "gap_limited": {
+      "n": 360,
+      "requests": 52,
+      "blocked": 16,
+      "skipped": 0,
+      "fixes": 3,
+      "harms": 1,
+      "points": -0.1666666666666668,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 19,
+          "blocked": 5,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 1,
+          "points": -1.4772727272727275
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 27,
+          "blocked": 9,
+          "skipped": 0,
+          "fixes": 3,
+          "harms": 0,
+          "points": 0.877659574468085
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 6,
+          "blocked": 2,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "gap_skip": {
+      "n": 360,
+      "requests": 12,
+      "blocked": 0,
+      "skipped": 40,
+      "fixes": 3,
+      "harms": 1,
+      "points": 0.3888888888888888,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 4,
+          "blocked": 0,
+          "skipped": 15,
+          "fixes": 0,
+          "harms": 1,
+          "points": -0.9090909090909092
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 7,
+          "blocked": 0,
+          "skipped": 20,
+          "fixes": 3,
+          "harms": 0,
+          "points": 1.4095744680851063
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 1,
+          "blocked": 0,
+          "skipped": 5,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.125
+        }
+      }
+    },
+    "rank": {
+      "n": 360,
+      "requests": 52,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 12,
+      "harms": 6,
+      "points": 0.9444444444444438,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 15,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 6,
+          "points": -5.113636363636365
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 31,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 12,
+          "harms": 0,
+          "points": 5.558510638297872
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 6,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "rank_limited": {
+      "n": 360,
+      "requests": 52,
+      "blocked": 15,
+      "skipped": 0,
+      "fixes": 2,
+      "harms": 2,
+      "points": -0.7222222222222223,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 15,
+          "blocked": 4,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 2,
+          "points": -2.083333333333333
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 31,
+          "blocked": 10,
+          "skipped": 0,
+          "fixes": 2,
+          "harms": 0,
+          "points": 0.23936170212765936
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 6,
+          "blocked": 1,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.7500000000000001
+        }
+      }
+    },
+    "rank_skip": {
+      "n": 360,
+      "requests": 11,
+      "blocked": 0,
+      "skipped": 41,
+      "fixes": 2,
+      "harms": 2,
+      "points": -0.15277777777777785,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 5,
+          "blocked": 0,
+          "skipped": 10,
+          "fixes": 0,
+          "harms": 2,
+          "points": -1.7045454545454544
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 4,
+          "blocked": 0,
+          "skipped": 27,
+          "fixes": 2,
+          "harms": 0,
+          "points": 0.9574468085106381
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 4,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.25
+        }
+      }
+    },
+    "calibrated": {
+      "n": 360,
+      "requests": 44,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 11,
+      "harms": 5,
+      "points": 1.0555555555555551,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 12,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 5,
+          "points": -4.242424242424243
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 27,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 11,
+          "harms": 0,
+          "points": 5.132978723404254
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 5,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.625
+        }
+      }
+    },
+    "calibrated_limited": {
+      "n": 360,
+      "requests": 44,
+      "blocked": 13,
+      "skipped": 0,
+      "fixes": 2,
+      "harms": 2,
+      "points": -0.6111111111111113,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 12,
+          "blocked": 3,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 2,
+          "points": -1.96969696969697
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 27,
+          "blocked": 9,
+          "skipped": 0,
+          "fixes": 2,
+          "harms": 0,
+          "points": 0.3457446808510637
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 5,
+          "blocked": 1,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.625
+        }
+      }
+    },
+    "calibrated_skip": {
+      "n": 360,
+      "requests": 11,
+      "blocked": 0,
+      "skipped": 33,
+      "fixes": 2,
+      "harms": 2,
+      "points": -0.15277777777777785,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 5,
+          "blocked": 0,
+          "skipped": 7,
+          "fixes": 0,
+          "harms": 2,
+          "points": -1.7045454545454544
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 4,
+          "blocked": 0,
+          "skipped": 23,
+          "fixes": 2,
+          "harms": 0,
+          "points": 0.9574468085106381
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 3,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.25
+        }
+      }
+    },
+    "lower": {
+      "n": 360,
+      "requests": 24,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 6,
+      "harms": 4,
+      "points": 0.22222222222222193,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 9,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 4,
+          "points": -3.3712121212121215
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 12,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 6,
+          "harms": 0,
+          "points": 2.8723404255319145
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.37500000000000006
+        }
+      }
+    },
+    "lower_limited": {
+      "n": 360,
+      "requests": 24,
+      "blocked": 6,
+      "skipped": 0,
+      "fixes": 2,
+      "harms": 2,
+      "points": -0.3333333333333334,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 9,
+          "blocked": 2,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 2,
+          "points": -1.8560606060606062
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 12,
+          "blocked": 4,
+          "skipped": 0,
+          "fixes": 2,
+          "harms": 0,
+          "points": 0.7446808510638298
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.37500000000000006
+        }
+      }
+    },
+    "lower_skip": {
+      "n": 360,
+      "requests": 11,
+      "blocked": 0,
+      "skipped": 13,
+      "fixes": 2,
+      "harms": 2,
+      "points": -0.15277777777777785,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 5,
+          "blocked": 0,
+          "skipped": 4,
+          "fixes": 0,
+          "harms": 2,
+          "points": -1.7045454545454544
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 4,
+          "blocked": 0,
+          "skipped": 8,
+          "fixes": 2,
+          "harms": 0,
+          "points": 0.9574468085106381
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 1,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.25
+        }
+      }
+    },
+    "robust": {
+      "n": 360,
+      "requests": 14,
+      "blocked": 0,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 4,
+      "points": -1.3055555555555558,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 9,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 4,
+          "points": -3.3712121212121215
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.0797872340425532
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.25
+        }
+      }
+    },
+    "robust_limited": {
+      "n": 360,
+      "requests": 14,
+      "blocked": 2,
+      "skipped": 0,
+      "fixes": 0,
+      "harms": 2,
+      "points": -0.7500000000000001,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 9,
+          "blocked": 2,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 2,
+          "points": -1.8560606060606062
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 3,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.0797872340425532
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.25
+        }
+      }
+    },
+    "robust_skip": {
+      "n": 360,
+      "requests": 9,
+      "blocked": 0,
+      "skipped": 5,
+      "fixes": 0,
+      "harms": 2,
+      "points": -0.6805555555555556,
+      "materials": {
+        "Metal": {
+          "n": 132,
+          "requests": 5,
+          "blocked": 0,
+          "skipped": 4,
+          "fixes": 0,
+          "harms": 2,
+          "points": -1.7045454545454544
+        },
+        "Plastic_Rubber": {
+          "n": 188,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 1,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.05319148936170213
+        },
+        "Wood_Bamboo_Cork": {
+          "n": 40,
+          "requests": 2,
+          "blocked": 0,
+          "skipped": 0,
+          "fixes": 0,
+          "harms": 0,
+          "points": -0.25
+        }
+      }
+    }
+  },
+  "grouped_first": {
+    "mean": {
+      "acc": 45.0,
+      "balanced": 35.76456049860305,
+      "macro_f1": 35.81356765436367
+    },
+    "rich": {
+      "acc": 46.111111111111114,
+      "balanced": 33.77444659359553,
+      "macro_f1": 32.925115819852664
+    }
+  }
+}

@@ -1,0 +1,5 @@
+specimen,label,split,sensor,site,x_mm,y_mm
+example-01,example,pilot,example-sensor,A,0,0
+example-01,example,pilot,example-sensor,B,15,0
+example-01,example,pilot,example-sensor,C,0,15
+example-01,example,pilot,example-sensor,D,30,15

@@ -10,18 +10,27 @@
 <div id="inspect" class="panel">
 <div class="title"><div><h1>Inspect a contact</h1><p>Classify one DIGIT tactile image or a sequence from the same press.</p></div><button id="clear">New sample</button></div>
 <div class="columns"><div><section><h2>Contact input</h2>
+<label for="engine">Contact model</label><select id="engine"></select>
+<p id="hint"></p><div id="fusionBox" hidden><label for="fusion">Pair decision</label>
+<select id="fusion"><option value="separate">Separate results</option><option value="mean">Mean scores</option><option value="guarded">Mean + veto + session limits</option></select>
+<p>Guarded mode allows one change each from Metal and Plastic/Rubber, zero for other initial classes. Clear history to reset.</p></div>
+<details><summary>Compare touch locations</summary><p>Optional XY coordinates in one unit, first point followed by available alternatives. Nearest is exploratory.</p><input id="xy" aria-label="Candidate locations" placeholder="[[0,0],[1,1],[3,4]]"></details>
 <label for="name">Sample name</label><input id="name" maxlength="80" placeholder="e.g. Line A · sample 12">
 <button id="drop"><svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="21" height="21" rx="4"/><path d="m5 23 6-7 5 4 3-3 6 6M24 2v9m-4-5h9"/><circle cx="11" cy="12" r="2"/></svg>
 <b>Choose or drop frames</b><span>PNG or JPEG · up to 48 frames · 32 MiB</span></button>
 <input type="file" hidden id="files" accept="image/png,image/jpeg" multiple>
 <div id="preview" hidden><img alt="Selected tactile frame" id="image"><input type="range" id="slider" min="0" value="0" aria-label="Preview selected frame"><p id="filename"></p></div>
-<p id="hint">Use sensor images, not object photos. Files are ordered by natural filename.</p>
+<p>Use sensor images, not object photos. Files are ordered by natural filename.</p>
 <button class="primary wide" disabled id="run">Analyze contact →</button>
 <p class="muted" id="repeatNote">Images stay on this device. The server keeps only the latest 50 results in memory.</p></section>
 <section><h2>Recorded examples</h2><p>Saved RCT results, including a model error. No images are uploaded.</p>
 <div id="examples"></div></section></div>
 <div id="output" aria-live="polite"></div></div></div>
-<div class="panel" id="history" hidden><div class="title"><div><h1>Contact history</h1><p>Open a result to review or export. History expires when the local service stops.</p></div><button id="erase">Clear history</button></div><section id="runs"></section></div>
+<div class="panel" id="history" hidden><div class="title"><div><h1>Contact history</h1><p>Open a result to review or export. History expires when the local service stops.</p></div><button id="erase">Clear history</button></div><section id="planning" hidden><h2>Plan second touches</h2><p>First contacts from the selected model only. Plans do not trigger hardware or enforce the budget on manual uploads.</p>
+<select id="method" aria-label="Request rule"><option value="lower">Conservative calibration</option><option value="calibrated">Calibrated value</option><option value="rank">Recoverability ranking</option><option value="gap">Smallest gap</option><option value="robust">Group-aware cutoff</option><option value="stop">Stop</option></select>
+<label for="budget">Request budget</label><input type="number" min="0" id="budget" value="3">
+<label for="fee">Repeat cost</label><input type="number" id="fee" min="0" max="1" step="0.01" value="0.05">
+<button id="plan">Rank contacts</button><div id="ranking"></div></section><section id="runs"></section></div>
 <div class="panel" id="models" hidden><div class="title"><div><h1>Model registry</h1><p>Active classifier, evaluation history and retained research baselines.</p></div></div><div id="registry"></div></div>
-<footer>When is a second touch worth its cost? <span>TouchGuard 2.0 · Local decision support · No robot control</span></footer>
+<footer>When is a second touch worth its cost? <span>TouchGuard 2.1 · Local decision support · No robot control</span></footer>
 </main></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TouchGuard · Selective recontact</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f1;color:#163a38;font:16px/1.55 system-ui;margin:0}main{max-width:1040px;padding:28px 18px;margin:auto}h1{font:600 clamp(30px,5vw,52px)/1.1 Georgia;margin:16px 0}h2{font-size:20px;margin:0 0 8px}p{margin:8px 0 14px}small,aside{color:#516a67}header{color:#096d61;font-weight:700;letter-spacing:2px;font-size:13px}section{background:white;border:1px solid #dae2dd;border-radius:16px;padding:20px;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{padding:9px;text-align:right;border-bottom:1px solid #e1e9e5}th:first-child,td:first-child{text-align:left}tr.focus{background:#e4f5ef;font-weight:600}button,select{padding:8px 13px;border-radius:6px;border:1px solid #b2cfc7;color:#12413a;background:#f8fafa}input{accent-color:#087264;width:min(48%,350px);vertical-align:middle;margin:0 15px}button{cursor:pointer}.scroll{overflow:auto;max-height:440px}.pos{color:#057668}.neg{color:#ae4722}.chart{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;height:124px;background:linear-gradient(#fff 49.6%,#839993 49.6%,#839993 50.4%,#fff 50.4%);margin:12px 0}.chart div{position:relative}.chart i{position:absolute;width:100%;border-radius:2px}output{font-weight:bold}summary{cursor:pointer;font-weight:bold}select{margin:10px 0}
+</style><main>
+<header>TOUCHGUARD &nbsp; / &nbsp; EXPERIMENT 06</header>
+<h1>When is a second touch worth its cost?</h1>
+<p>RCT · 24 catalog validation · 159 cặp. Mỗi lần dự đoán sai có tổn thất bằng 1.</p>
+<section><h2>Giá trị của lần chạm tiếp theo</h2>
+<p>Ngưỡng lấy từ 502 cặp huấn luyện. Khi hai lớp dẫn đầu có điểm RBF cách nhau dưới <b id="threshold"></b>, hệ thống yêu cầu chạm lại. Đây là phân tích thăm dò sau khi xem kết quả validation.</p>
+<label>Phí mỗi lần chạm <output id="price"></output><input id="fee" type="range" min="0" max="0.30" step=".005" value=".05"></label><button id="reset">Đặt lại</button>
+<div class="scroll"><table><thead><tr><th>Quy tắc</th><th>Chạm thêm</th><th>Sửa đúng</th><th>Gây sai</th><th>Lợi ích (điểm)</th></tr></thead><tbody id="scores"></tbody></table></div>
+<small>Giữ nguyên quyết định khi thay đổi giá để kiểm tra độ nhạy chi phí. Lợi ích = 100 × (sửa đúng − gây sai − phí × số lần chạm thêm) / tổng số cặp.</small></section>
+<section><h2>Nếu ghép lại các cặp thì sao?</h2><p id="stability"></p><div class="chart" id="chart"></div>
+<aside>Mỗi cột là một cách ghép khác, từ seed 100 đến 129. Đường giữa là 0. Các cột dùng lại cùng dữ liệu, không phải 30 mẫu độc lập.</aside></section>
+<section><h2>Nhận diện trong một lần ấn</h2><p>Trung bình điểm của hai bộ phân loại, một dùng cả hai giai đoạn và một chỉ dùng giai đoạn ấn sâu, cho <b id="new"></b> dự đoán đúng so với <b id="base"></b>. Macro F1 tăng từ 28,06% lên 28,39% nhưng giảm trên các fold huấn luyện. Giữ nguyên baseline.</p></section>
+<section><details><summary>Kiểm tra các cặp theo ngưỡng RBF</summary><select id="filter" aria-label="Lọc cặp"><option value="chosen">Đã chạm thêm</option><option value="all">Tất cả</option><option value="miss">Bỏ lỡ cơ hội sửa</option></select><div class="scroll"><table><thead><tr><th>Catalog</th><th>Khoảng cách</th><th>Chạm lại</th><th>Nhãn thật</th><th>Lần đầu</th><th>Nếu gộp</th></tr></thead><tbody id="audit"></tbody></table></div></details></section>
+<small>Local research · Dữ liệu ghi sẵn. Mức phí và hiệu quả khi vận hành trên robot chưa được đo.</small>
+<script>
+const data=@PAYLOAD@, $=id=>document.getElementById(id)
+const fmt=v=>v.toFixed(2).replace('.',','),sign=v=>(v>0?'+':'')+fmt(v)
+$('threshold').textContent=data.threshold.toFixed(5)
+for(const [id,key] of [['new','mean_deep'],['base','mean']])$(''+id).textContent=data.recognition[key].correct+'/351'
+function render(){
+ const c=+$('fee').value
+ $('price').textContent=c.toFixed(3).replace('.',',')
+ const gain=r=>100*(r.fixes-r.harms-c*r.requests)/(r.n||data.n)
+ $('scores').innerHTML=[['never','Dừng sau một lần'],['always','Luôn chạm lại'],['selective','Mô hình Ridge'],['train_margin','Ngưỡng RBF']].map(([k,label])=>{
+ const r=data.policies[k],g=gain(r)
+ return '<tr class="'+(k==='train_margin'?'focus':'')+'"><td>'+label+'</td><td>'+r.requests+'</td><td>'+r.fixes+'</td><td>'+r.harms+'</td><td class="'+(g<0?'neg':'pos')+'">'+sign(g)+'</td></tr>'
+ }).join('')
+ const [rev,...values]=data.seeds.map(gain),scale=46/Math.max(...values.map(Math.abs),.01)
+ $('stability').textContent='Ngưỡng RBF có lợi ở '+values.filter(v=>v>1e-10).length+'/30 cách ghép. Khi đảo thứ tự 159 cặp ban đầu, lợi ích là '+sign(rev)+' điểm.'
+ $('chart').innerHTML=values.map((v,i)=>'<div title="Seed '+(100+i)+' · '+sign(v)+'"><i style="'+(v>=0?'bottom:50%;background:#087565':'top:50%;background:#bd5c32')+';height:'+Math.abs(v)*scale+'%"></i></div>').join('')
+}
+function audit(){
+ const f=$('filter').value
+ $('audit').innerHTML=data.rows.filter(r=>f==='all'||(f==='chosen'?r.train_margin:!r.train_margin&&r.change===1)).map(r=>'<tr><td>'+[r.material_id,r.gap.toFixed(4),r.train_margin?'Có':'Không',r.label,r.first,r.fused].join('</td><td>')+'</td></tr>').join('')
+}
+$('reset').onclick=()=>{$('fee').value=.05; render()};$('fee').oninput=render;$('filter').onchange=audit;render();audit()
+</script></main></html>
