@@ -1,0 +1,30 @@
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#15343a;font-variant-numeric:tabular-nums}
+.wrap{width:min(1140px,92%);margin:auto}header{background:#102e35;color:#fff}.top,nav,.row,.title,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top{padding:19px 0 15px}
+.top strong{font-size:23px;letter-spacing:-.8px}.studio{color:#a7c1c6;font-size:19px;margin-left:-5px}.local{margin-left:auto;font-size:13px;color:#a7ead8}
+nav{gap:24px}nav a,nav button{color:#c2d7d7;background:none;border:0;border-radius:0;font-size:14px;font-weight:600;padding:11px 0;text-decoration:none;border-bottom:3px solid transparent}
+nav a{margin-left:auto}nav button.active,nav button:hover,nav a:hover{color:white;border-color:#72dbc5;background:none}
+#size{font-size:11px;padding:2px 6px;background:#34515a;border-radius:6px}
+h1,h2,h3,p{margin:0}h1{font-size:31px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px;margin-bottom:8px}p,.muted,small{color:#52696e;font-size:14px}.muted,small,#hint{font-size:13px}
+.title,.row,footer{justify-content:space-between}.title{margin:24px 0 20px}
+.columns{display:grid;grid-template-columns:minmax(320px, .85fr) minmax(0,1.5fr);gap:20px}
+section{padding:21px;border:1px solid #dbe4e0;border-radius:15px;background:white;margin-bottom:16px;overflow-wrap:anywhere}
+button,.button,input{border:1px solid #c6d6d3;background:white;color:#16474a;font:inherit;font-weight:600;text-decoration:none;border-radius:8px;padding:9px 13px;cursor:pointer}
+button:hover,.button:hover{background:#edf9f6}button:disabled{cursor:default;opacity:.52}
+label{display:block;margin:15px 0 5px;font-size:13px;font-weight:600}
+input{font-weight:400;width:100%;cursor:text}#drop{color:#007468;display:flex;align-items:center;flex-direction:column;gap:7px;width:100%;padding:25px 4px;background:#f1faf7;border:1.5px dashed #70aba1;margin:16px 0 10px}
+#drop span{font-size:12px;color:#496666}#drop.over,#drop:hover{background:#dcf6ed}.primary{color:white;background:#007564;border-color:#007564}.primary:hover{background:#00564c}.wide{width:100%;margin:16px 0 10px;padding:12px}
+#preview img{object-fit:contain;width:100%;height:150px;background:#16373c;border-radius:8px}#slider{cursor:pointer;accent-color:#007564;padding:0}
+#examples button,#runs button{width:100%;text-align:left;margin-top:10px;font-size:14px}.pill,.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.pill{border-radius:6px;padding:5px 9px;color:#006451;background:#dcf6eb}.ABSTAIN{background:#fff2d7;color:#804900}.REACQUIRE{background:#ffe6df;color:#a53815}
+.eyebrow{color:#63767b}.answer{font-size:30px;letter-spacing:-.9px;line-height:1.2;margin:16px 0 6px;font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 12px}.metrics div{background:#f1f5f4;border-radius:9px;padding:12px}.metrics b{display:block;font-size:22px}
+.bar{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;font-size:14px;margin:12px 0}
+.track{height:10px;background:#edf1f1;border-radius:8px}.track i{display:block;height:100%;background:#92b9b8;border-radius:8px}.leader i{background:#007464}.bar b{text-align:right}
+.strip{display:flex;height:85px;gap:3px;align-items:end;margin:12px 0 5px;border-bottom:1px solid #d2dddf}.strip i{flex:1;min-height:2px;border-radius:3px 3px 0 0;background:#168477}.strip i.fail{background:#ca6542}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.notice,#error{background:#fff4dc;color:#754912;padding:11px;border-radius:8px;margin-top:12px;font-size:14px}
+#error{background:#ffe9e2;color:#922d16}.truth{margin-top:12px;padding:10px;background:#eff5f4;border-radius:7px;font-size:14px}
+details{margin-top:12px}summary{cursor:pointer;color:#006c60;font-weight:600}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:left}td,th{border-bottom:1px solid #dbe3e2;padding:9px 10px 9px 0}
+footer{color:#5c7176;padding:12px 0 30px;font-size:13px}
+@media(max-width:800px){.columns{grid-template-columns:1fr}.bar{grid-template-columns:117px 1fr 50px;font-size:12px;gap:6px}nav{gap:12px}nav button,nav a{font-size:12px}.metrics b{font-size:17px}.metrics div{padding:8px}section{padding:16px}.studio{display:none}.top strong{font-size:19px}.title h1{font-size:26px}.local{font-size:11px}.columns>div{min-width:0}}

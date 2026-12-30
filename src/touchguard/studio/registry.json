@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "active": "rct-category-24-v1",
+  "models": [
+    {
+      "id": "rct-category-24-v1",
+      "state": "Active · CPU",
+      "name": "DIGIT category classifier",
+      "sha256": "f36aec960caff5a236c145f1e4291c404b9d1ad4cbbf9e110fad93b1ca0a33e0",
+      "summary": "Seven material categories. Standardized 24 × 24 grayscale pixels and a 16-bin histogram feed a logistic classifier trained on 17,444 frames from 1,092 contacts. Studio averages frame scores and checks image quality.",
+      "evaluations": [
+        {
+          "name": "Gate development",
+          "unit": "Validation contacts",
+          "correct": 187,
+          "total": 363
+        },
+        {
+          "name": "Frozen test · before gate",
+          "unit": "Test contacts",
+          "correct": 187,
+          "total": 362
+        },
+        {
+          "name": "Frozen test · accepted only",
+          "unit": "Accepted contacts",
+          "correct": 172,
+          "total": 321
+        },
+        {
+          "name": "Studio · first frame only",
+          "unit": "One frame per test contact",
+          "correct": 172,
+          "total": 362
+        },
+        {
+          "name": "Studio · last frame only",
+          "unit": "One frame per test contact",
+          "correct": 151,
+          "total": 362
+        }
+      ],
+      "limit": "The category split can share materials across sets. Accuracy on accepted contacts omits 41 withheld cases. Frame-only counts use ungated top labels. No deployment guarantee."
+    },
+    {
+      "id": "sparsh-rbf-alpha1",
+      "name": "Sparsh mean-window RBF",
+      "state": "Historical · replay only",
+      "summary": "Frozen research baseline. It requires a different representation and a sensor reference. It is not used for Studio uploads.",
+      "evaluations": [
+        {
+          "name": "v2 alpha 1 · catalog-disjoint",
+          "unit": "Validation contacts",
+          "correct": 142,
+          "total": 351
+        }
+      ],
+      "limit": "Different split and inputs. Do not rank models by comparing these evaluation rows directly."
+    }
+  ]
+}

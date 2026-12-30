@@ -10,7 +10,17 @@
   <a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition"><img alt="Competition snapshot v1.0.0" src="https://img.shields.io/badge/competition-v1.0.0-263E4A"></a>
 </p>
 
-## v2.0.0-alpha.1 · Research preview
+## TouchGuard Studio v2.0.0
+
+[Download Studio](https://github.com/thtcsec/touchguard/releases/download/v2.0.0/TouchGuard-Studio-v2.0.0.zip) · [Guide and local API](STUDIO.md) · [Tiếng Việt](QUICKSTART-VI.md)
+
+Extract the ZIP and run **Start-TouchGuard.cmd** on Windows with Python 3.11. First launch installs NumPy and Pillow. Try a recorded example or load 1–48 DIGIT tactile images from one press. The dashboard shows the decision, quality checks and class scores. Link another press for comparison and export individual HTML or JSON reports.
+
+![TouchGuard Studio showing a recorded decision and material scores](docs/studio.png)
+
+On 362 recorded RCT test contacts the CPU model got **187 right**. It accepted 321 contacts, including **172 correct and 149 incorrect**. Scores are uncalibrated. Use the app for inspecting tactile experiments. Ordinary photos and unseen materials are outside the validated scope.
+
+## v2.0.0-alpha.1 · Archived research preview
 
 On 159 recorded pairs, a second touch corrected **10 errors** and introduced **7** with the mean-window RBF classifier. At an assumed fee of 0.05 per repeat, eight net corrections would cover the cost. The observed three yielded **−3.11 points** of net benefit (95% catalog bootstrap interval −8.33 to +1.79).
 
@@ -100,4 +110,4 @@ The study uses historical recordings. It does not establish performance on a phy
 
 ## Data and licensing
 
-The [RCT project](https://faerber-lab.github.io/RCT/) provides the [paper](https://arxiv.org/abs/2606.31694), [code](https://github.com/faerber-lab/RCT) and dataset. The research record lists the RCT dataset under CC BY 4.0, the RCT code under Apache-2.0 and [Sparsh](https://github.com/facebookresearch/sparsh) under CC BY-NC 4.0. See the [encoder notes](docs/sprint_pretrained.md). Raw archives and model weights stay local. TouchGuard has no separate software license. Cite the split, model, sample size and uncertainty interval when reporting results.
+The [RCT project](https://faerber-lab.github.io/RCT/) provides the [paper](https://arxiv.org/abs/2606.31694), [code](https://github.com/faerber-lab/RCT) and dataset. The research record lists the RCT dataset under CC BY 4.0, the RCT code under Apache-2.0 and [Sparsh](https://github.com/facebookresearch/sparsh) under CC BY-NC 4.0. See the [encoder notes](docs/sprint_pretrained.md). Studio includes numeric parameters of TouchGuard's CPU classifier. Raw archives and third-party weights stay local. TouchGuard has no separate software license. Cite the split, model, sample size and uncertainty interval when reporting results.

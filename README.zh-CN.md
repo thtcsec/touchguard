@@ -10,7 +10,17 @@
   <a href="https://github.com/thtcsec/touchguard/releases/tag/v1.0.0-competition"><img alt="Competition snapshot v1.0.0" src="https://img.shields.io/badge/competition-v1.0.0-263E4A"></a>
 </p>
 
-## v2.0.0-alpha.1 · 研究预览版
+## TouchGuard Studio v2.0.0
+
+[下载 Studio](https://github.com/thtcsec/touchguard/releases/download/v2.0.0/TouchGuard-Studio-v2.0.0.zip) · [使用说明与本地 API](STUDIO.md)
+
+Windows 用户安装 Python 3.11 后，解压并双击 **Start-TouchGuard.cmd**。首次运行将安装 NumPy 和 Pillow。可查看示例，或导入同一次按压的 1–48 张 DIGIT 触觉图像。界面显示决策、图像质量和类别得分，可关联第二次接触并分别导出 HTML 或 JSON 报告。
+
+![TouchGuard Studio 决策与类别得分](docs/studio.png)
+
+在 362 次 RCT 测试接触中，CPU 模型识别正确 187 次。在接受的 321 次中，172 次正确，149 次错误。得分未经校准。普通照片与未见材料不在验证范围内。
+
+## v2.0.0-alpha.1 · 历史研究预览版
 
 在 159 对接触记录中，采用双窗口均值的 RBF 分类器通过第二次接触纠正了 **10** 次错误，同时引入 **7** 次错误。假设每次复采的成本为 0.05，至少需要净纠正 8 次才能抵消成本。实际净纠正 3 次，净收益为 **−3.11 个百分点**（按材料目录重采样的 95% 区间为 −8.33 至 +1.79）。
 
@@ -97,4 +107,4 @@ $env:PYTHONPATH = "src"
 
 ## 数据与许可
 
-[RCT 项目](https://faerber-lab.github.io/RCT/)提供[论文](https://arxiv.org/abs/2606.31694)、[代码](https://github.com/faerber-lab/RCT)和数据集。项目记录中的数据集许可为 CC BY 4.0，RCT 代码为 Apache-2.0，[Sparsh](https://github.com/facebookresearch/sparsh) 为 CC BY-NC 4.0。详见[编码器说明](docs/sprint_pretrained.md)。原始数据包和模型权重留在本地。TouchGuard 尚未单独授予软件许可。引用结果时请注明划分协议、模型、样本量和不确定性区间。
+[RCT 项目](https://faerber-lab.github.io/RCT/)提供[论文](https://arxiv.org/abs/2606.31694)、[代码](https://github.com/faerber-lab/RCT)和数据集。项目记录中的数据集许可为 CC BY 4.0，RCT 代码为 Apache-2.0，[Sparsh](https://github.com/facebookresearch/sparsh) 为 CC BY-NC 4.0。详见[编码器说明](docs/sprint_pretrained.md)。Studio 包含本项目 CPU 分类器的数值参数。原始数据包和第三方模型权重留在本地。TouchGuard 尚未单独授予软件许可。引用结果时请注明划分协议、模型、样本量和不确定性区间。

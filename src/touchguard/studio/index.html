@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TouchGuard Studio · Tactile material classification</title><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script></head>
+<body><header><div class="wrap top">
+<svg width="37" height="38" viewBox="0 0 36 36" fill="none" stroke="#70e2c4" stroke-width="2.6" stroke-linecap="round"><path d="M4 21v-5a14 14 0 0128 0v5M9 26V16a9 9 0 0118 0v10M14 30V16a4 4 0 018 0v14M18 21v11"/></svg>
+<strong>TouchGuard</strong><span class="studio">Studio</span><span class="local" id="status">Connecting…</span></div>
+<nav class="wrap"><button class="tab active" data-panel="inspect">Inspect</button><button class="tab" data-panel="history">History <span id="size">0</span></button>
+<button class="tab" data-panel="models">Models</button><a href="/replay" target="_blank" rel="noopener">Batch replay ↗</a></nav></header>
+<main class="wrap"><div id="error" role="alert" hidden></div>
+<div id="inspect" class="panel">
+<div class="title"><div><h1>Inspect a contact</h1><p>Classify one DIGIT tactile image or a sequence from the same press.</p></div><button id="clear">New sample</button></div>
+<div class="columns"><div><section><h2>Contact input</h2>
+<label for="name">Sample name</label><input id="name" maxlength="80" placeholder="e.g. Line A · sample 12">
+<button id="drop"><svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="6" width="21" height="21" rx="4"/><path d="m5 23 6-7 5 4 3-3 6 6M24 2v9m-4-5h9"/><circle cx="11" cy="12" r="2"/></svg>
+<b>Choose or drop frames</b><span>PNG or JPEG · up to 48 frames · 32 MiB</span></button>
+<input type="file" hidden id="files" accept="image/png,image/jpeg" multiple>
+<div id="preview" hidden><img alt="Selected tactile frame" id="image"><input type="range" id="slider" min="0" value="0" aria-label="Preview selected frame"><p id="filename"></p></div>
+<p id="hint">Use sensor images, not object photos. Files are ordered by natural filename.</p>
+<button class="primary wide" disabled id="run">Analyze contact →</button>
+<p class="muted" id="repeatNote">Images stay on this device. The server keeps only the latest 50 results in memory.</p></section>
+<section><h2>Recorded examples</h2><p>Saved RCT results, including a model error. No images are uploaded.</p>
+<div id="examples"></div></section></div>
+<div id="output" aria-live="polite"></div></div></div>
+<div class="panel" id="history" hidden><div class="title"><div><h1>Contact history</h1><p>Open a result to review or export. History expires when the local service stops.</p></div><button id="erase">Clear history</button></div><section id="runs"></section></div>
+<div class="panel" id="models" hidden><div class="title"><div><h1>Model registry</h1><p>Active classifier, evaluation history and retained research baselines.</p></div></div><div id="registry"></div></div>
+<footer>When is a second touch worth its cost? <span>TouchGuard 2.0 · Local decision support · No robot control</span></footer>
+</main></body></html>
